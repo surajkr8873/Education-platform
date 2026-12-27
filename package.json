@@ -1,0 +1,12 @@
+{
+  "name": "edupath-workspace",
+  "private": true,
+  "workspaces": [
+    "EduPath/frontend"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w edupath --",
+    "build": "npm run build -w edupath",
+    "preview": "npm run preview -w edupath --"
+  }
+}

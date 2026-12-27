@@ -1,0 +1,242 @@
+{
+  "Components and JSX": [
+    "A component describes a reusable piece of the interface. Pass changing values into it as props.",
+    "function Badge({label}) { return <span>{label}</span>; }",
+    "Render a Badge for each category in your course catalog."
+  ],
+  "Props and state": [
+    "Use props for inputs from a parent. Use state for values the component changes in response to user actions.",
+    "const [saved, setSaved] = useState(false);",
+    "Build a bookmark button that toggles its saved state."
+  ],
+  "Building interactive forms": [
+    "Keep each input value in state. Handle submission in one place so validation and saving stay together.",
+    "<input value={title} onChange={e => setTitle(e.target.value)} />",
+    "Build a study-task form that rejects empty titles and clears after a successful save."
+  ],
+  "Reusable React hooks": [
+    "A custom hook packages related state and effects behind a small interface. Give it a name beginning with use.",
+    "const [theme, setTheme] = usePreference('theme', 'light');",
+    "Extract preference storage from a component and reuse it on two pages."
+  ],
+  "Design principles": [
+    "Use scale, spacing, alignment, and contrast to signal the order in which someone should read a screen.",
+    "Give the page one main heading and group supporting controls under their related content.",
+    "Sketch a course page with one obvious next action."
+  ],
+  "Color and typography": [
+    "Choose text styles by role. Reusing a small type scale makes labels, headings, and body copy easier to distinguish.",
+    "Course title: 24 px semibold. Description: 16 px regular. Caption: 13 px regular.",
+    "Define a five-style type scale and test it on a narrow screen."
+  ],
+  "Building a design system": [
+    "Capture repeated design decisions as reusable components and tokens. Include interaction states alongside default styles.",
+    "A button specification includes its label, height, padding, focus outline, and disabled appearance.",
+    "Document the primary button and input field for your checkout prototype."
+  ],
+  "Testing a prototype": [
+    "Ask learners to complete one task without explaining the interface. Record observable actions separately from interpretations.",
+    "Task: Save a course and locate it later. Observation: Three learners looked in the profile menu.",
+    "Write a task script, try it with a volunteer, and revise one unclear control."
+  ],
+  "Python essentials": [
+    "Lists preserve order. A loop lets you apply the same operation to every observation.",
+    "minutes = [15, 30, 20]; total = sum(minutes)",
+    "Calculate the total and average of five study sessions."
+  ],
+  "Working with datasets": [
+    "Inspect column names, types, and missing values before calculating summaries.",
+    "missing_counts = frame.isna().sum()",
+    "Record a decision for each missing field in a small survey table."
+  ],
+  "Visualizing your data": [
+    "Match the chart to the question. A bar chart compares categories while a line chart shows a sequence over time.",
+    "Compare total minutes by subject with bars. Show daily study time with a line.",
+    "Create one chart, label both axes, and write a one-sentence interpretation."
+  ],
+  "Exploring trends": [
+    "Compare like with like and document uncertainty. A change in the group being measured can explain an apparent trend.",
+    "If more beginners join in June, compare beginner results across months before describing a decline.",
+    "Write a short report with one finding, one limitation, and a follow-up question."
+  ],
+  "Kotlin foundations": [
+    "Declare stable references with val. Use a data class to give a small model named fields.",
+    "data class Habit(val title: String, val complete: Boolean)",
+    "Create three habits and list the titles of unfinished habits."
+  ],
+  "Compose layouts": [
+    "Compose builds screens by arranging composables. Column stacks items vertically and Row places them side by side.",
+    "Column { Text(habit.title); Text(\"Daily habit\") }",
+    "Sketch a habit card with a title and completion control."
+  ],
+  "Managing app state": [
+    "Keep a single owner for each changing value. Pass the current value down and send events back to that owner.",
+    "HabitRow(checked = done, onToggle = { done = !done })",
+    "Connect a habit checkbox to a completion count."
+  ],
+  "Saving habits locally": [
+    "Persist a stable identifier with each habit so renaming a habit preserves its history.",
+    "Habit record: id = 42, title = Read a chapter, completedToday = true.",
+    "Describe how your screen restores its list after an app restart."
+  ],
+  "Reading event logs": [
+    "A log records an event, its time, and its source. Read related records together to understand their sequence.",
+    "09:15 account created. 09:18 role assigned. 09:20 first successful login.",
+    "Arrange five sample records into a timeline and identify missing context."
+  ],
+  "Identity and access": [
+    "Separate identity from permissions. Assign each role the minimum access needed for its routine responsibilities.",
+    "A learner can read an assignment. An instructor can publish and grade it.",
+    "Write a permission matrix for learners, instructors, and support staff."
+  ],
+  "Incident triage": [
+    "Prioritize reports by impact and confidence. Preserve original observations while recording follow-up questions.",
+    "A failed sign-in report needs a timestamp, account identifier, and affected service.",
+    "Organize a sample incident into known facts, unknowns, and next checks."
+  ],
+  "Writing a response summary": [
+    "A concise incident report records the timeline, impact, response, and remaining work.",
+    "Summary: A configuration error interrupted class reminders for 20 minutes. Delivery resumed after correction.",
+    "Write a five-sentence incident summary from your sample timeline."
+  ],
+  "Defining an audit scope": [
+    "An audit scope states which systems, people, records, and dates are included in an authorized review.",
+    "Scope: Review access approvals for the course publishing team during the last month.",
+    "List the owner, review boundaries, and expected deliverable."
+  ],
+  "Reviewing access policies": [
+    "Compare actual assignments with the approved role policy. Record evidence for each discrepancy.",
+    "Policy: Only editors publish courses. Evidence: A retired editor remains in the publishing group.",
+    "Review a fictional role roster and note outdated assignments."
+  ],
+  "Documenting findings": [
+    "A finding separates the observation, its consequence, and the supporting evidence.",
+    "Observation: Two dormant staff accounts retain editor access. Evidence: Dated account review export.",
+    "Write a finding that another reviewer can verify from the same records."
+  ],
+  "Planning remediation": [
+    "Give each corrective action an owner, a deadline, and a clear completion check.",
+    "Action: Remove dormant editor memberships. Check: A fresh roster contains only current editors.",
+    "Create a three-row action tracker for your review findings."
+  ],
+  "Defining a prediction task": [
+    "Start with an input, an output label, and a measurable success condition.",
+    "Input: Student support message. Output: Billing, course content, or account help.",
+    "Write a task definition and three representative labeled examples."
+  ],
+  "Preparing training examples": [
+    "Consistent labels matter more than a large pile of ambiguous examples. Write down how to handle borderline cases.",
+    "A message about a missing receipt belongs to billing even if it mentions a course name.",
+    "Label ten fictional requests and document two difficult decisions."
+  ],
+  "Comparing model outputs": [
+    "Compare predictions against a fixed reference set. Inspect individual mistakes along with aggregate accuracy.",
+    "A model predicts billing for a login issue. Count one error and note the true and predicted labels.",
+    "Build a small table with example, reference label, prediction, and error type."
+  ],
+  "Evaluating a classifier": [
+    "Evaluate each class separately so a frequent category cannot hide poor results on a rare one.",
+    "Recall for account help = correctly identified account cases / all actual account cases.",
+    "Calculate recall from a sample confusion table and explain one limitation."
+  ],
+  "Training and validation": [
+    "Set aside validation data before fitting a model. Evaluate on examples the model has not seen during fitting.",
+    "Use older observations for training and newer ones for validation in a time-ordered prediction task.",
+    "Choose a split for a study-time dataset and explain your choice."
+  ],
+  "Regression models": [
+    "Regression predicts a numeric value. Compare a learned model against a simple reference prediction.",
+    "Baseline: Predict the training-set mean duration for every future session.",
+    "Evaluate a mean baseline on three held-out session durations."
+  ],
+  "Comparing metrics": [
+    "Choose a metric that reflects the cost of an error. Mean absolute error preserves the target unit.",
+    "Absolute errors of 2, 4, and 6 minutes give a mean absolute error of 4 minutes.",
+    "Compare two models using the same held-out examples."
+  ],
+  "Presenting a model report": [
+    "Explain the task, data split, baseline, metric, and limitations before recommending a model.",
+    "A smaller average error may still hide large errors for a specific group.",
+    "Write a one-page report with one chart and one example failure."
+  ],
+  "Survey data preparation": [
+    "Create a data dictionary and keep a copy of the original answers before cleaning them.",
+    "Field: weekly_minutes. Unit: minutes. Missing response: empty cell.",
+    "Standardize three inconsistent category labels and document the mapping."
+  ],
+  "Distribution charts": [
+    "A distribution describes both typical values and spread. Bin numeric observations consistently in a histogram.",
+    "Study durations: 10, 12, 15, 18, 80. The last observation stretches the range.",
+    "Plot the values and compare the mean with the median."
+  ],
+  "Comparing groups": [
+    "Use the same definition, time window, and denominator for every group in a comparison.",
+    "Compare completion rates as completed learners divided by enrolled learners in each cohort.",
+    "Compare two cohorts and report their sample sizes."
+  ],
+  "Reporting findings": [
+    "Tie each conclusion to a specific observation and separate measured patterns from causal explanations.",
+    "Observation: The evening cohort recorded longer sessions. The data does not identify the cause.",
+    "Write a recommendation and identify one additional measurement you need."
+  ],
+  "Service architecture": [
+    "Give each service a clear responsibility and document how a request moves between components.",
+    "A browser requests a lesson. The API checks enrollment and returns the lesson metadata.",
+    "Draw the request path for opening a course and label each responsibility."
+  ],
+  "Storage choices": [
+    "Choose storage according to access patterns, consistency needs, and data shape.",
+    "Store enrollment relationships in a database and large lesson video files in object storage.",
+    "Map four application records to suitable storage systems."
+  ],
+  "Observability": [
+    "Use metrics to see trends, logs to inspect individual events, and traces to follow one request.",
+    "A rise in request duration is a metric. The trace identifies which service consumed the time.",
+    "Define a dashboard for lesson delivery with three measurable signals."
+  ],
+  "Estimating costs": [
+    "Estimate each resource separately using a usage quantity and a matching unit price.",
+    "Monthly storage estimate = stored gigabytes multiplied by the monthly price per gigabyte.",
+    "Build a small estimate and identify the assumption with the most uncertainty."
+  ],
+  "Entity relationships": [
+    "Identify entities and their relationships before choosing columns. Many-to-many relationships need a linking entity.",
+    "Learners and courses connect through an enrollment record with learner_id and course_id.",
+    "Draw a library model containing books, members, and loans."
+  ],
+  "Tables and constraints": [
+    "Constraints protect the meaning of records. Primary keys identify rows and foreign keys connect related tables.",
+    "A loan references an existing member and an existing book.",
+    "Choose keys and required fields for your library tables."
+  ],
+  "Querying with joins": [
+    "Join tables on related keys to combine facts stored in separate records.",
+    "SELECT title FROM books JOIN loans ON books.id = loans.book_id;",
+    "Write a query listing borrowed books with their members."
+  ],
+  "Reporting with aggregates": [
+    "Group related rows before calculating counts, sums, or averages.",
+    "SELECT member_id, COUNT(*) FROM loans GROUP BY member_id;",
+    "Build a report showing each member's total loan count."
+  ],
+  "Structuring a message": [
+    "Start with the audience's decision, then order the supporting evidence around it.",
+    "Request: Extend testing by two days. Reason: Two critical workflows still need review.",
+    "Rewrite a project update as a decision, supporting facts, and next action."
+  ],
+  "Active listening": [
+    "Restate what you heard and invite correction before proposing a solution.",
+    "You need a shorter checkout because students abandon the second step. Is that the main issue?",
+    "Summarize a partner's brief in two sentences and confirm it."
+  ],
+  "Giving feedback": [
+    "Describe an observable action, its impact, and one actionable suggestion.",
+    "The chart labels overlap on mobile, so I cannot read the dates. Try displaying alternate labels.",
+    "Review a sample slide and offer one specific revision."
+  ],
+  "Presenting your project": [
+    "Show the problem, one important decision, and the result. End with a question or action for your audience.",
+    "A two-minute demo can show a learner saving a course and returning to the same lesson.",
+    "Record a short presentation and revise one section for clarity."
+  ]
+}
