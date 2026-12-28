@@ -125,7 +125,7 @@ export const courses = names.map((title, i) => ({
   level: i % 3 === 0 ? "Intermediate" : "Beginner",
   hours: [12, 8, 10, 6][i % 4],
   score: (4.9 - (i % 3) * 0.1).toFixed(1),
-  free: i % 2 === 1,
+  free: true,
   lessons: lessons[i] || [
     "Foundations of " + categories[i],
     "Exploring a worked example",

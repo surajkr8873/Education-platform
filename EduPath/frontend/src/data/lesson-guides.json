@@ -40,23 +40,23 @@
     "Write a task script, try it with a volunteer, and revise one unclear control."
   ],
   "Python essentials": [
-    "Lists preserve order. A loop lets you apply the same operation to every observation.",
-    "minutes = [15, 30, 20]; total = sum(minutes)",
-    "Calculate the total and average of five study sessions."
+    "A list keeps values in order. Here each number is the length of one study session in minutes. A variable gives the list a name so you can use it again.",
+    "minutes = [15, 30, 20]\ntotal = sum(minutes)\nprint(total)  # 65",
+    "Add two more sessions to the list. Print the total, then print total / len(minutes) to see the average."
   ],
   "Working with datasets": [
-    "Inspect column names, types, and missing values before calculating summaries.",
-    "missing_counts = frame.isna().sum()",
-    "Record a decision for each missing field in a small survey table."
+    "A dataset is a collection of records. A missing value means nobody recorded the answer. Python uses None to represent a missing value.",
+    "minutes = [20, None, 0, 15]\nmissing = 0\nfor value in minutes:\n    if value is None:\n        missing = missing + 1\nprint(missing)  # 1",
+    "Add one missing session and one zero-minute session. Run the code again. Only the missing session should increase the count."
   ],
   "Visualizing your data": [
     "Match the chart to the question. A bar chart compares categories while a line chart shows a sequence over time.",
-    "Compare total minutes by subject with bars. Show daily study time with a line.",
+    "sessions = [(\"Math\", 3), (\"Art\", 5)]\nfor subject, hours in sessions:\n    print(subject, \"#\" * hours)\n\n# Math ###\n# Art #####",
     "Create one chart, label both axes, and write a one-sentence interpretation."
   ],
   "Exploring trends": [
     "Compare like with like and document uncertainty. A change in the group being measured can explain an apparent trend.",
-    "If more beginners join in June, compare beginner results across months before describing a decline.",
+    "may = [20, 30]\njune = [25, 35]\nmay_mean = sum(may) / len(may)\njune_mean = sum(june) / len(june)\nprint(june_mean - may_mean)  # 5 more minutes",
     "Write a short report with one finding, one limitation, and a follow-up question."
   ],
   "Kotlin foundations": [

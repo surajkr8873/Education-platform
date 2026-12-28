@@ -7,6 +7,7 @@ const root = path.resolve(frontend, "../..");
 await build({
   root: frontend,
   configFile: false,
+  publicDir: false,
   base: "./",
   define: { "process.env.NODE_ENV": '"production"' },
   build: {

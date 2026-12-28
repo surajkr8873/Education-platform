@@ -1,18 +1,39 @@
 # EduPath
 
-A responsive React learning platform with public, student, instructor, and admin workspaces.
+EduPath opens on a dark home page. The course library groups 209 topics into 16 curriculum sections. Choosing a topic opens a reading page reserved for future content. The original 15 courses are still available through their existing lesson links, practice questions and online tests. Learners can read and practise as guests. An account keeps a notebook available across devices and supplies the name for certificates.
 
-## Open the frontend
+## Run locally
 
-Open the repository’s [index.html](index.html) directly in Chrome or serve this folder with a static web server. It opens the student dashboard with Courses and Settings in the sidebar. Keep the bundled `edupath-app` folder alongside the HTML file. This preview runs without an install or internet connection.
-
-## Start the development server
+Use Node.js 22.13 or newer with npm.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open Vite’s local URL for the student dashboard or visit `/home` for the public website. Use `npm run build` for a production bundle and `npm run preview` to serve it locally.
+Open the address Vite prints. The development server includes the SQLite API. For the production build, run:
 
-The runnable application lives in [EduPath/frontend](EduPath/frontend). See the [frontend README](EduPath/frontend/README.md) for the route guide, demo workflows, architecture, and installation details.
+```sh
+npm run build
+npm start
+```
+
+The production server serves both the site and the API on port 3000. Opening the repository's index.html directly also opens the home page. In that preview, readings and quizzes work offline, progress is stored in the browser, and IndexedDB keeps notes and attachments. Online exams, accounts and the public certificate registry use the server.
+
+## Publish with persistent storage
+
+Run the production command as a long-running Node service behind HTTPS. Mount a persistent volume for the database. The service creates the database on its first API request. These environment variables configure the deployment:
+
+| Variable | Setting |
+| --- | --- |
+| PORT | Listening port (default 3000) |
+| HOST | Listening address (default 0.0.0.0) |
+| EDUPATH_DB | Full SQLite file path on a writable, persistent volume. Defaults to EduPath/backend/data/learning.sqlite |
+| EDUPATH_ORIGIN | Public site origin, for example https://learn.example.org. This sets the address encoded in certificate QR codes |
+| EDUPATH_HTTPS | Set to 1 behind an HTTPS reverse proxy to mark session cookies Secure |
+
+Preserve the database across builds and restarts. Back it up using the SQLite backup command against the live database, or stop the service before copying the database directory. The database includes notes, attachment bytes, password hashes, progress, exam attempts and issued certificates. Guest work is linked to the browser session. Register or sign in on that browser to keep access from other devices. Offline file-preview storage belongs to its own browser origin.
+
+## Exams and certificates
+
+Each course has three objective questions and a practical worksheet. The server grades both parts and stores the result. A learner passes with at least two correct objective answers and every practical blank correct. Guests may take the test and sign in afterwards to claim it. A named certificate has a unique registration number, issue date, course, and QR code pointing to its public verification page. The print view supports saving a PDF. The public registry returns certificate fields for the supplied number.

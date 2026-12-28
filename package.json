@@ -7,6 +7,10 @@
   "scripts": {
     "dev": "npm run dev -w edupath --",
     "build": "npm run build -w edupath",
-    "preview": "npm run preview -w edupath --"
+    "preview": "npm run preview -w edupath --",
+    "start": "node EduPath/backend/server.mjs"
+  },
+  "engines": {
+    "node": ">=22.13.0"
   }
 }
