@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { api } from "../backend/api.mjs";
+import { api } from "../backend/node-api.mjs";
 import { manualChunks } from "./scripts/chunks.mjs";
 
 const backendApiPath = fileURLToPath(

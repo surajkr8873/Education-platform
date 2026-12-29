@@ -1666,6 +1666,7 @@ function passwordStrength(pwd) {
 }
 
 export function Account({ register = false }) {
+  const demoAuth = import.meta.env.MODE !== "cloudflare";
   const {
       mode,
       user,
@@ -2369,9 +2370,13 @@ export function Account({ register = false }) {
       <BookOpen className="accent" />
       <h1>{register ? "Create a new account" : "Welcome back"}</h1>
       <p>
-        {register
-          ? "Set up your account with a password or Google — then add your mobile number in the next step."
-          : "Sign in with Google or your email and password to access your notebook and certificates."}
+        {demoAuth
+          ? register
+            ? "Set up your account with a password or Google — then add your mobile number in the next step."
+            : "Sign in with Google or your email and password to access your notebook and certificates."
+          : register
+            ? "Create an account with your email and password, then add your mobile number."
+            : "Sign in to access your notebook and certificates."}
       </p>
 
       {infoMsg && (
@@ -2381,27 +2386,31 @@ export function Account({ register = false }) {
         </div>
       )}
 
-      <button
-        type="button"
-        className="google-auth-btn"
-        style={{ marginTop: "18px" }}
-        disabled={busy}
-        onClick={() => {
-          E("");
-          setInfoMsg("");
-          setGoogleSkipPwd(false);
-          setStep("google");
-        }}
-      >
-        <GoogleLogoSvg />
-        <span>
-          {register ? "Create account with Google" : "Sign in with Google"}
-        </span>
-      </button>
+      {demoAuth && (
+        <>
+          <button
+            type="button"
+            className="google-auth-btn"
+            style={{ marginTop: "18px" }}
+            disabled={busy}
+            onClick={() => {
+              E("");
+              setInfoMsg("");
+              setGoogleSkipPwd(false);
+              setStep("google");
+            }}
+          >
+            <GoogleLogoSvg />
+            <span>
+              {register ? "Create account with Google" : "Sign in with Google"}
+            </span>
+          </button>
 
-      <div className="auth-divider" aria-hidden="true">
-        <span>{register ? "or create with email & password" : "or sign in with email"}</span>
-      </div>
+          <div className="auth-divider" aria-hidden="true">
+            <span>{register ? "or create with email & password" : "or sign in with email"}</span>
+          </div>
+        </>
+      )}
 
       <form className="stack" onSubmit={submitEmailAuth}>
         {register && (
@@ -2434,7 +2443,7 @@ export function Account({ register = false }) {
         <label>
           <span className="pwd-label-row">
             <span>{register ? "New password" : "Password"}</span>
-            {!register && (
+            {demoAuth && !register && (
               <button
                 type="button"
                 className="forgot-link-btn"
@@ -2517,7 +2526,7 @@ export function Account({ register = false }) {
             ? "Already registered? Sign in"
             : "New here? Create an account"}
         </Link>
-        {!register && (
+        {demoAuth && !register && (
           <button
             type="button"
             className="forgot-link-btn"

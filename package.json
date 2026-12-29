@@ -8,9 +8,15 @@
     "dev": "npm run dev -w edupath --",
     "build": "npm run build -w edupath",
     "preview": "npm run preview -w edupath --",
-    "start": "node EduPath/backend/server.mjs"
+    "start": "node EduPath/backend/server.mjs",
+    "build:cloudflare": "node EduPath/frontend/scripts/cloudflare.mjs",
+    "dev:cloudflare": "wrangler dev --local",
+    "deploy": "wrangler deploy"
   },
   "engines": {
     "node": ">=22.13.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
   }
 }

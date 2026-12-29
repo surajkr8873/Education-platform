@@ -1,77 +1,19 @@
-import { DatabaseSync } from "node:sqlite";
-import { mkdirSync } from "node:fs";
-import { dirname } from "node:path";
-import { fileURLToPath } from "node:url";
+import { Buffer } from "node:buffer";
 import { randomBytes, randomUUID, scrypt, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 import QRCode from "./vendor/QRCode/index.js";
 import { exams, publicExam, grade } from "./assessments.mjs";
 
 const derive = promisify(scrypt);
-let database;
-function db() {
-  if (database) return database;
-  const file =
-    process.env.EDUPATH_DB ||
-    fileURLToPath(new URL("./data/learning.sqlite", import.meta.url));
-  mkdirSync(dirname(file), { recursive: true, mode: 0o700 });
-  database = new DatabaseSync(file);
-  database.exec(`PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;
-    CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY, name TEXT, email TEXT UNIQUE COLLATE NOCASE, credential TEXT);
-    CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, owner TEXT REFERENCES users(id), expires INTEGER);
-    CREATE TABLE IF NOT EXISTS progress(owner TEXT REFERENCES users(id), course TEXT, lesson INTEGER, PRIMARY KEY(owner,course,lesson));
-    CREATE TABLE IF NOT EXISTS notes(id TEXT PRIMARY KEY, owner TEXT REFERENCES users(id), title TEXT, body TEXT, revision INTEGER DEFAULT 1);
-    CREATE TABLE IF NOT EXISTS files(id TEXT PRIMARY KEY, note TEXT REFERENCES notes(id) ON DELETE CASCADE, name TEXT, data BLOB);
-    CREATE TABLE IF NOT EXISTS attempts(id INTEGER PRIMARY KEY, owner TEXT REFERENCES users(id), course TEXT, objective INTEGER, practical INTEGER, passed INTEGER, issued TEXT);
-    CREATE TABLE IF NOT EXISTS certificates(registration TEXT PRIMARY KEY, owner TEXT REFERENCES users(id), course TEXT, name TEXT, title TEXT, issued TEXT, UNIQUE(owner,course));
-    CREATE TABLE IF NOT EXISTS typing_tests(id INTEGER PRIMARY KEY, owner TEXT REFERENCES users(id), wpm INTEGER, raw_wpm INTEGER, accuracy INTEGER, consistency INTEGER, duration INTEGER, mode TEXT, word_count INTEGER, passed INTEGER, registration TEXT, issued TEXT);
-    CREATE TABLE IF NOT EXISTS password_resets(email TEXT PRIMARY KEY, code TEXT, expires INTEGER, attempts INTEGER DEFAULT 0);
-    CREATE INDEX IF NOT EXISTS note_owner ON notes(owner);
-    CREATE INDEX IF NOT EXISTS file_note ON files(note);
-    CREATE INDEX IF NOT EXISTS typing_owner ON typing_tests(owner);`);
-  for (const colSql of [
-    "ALTER TABLE users ADD COLUMN phone TEXT",
-    "ALTER TABLE users ADD COLUMN provider TEXT",
-    "ALTER TABLE users ADD COLUMN has_password INTEGER DEFAULT 1",
-    "ALTER TABLE certificates ADD COLUMN status TEXT DEFAULT 'ACTIVE'",
-    "ALTER TABLE certificates ADD COLUMN kind TEXT DEFAULT 'course'",
-    "ALTER TABLE certificates ADD COLUMN wpm INTEGER",
-    "ALTER TABLE certificates ADD COLUMN accuracy INTEGER",
-    "ALTER TABLE certificates ADD COLUMN raw_wpm INTEGER",
-    "ALTER TABLE certificates ADD COLUMN duration INTEGER",
-    "ALTER TABLE certificates ADD COLUMN score INTEGER",
-    "ALTER TABLE certificates ADD COLUMN badge TEXT",
-    "ALTER TABLE certificates ADD COLUMN seal_text TEXT",
-  ]) {
-    try {
-      database.exec(colSql);
-    } catch {
-      // column already exists
-    }
-  }
-  return database;
-}
-const statement = (sql) => db().prepare(sql);
 function fail(status, message) {
   throw Object.assign(new Error(message), { status });
-}
-function transaction(fn) {
-  db().exec("BEGIN IMMEDIATE");
-  try {
-    const v = fn();
-    db().exec("COMMIT");
-    return v;
-  } catch (e) {
-    db().exec("ROLLBACK");
-    throw e;
-  }
 }
 const textValue = (s, max, title) => {
   if (typeof s !== "string" || !s.trim() || s.length > max)
     fail(400, "Check " + title + " and try again.");
   return s.trim();
 };
-function session(user, res, req) {
+function session(statement, user, res, req) {
   const token = randomBytes(32).toString("hex"),
     seconds = 60 * 60 * 24 * 180;
   statement("INSERT INTO sessions VALUES(?,?,?)").run(
@@ -142,14 +84,14 @@ function formatCertRow(row) {
     verifyPath: "/verify/" + encodeURIComponent(row.registration),
   };
 }
-function awardList(id) {
+function awardList(statement, id) {
   return statement(
     "SELECT registration,name,title,issued,course,status,kind,wpm,accuracy,raw_wpm,duration,score,badge,seal_text FROM certificates WHERE owner=? ORDER BY issued DESC",
   )
     .all(id)
     .map(formatCertRow);
 }
-function generateRegistration(prefix = "EP-2026") {
+function generateRegistration(statement, prefix = "EP-2026") {
   for (let i = 0; i < 12; i++) {
     const code = `${prefix}-${randomBytes(3).toString("hex").toUpperCase()}`;
     const exists = statement(
@@ -170,7 +112,7 @@ function qrSvg(value) {
       if (qr.isDark(r, c)) cells.push(`M${c + 4} ${r + 4}h1v1h-1z`);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size + 8} ${size + 8}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fbf9ef"/><path fill="#15130b" d="${cells.join("")}"/></svg>`;
 }
-export async function api(req, res, next) {
+export async function handleApi(req, res, next, { statement, transaction, demoAuth }) {
   const path = (req.url || "/").split("?")[0];
   if (!path.startsWith("/api/")) return next();
   res.setHeader("Cache-Control", "no-store");
@@ -185,6 +127,9 @@ export async function api(req, res, next) {
     if (method !== "GET" && req.headers.origin && req.headers.origin !== origin)
       fail(403, "Please submit this form from EduPath.");
     const [, , resource, id, action] = path.split("/");
+    // Demo login and recovery don't verify control of an email address.
+    if (!demoAuth && ["google-auth", "forgot-password", "reset-password"].includes(resource))
+      fail(404, "This sign-in method is unavailable.");
     if (resource === "verify" && method === "GET") {
       const lookupCode = decodeURIComponent(id || "").trim().toUpperCase();
       const rawRecord = statement(
@@ -231,7 +176,7 @@ export async function api(req, res, next) {
       const uid = randomUUID();
       transaction(() => {
         statement("INSERT INTO users(id) VALUES(?)").run(uid);
-        session(uid, res, req);
+        session(statement, uid, res, req);
       });
       user = { id: uid };
     }
@@ -251,7 +196,7 @@ export async function api(req, res, next) {
         provider: user.provider || "email",
         hasPassword: user.has_password !== 0,
         progress,
-        certificates: awardList(owner),
+        certificates: awardList(statement, owner),
       });
     }
     if (["register", "login"].includes(resource) && method === "POST") {
@@ -285,7 +230,7 @@ export async function api(req, res, next) {
             "UPDATE users SET name=?,email=?,credential=?,provider='email',has_password=1 WHERE id=?",
           ).run(name, email, salt + ":" + hash.toString("hex"), owner);
           statement("DELETE FROM sessions WHERE owner=?").run(owner);
-          session(owner, res, req);
+          session(statement, owner, res, req);
         });
       } else {
         const account = statement("SELECT * FROM users WHERE email=?").get(
@@ -328,7 +273,7 @@ export async function api(req, res, next) {
           );
           statement("DELETE FROM sessions WHERE owner=?").run(owner);
           statement("DELETE FROM users WHERE id=?").run(owner);
-          session(account.id, res, req);
+          session(statement, account.id, res, req);
         });
       }
       return send(res, { ok: true, needsPhone });
@@ -369,7 +314,7 @@ export async function api(req, res, next) {
           );
           statement("DELETE FROM sessions WHERE owner=?").run(owner);
           statement("DELETE FROM users WHERE id=?").run(owner);
-          session(existing.id, res, req);
+          session(statement, existing.id, res, req);
         });
       } else {
         const chosenPassword =
@@ -395,7 +340,7 @@ export async function api(req, res, next) {
             owner,
           );
           statement("DELETE FROM sessions WHERE owner=?").run(owner);
-          session(owner, res, req);
+          session(statement, owner, res, req);
         });
       }
       return send(res, { ok: true, needsPhone });
@@ -723,7 +668,7 @@ export async function api(req, res, next) {
             Number(result.passed),
             issued,
           );
-          if (user.name && result.passed) issue(owner, id, user.name, issued);
+          if (user.name && result.passed) issue(statement, owner, id, user.name, issued);
         });
         return send(res, result);
       }
@@ -852,7 +797,7 @@ export async function api(req, res, next) {
               registration,
             );
           } else {
-            registration = generateRegistration(`EP-TYP-${year}`);
+            registration = generateRegistration(statement, `EP-TYP-${year}`);
             statement(
               "INSERT INTO certificates(registration,owner,course,name,title,issued,status,kind,wpm,accuracy,raw_wpm,duration,score,badge,seal_text) VALUES(?,?,?,?,?,?,'ACTIVE','typing',?,?,?,?,?,?,?)",
             ).run(
@@ -960,7 +905,7 @@ export async function api(req, res, next) {
             "SELECT registration,name,title,issued,course,status,kind,wpm,accuracy,raw_wpm,duration,score,badge,seal_text FROM certificates WHERE registration=?",
           ).get(existing.registration);
         }
-        const registration = generateRegistration(`EP-${prefixClean}-${year}`);
+        const registration = generateRegistration(statement, `EP-${prefixClean}-${year}`);
         statement(
           "INSERT INTO certificates(registration,owner,course,name,title,issued,status,kind,score,badge,seal_text) VALUES(?,?,?,?,?,?,'ACTIVE','quiz',?,?,?)",
         ).run(
@@ -999,7 +944,7 @@ export async function api(req, res, next) {
       );
     }
     if (resource === "certificates") {
-      if (method === "GET") return send(res, awardList(owner));
+      if (method === "GET") return send(res, awardList(statement, owner));
       if (method === "POST") {
         await body(req);
         if (user.name) {
@@ -1007,10 +952,10 @@ export async function api(req, res, next) {
             "SELECT course,min(issued) issued FROM attempts WHERE owner=? AND passed=1 GROUP BY course",
           ).all(owner);
           transaction(() =>
-            passed.forEach((a) => issue(owner, a.course, user.name, a.issued)),
+            passed.forEach((a) => issue(statement, owner, a.course, user.name, a.issued)),
           );
         }
-        return send(res, awardList(owner));
+        return send(res, awardList(statement, owner));
       }
     }
     fail(404, "Page not found.");
@@ -1028,7 +973,7 @@ export async function api(req, res, next) {
       );
   }
 }
-function issue(owner, course, name, issued) {
+function issue(statement, owner, course, name, issued) {
   const registration = "EP-" + randomBytes(8).toString("hex").toUpperCase();
   statement(
     "INSERT OR IGNORE INTO certificates(registration,owner,course,name,title,issued,status,kind) VALUES(?,?,?,?,?,?,'ACTIVE','course')",

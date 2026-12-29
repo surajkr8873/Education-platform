@@ -37,3 +37,19 @@ Preserve the database across builds and restarts. Back it up using the SQLite ba
 ## Exams and certificates
 
 Each course has three objective questions and a practical worksheet. The server grades both parts and stores the result. A learner passes with at least two correct objective answers and every practical blank correct. Guests may take the test and sign in afterwards to claim it. A named certificate has a unique registration number, issue date, course, and QR code pointing to its public verification page. The print view supports saving a PDF. The public registry returns certificate fields for the supplied number.
+
+## Deploy to Cloudflare Workers
+
+From the repository root, install dependencies with `npm ci` and run the following commands.
+
+```sh
+npx wrangler login
+npm run deploy
+```
+
+Approve Wrangler in the browser. The deploy command builds the frontend and study PDFs, deploys the API and creates the SQLite-backed Durable Object on the first deployment. Wrangler prints the public Workers URL. The Worker name is `edupath-learning` in `wrangler.jsonc`. Keep the same Worker and database binding on subsequent deployments to keep using the same records.
+
+- Run `npm run dev:cloudflare` for a local preview with separate local data.
+- Run `npm run deploy -- --dry-run` to check the package without publishing it.
+- The Cloudflare database starts empty. Deployment excludes the local Node database, including existing accounts and notes.
+- Cloudflare uses email and password sign-in. The Node demo's simulated Google login and password reset are disabled on Cloudflare because they do not verify ownership of the email address.

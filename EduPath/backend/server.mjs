@@ -2,7 +2,7 @@ import http from "node:http";
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve, extname, sep } from "node:path";
-import { api } from "./api.mjs";
+import { api } from "./node-api.mjs";
 const dist = fileURLToPath(new URL("../frontend/dist/", import.meta.url));
 const notesAssetsDir = resolve(
   fileURLToPath(new URL("../../assets", import.meta.url)),

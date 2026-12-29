@@ -1,6 +1,11 @@
 node_modules/
 dist/
+dist-cloudflare/
 .vite/
 *.log
 
 EduPath/backend/data/
+.wrangler/
+.dev.vars*
+.env
+.env.*
