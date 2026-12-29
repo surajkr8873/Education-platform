@@ -486,7 +486,7 @@ export function CurriculumSection() {
         : null;
 
     const isTypingSkill = topicId === "english-typing";
-    const notePdf = getStudyNotePdf(curriculumSlug(topic));
+    const notePdf = getStudyNotePdf(curriculumSlug(topic), section.id);
 
     return (
       <div className="skill-detail-page" data-accent={section.accent}>

@@ -195,11 +195,23 @@ export const DEFAULT_SKILL_VIDEOS = {
     "https://youtube.com/playlist?list=PLFhuYVkr0uHuK0vDiL9_R6VzhE6KCjvpf&si=Tdb6y-erxaDrisHC",
     "Swift — Full Video Playlist",
   ),
-  dart: ytVideo(
-    "2Dv28R7p70o",
-    "https://youtu.be/2Dv28R7p70o?si=Wf5T7FGiP-wxmZ-k",
-    "Dart — Full Video Lecture",
-  ),
+  dart: {
+    type: "youtube-series",
+    title: "Dart — 2-Part Video Series",
+    watchUrl: "https://youtu.be/2Dv28R7p70o?si=Wf5T7FGiP-wxmZ-k",
+    videos: [
+      {
+        id: "2Dv28R7p70o",
+        dur: "Part 1",
+        title: "Dart Fundamentals — Lecture 1",
+      },
+      {
+        id: "NftHOCT04Pk",
+        dur: "Part 2",
+        title: "Dart Continued & Advanced — Lecture 2",
+      },
+    ],
+  },
   flutter: ytVideo(
     "j-LOab_PzzU",
     "https://youtu.be/j-LOab_PzzU?si=ZhqqEZ9wa8YP8To3",
@@ -249,6 +261,327 @@ export const DEFAULT_SKILL_VIDEOS = {
 
   // === 04. DATA STRUCTURES & ALGORITHMS ===
   ...DSA_SKILL_VIDEOS,
+
+  // === 05. WEB DEVELOPMENT ===
+  // (javascript & php are shared with Section 03 above: VlPiVmYuoqw & 1SnPKhCdlsU)
+  html: ytVideo(
+    "HcOc7P5BMi4",
+    "https://youtu.be/HcOc7P5BMi4?si=ZBK1AYxGeaq1vzz-",
+    "HTML — Full Video Lecture",
+  ),
+  css: ytVideo(
+    "ESnrn1kAD4E",
+    "https://youtu.be/ESnrn1kAD4E?si=wXweqRSuxMNPr4-7",
+    "CSS — Full Video Lecture",
+  ),
+  bootstrap: ytVideo(
+    "wDKJpfhiyLo",
+    "https://youtu.be/wDKJpfhiyLo?si=jcBM2RwPZG0MhdX5",
+    "Bootstrap — Full Video Lecture",
+  ),
+  "tailwind-css": ytVideo(
+    "_9mTJ84uL1Q",
+    "https://youtu.be/_9mTJ84uL1Q?si=iEWilaoZ1FbTxVAg",
+    "Tailwind CSS — Full Video Lecture",
+  ),
+  "react-js": ytVideo(
+    "3LRZRSIh_KE",
+    "https://youtu.be/3LRZRSIh_KE?si=VYPidDL-CD0Fb9fp",
+    "React.js — Full Video Lecture",
+  ),
+  "next-js": ytVideo(
+    "aEo95gIYYv4",
+    "https://youtu.be/aEo95gIYYv4?si=dRu7gQme-eLHMSb_",
+    "Next.js — Full Video Lecture",
+  ),
+  angular: ytVideo(
+    "t7oFCUmBJO0",
+    "https://youtu.be/t7oFCUmBJO0?si=nhMmrIZ4lYpoBq4H",
+    "Angular — Full Video Lecture",
+  ),
+  "vue-js": ytVideo(
+    "ENwezIHCIxA",
+    "https://youtu.be/ENwezIHCIxA?si=51-qDj93J-5OugcY",
+    "Vue.js — Full Video Lecture",
+  ),
+  "node-js": ytVideo(
+    "51PdLHoWeVA",
+    "https://youtu.be/51PdLHoWeVA?si=5hyeh38-CFrQPetF",
+    "Node.js — Full Video Lecture",
+  ),
+  "express-js": ytVideo(
+    "pKJ4GGyDgJo",
+    "https://youtu.be/pKJ4GGyDgJo?si=RfMv8gRGuh-C4mvN",
+    "Express.js — Full Video Lecture",
+  ),
+  django: ytVideo(
+    "6tdfhlIoxOw",
+    "https://youtu.be/6tdfhlIoxOw?si=6_KxUKNyISiNCVBc",
+    "Django — Full Video Lecture",
+  ),
+  flask: ytVideo(
+    "FSHrOUkV_js",
+    "https://youtu.be/FSHrOUkV_js?si=pfzhGoKWtqMpVWTd",
+    "Flask — Full Video Lecture",
+  ),
+  laravel: ytVideo(
+    "bixnv3xHccs",
+    "https://youtu.be/bixnv3xHccs?si=k5iBb1DZ98rZ8Px0",
+    "Laravel — Full Video Lecture",
+  ),
+  fastapi: ytVideo(
+    "fxRCoEUmq8s",
+    "https://youtu.be/fxRCoEUmq8s?si=Ax7DtUFfOLymMenq",
+    "FastAPI — Full Video Lecture",
+  ),
+  "rest-api": ytVideo(
+    "-58TX3yCHI4",
+    "https://www.youtube.com/live/-58TX3yCHI4?si=xFx4h9Mj6FmJP8Kx",
+    "REST API — Full Video Lecture",
+  ),
+  "authentication-and-authorization": {
+    type: "youtube-series",
+    title: "Authentication & Authorization — 2-Part Video Series",
+    watchUrl: "https://youtu.be/pkKn8q5AvsY?si=1H8oTzN4_aKJEAIY",
+    videos: [
+      {
+        id: "pkKn8q5AvsY",
+        dur: "Part 1",
+        title: "Authentication & Authorization — Lecture 1",
+      },
+      {
+        id: "A95rliroC8Q",
+        dur: "Part 2",
+        title: "Authentication & Authorization — Lecture 2",
+      },
+    ],
+  },
+  "mern-stack": ytPlaylist(
+    "PLbtI3_MArDOk_A-GnYHPOiHSxlK2Vd3Zn",
+    "https://youtube.com/playlist?list=PLbtI3_MArDOk_A-GnYHPOiHSxlK2Vd3Zn&si=_2oM6wYVL0pg6Hpk",
+    "MERN Stack — Full Video Playlist",
+  ),
+  "mean-stack": {
+    type: "unavailable",
+    title: "MEAN Stack — Video Lecture Not Available",
+    message:
+      "Video lecture is not available for MEAN Stack yet. You can study using the official MEAN Stack Study Notes (PDF) and practice the 100-question MEAN Stack quiz.",
+  },
+  "real-world-projects": {
+    type: "unavailable",
+    title: "Real-world Projects — Video Lecture Not Available",
+    message:
+      "Video lecture is not available for Real-world Projects. Open the official Study Notes (PDF) for 10 hands-on Real-World Project Ideas you can build yourself!",
+  },
+
+  // === 06. APP DEVELOPMENT ===
+  "android-development": ytVideo(
+    "NMOdEHyMXBo",
+    "https://youtu.be/NMOdEHyMXBo?si=hMSIY0TTyWgCNyya",
+    "Android Development — Full Video Lecture",
+  ),
+  "java-and-kotlin": {
+    type: "youtube-series",
+    title: "Java & Kotlin — 2-Part Video Series",
+    watchUrl: "https://youtu.be/xTtL8E4LzTQ?si=V_R0w7lhoIiwUXyC",
+    videos: [
+      {
+        id: "xTtL8E4LzTQ",
+        dur: "Java",
+        title: "Java — Full Video Lecture",
+      },
+      {
+        id: "FlBhpm9aRUg",
+        dur: "Kotlin",
+        title: "Kotlin — Full Video Lecture",
+      },
+    ],
+  },
+  "android-studio": ytVideo(
+    "ubwEU7gZAgg",
+    "https://youtu.be/ubwEU7gZAgg?si=ukSvM6FLvODinyfZ",
+    "Android Studio — Full Video Lecture",
+  ),
+  "ios-development": ytPlaylist(
+    "PLtCBuHKmdxOcmrDx2pM4qNvzWF2NI_Qlo",
+    "https://youtube.com/playlist?list=PLtCBuHKmdxOcmrDx2pM4qNvzWF2NI_Qlo&si=6Wx9xA7R9lqr1e5n",
+    "iOS Development — Full Video Playlist",
+  ),
+  "swift-and-swiftui": {
+    type: "youtube-multi-playlist",
+    title: "Swift & SwiftUI — Full Video Playlists",
+    playlists: [
+      {
+        label: "Swift Playlist",
+        ...ytPlaylist(
+          "PLFhuYVkr0uHuK0vDiL9_R6VzhE6KCjvpf",
+          "https://youtube.com/playlist?list=PLFhuYVkr0uHuK0vDiL9_R6VzhE6KCjvpf&si=Tdb6y-erxaDrisHC",
+          "Swift — Full Video Playlist",
+        ),
+      },
+      {
+        label: "SwiftUI Playlist",
+        ...ytPlaylist(
+          "PLb5R4QC2DtFuRFJ35uPMhpY90s0VMNR-i",
+          "https://youtube.com/playlist?list=PLb5R4QC2DtFuRFJ35uPMhpY90s0VMNR-i&si=uml8dn86-RVunL4a",
+          "SwiftUI — Full Video Playlist",
+        ),
+      },
+    ],
+  },
+  "flutter-and-dart": {
+    type: "youtube-series",
+    title: "Flutter & Dart — 3-Part Video Series",
+    watchUrl: "https://youtu.be/j-LOab_PzzU?si=ZhqqEZ9wa8YP8To3",
+    videos: [
+      {
+        id: "j-LOab_PzzU",
+        dur: "Flutter",
+        title: "Flutter — Full Video Lecture",
+      },
+      {
+        id: "2Dv28R7p70o",
+        dur: "Dart 1",
+        title: "Dart Fundamentals — Part 1",
+      },
+      {
+        id: "NftHOCT04Pk",
+        dur: "Dart 2",
+        title: "Dart Continued & Advanced — Part 2",
+      },
+    ],
+  },
+  "react-native": ytVideo(
+    "JKccS9k56_I",
+    "https://youtu.be/JKccS9k56_I?si=EnqGyg9h7z_wRLqH",
+    "React Native — Full Video Lecture",
+  ),
+  "firebase-integration": ytVideo(
+    "4m-Wm3JsG84",
+    "https://youtu.be/4m-Wm3JsG84?si=6DSSWw1qz8sMbR4I",
+    "Firebase Integration — Full Video Lecture",
+  ),
+  "mobile-app-ui-ux": ytPlaylist(
+    "PLcfaF9xpcRDDPkDhwb1lEZkDUHKklfipL",
+    "https://youtube.com/playlist?list=PLcfaF9xpcRDDPkDhwb1lEZkDUHKklfipL&si=95TDwdSe1-DPgABM",
+    "Mobile App UI/UX — Full Video Playlist",
+  ),
+  "api-integration": ytVideo(
+    "rkPIftzu1pQ",
+    "https://youtu.be/rkPIftzu1pQ?si=3OVHy9OEZ2v9nvuO",
+    "API Integration — Full Video Lecture",
+  ),
+  "app-publishing": ytVideo(
+    "2JbdGXxh1V0",
+    "https://youtu.be/2JbdGXxh1V0?si=NQdG-0OOMppgSArq",
+    "App Publishing — Full Video Lecture",
+  ),
+
+  // === 07. CYBERSECURITY & ETHICAL HACKING ===
+  "cybersecurity-fundamentals": ytVideo(
+    "GxFK7miFTLI",
+    "https://youtu.be/GxFK7miFTLI?si=RuIYDmm0U9O12trl",
+    "Cybersecurity Fundamentals — Full Video Lecture",
+  ),
+  "computer-networking": ytVideo(
+    "vGjH9leVXaM",
+    "https://youtu.be/vGjH9leVXaM?si=MdkAewRySOwfa4LY",
+    "Computer Networking — Full Video Lecture",
+  ),
+  "linux-fundamentals": ytPlaylist(
+    "PL0tP8lerTbX3eUtBFS0Ir4_aFqKuXWjYZ",
+    "https://youtube.com/playlist?list=PL0tP8lerTbX3eUtBFS0Ir4_aFqKuXWjYZ&si=G19RhgFfeZV-MAgR",
+    "Linux Fundamentals — Full Video Playlist",
+  ),
+  cryptography: ytVideo(
+    "t8WlHvrDMm4",
+    "https://www.youtube.com/live/t8WlHvrDMm4?si=txzzhPde9uQwVhrO",
+    "Cryptography — Full Video Lecture",
+  ),
+  "network-security": ytVideo(
+    "i9Rncv1JU-k",
+    "https://www.youtube.com/live/i9Rncv1JU-k?si=hXauHPnVPaivZp0z",
+    "Network Security — Full Video Lecture",
+  ),
+  "web-application-security": {
+    type: "youtube-series",
+    title: "Web Application Security — 2-Part Video Series",
+    watchUrl: "https://youtu.be/pG2wDIG3Kww?si=deG8NEOOYK-bQhre",
+    videos: [
+      {
+        id: "pG2wDIG3Kww",
+        dur: "Part 1",
+        title: "Web Application Security — Lecture 1",
+      },
+      {
+        id: "mVCPqDo2wiM",
+        dur: "Part 2",
+        title: "Web Application Security — Lecture 2",
+      },
+    ],
+  },
+  "ethical-hacking-fundamentals": ytVideo(
+    "JkvZGc6fKBs",
+    "https://youtu.be/JkvZGc6fKBs?si=saogELReM2_uOt1O",
+    "Ethical Hacking Fundamentals — Full Video Lecture",
+  ),
+  "authorized-penetration-testing": ytVideo(
+    "NGCy2P-4bPk",
+    "https://www.youtube.com/live/NGCy2P-4bPk?si=OpBJ3XXj_xRLCbLt",
+    "Authorized Penetration Testing — Full Video Lecture",
+  ),
+  "vulnerability-assessment": ytVideo(
+    "nYOQoy_2m-I",
+    "https://youtu.be/nYOQoy_2m-I?si=Tt9nbPumSij3OOi8",
+    "Vulnerability Assessment — Full Video Lecture",
+  ),
+  "digital-forensics": ytVideo(
+    "vD7uJ8aP0zA",
+    "https://youtu.be/vD7uJ8aP0zA?si=gdY4lwPuldsGd8ea",
+    "Digital Forensics — Full Video Lecture",
+  ),
+  "soc-analyst-training": {
+    type: "youtube-series",
+    title: "SOC Analyst Training — 2-Part Video Series",
+    watchUrl: "https://www.youtube.com/live/41ue56PyYc8?si=IK7YxIRLMLjzQjJE",
+    videos: [
+      {
+        id: "41ue56PyYc8",
+        dur: "Part 1",
+        title: "SOC Analyst Training — Lecture 1",
+      },
+      {
+        id: "Jf6VXKoMyvs",
+        dur: "Part 2",
+        title: "SOC Analyst Training — Lecture 2",
+      },
+    ],
+  },
+  "cloud-security": ytPlaylist(
+    "PLxlnw7Sfbtf89Pt8njWGOVAGRYQIhxMob",
+    "https://youtube.com/playlist?list=PLxlnw7Sfbtf89Pt8njWGOVAGRYQIhxMob&si=Bc44vBww4FvH0N4T",
+    "Cloud Security — Full Video Playlist",
+  ),
+  "incident-response": ytPlaylist(
+    "PLi04cDmxUX2tyKB87n1wsBtYEGgmmrTrg",
+    "https://youtube.com/playlist?list=PLi04cDmxUX2tyKB87n1wsBtYEGgmmrTrg&si=zSpfVrjXtotb15D8",
+    "Incident Response — Full Video Playlist",
+  ),
+  "security-practice-labs": ytPlaylist(
+    "PL3ljjyal211AbTqlxSo6CGBiVqsXw8wrp",
+    "https://youtube.com/playlist?list=PL3ljjyal211AbTqlxSo6CGBiVqsXw8wrp&si=boNbhcAVHWDmHawv",
+    "Security Practice Labs — Full Video Playlist",
+  ),
+  "ctf-challenges": ytVideo(
+    "R1gKXzxYypw",
+    "https://www.youtube.com/live/R1gKXzxYypw?si=nEjySlAkC7VwmGPO",
+    "CTF Challenges — Full Video Lecture",
+  ),
+  "cyber-laws-and-ethics": ytPlaylist(
+    "PLriuNQ2Ay5VWU_Y54CYivds7YUeZ6Q7lW",
+    "https://youtube.com/playlist?list=PLriuNQ2Ay5VWU_Y54CYivds7YUeZ6Q7lW&si=j5rTXKGw6sCI-d2Y",
+    "Cyber Laws & Ethics — Full Video Playlist",
+  ),
 };
 
 function readJson(key, fallback) {
@@ -446,7 +779,7 @@ function parseVideoUrl(rawUrl) {
     return ytPlaylist(listMatch[1], clean, "Custom YouTube Playlist");
   }
   const ytMatch = clean.match(
-    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/,
+    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/,
   );
   if (ytMatch) {
     return ytVideo(ytMatch[1], clean, "Custom YouTube Lecture");
@@ -510,8 +843,8 @@ export default function SkillVideoLecture({
 }) {
   const storageKey = `${sectionId}::${skillSlug}`;
   const slides = useMemo(
-    () => getSkillConcepts(skillSlug, skillName, sectionTitle),
-    [skillSlug, skillName, sectionTitle],
+    () => getSkillConcepts(skillSlug, skillName, sectionTitle, sectionId),
+    [skillSlug, skillName, sectionTitle, sectionId],
   );
 
   const [customVideos, setCustomVideos] = useState(() =>
@@ -523,7 +856,14 @@ export default function SkillVideoLecture({
 
   const defaultVideo = DEFAULT_SKILL_VIDEOS[skillSlug] || null;
   const savedCustom = customVideos[storageKey] || null;
-  const activeVideo = savedCustom || defaultVideo;
+  const rawActiveVideo = savedCustom || defaultVideo;
+  const isMultiPlaylist = rawActiveVideo?.type === "youtube-multi-playlist";
+  const multiPlaylists = isMultiPlaylist ? rawActiveVideo.playlists || [] : [];
+  const [activePlaylistTab, setActivePlaylistTab] = useState(0);
+  const activeVideo =
+    isMultiPlaylist && multiPlaylists.length
+      ? multiPlaylists[Math.min(activePlaylistTab, multiPlaylists.length - 1)]
+      : rawActiveVideo;
   const isUnavailable = activeVideo?.type === "unavailable";
   const isSeries = activeVideo?.type === "youtube-series";
   const isPlaylist =
@@ -606,6 +946,7 @@ export default function SkillVideoLecture({
     setShowUrlForm(false);
     setUrlErr("");
     setYtStatus("idle");
+    setActivePlaylistTab(0);
     const curSaved = readJson(CUSTOM_VIDEOS_KEY, {})[storageKey];
     const curDefault = DEFAULT_SKILL_VIDEOS[skillSlug];
     setPlayerMode(curSaved || curDefault ? "video" : "interactive");
@@ -1743,7 +2084,9 @@ export default function SkillVideoLecture({
                   <ListVideo size={13} /> PLAYLIST
                 </span>
                 <strong>
-                  {skillName} Course Series
+                  {isMultiPlaylist && activeVideo?.label
+                    ? `${skillName} · ${activeVideo.label}`
+                    : `${skillName} Course Series`}
                 </strong>
               </div>
               <span className="level-pill">
@@ -1752,6 +2095,36 @@ export default function SkillVideoLecture({
                   : "YouTube Series"}
               </span>
             </div>
+
+            {isMultiPlaylist && multiPlaylists.length > 1 && (
+              <div
+                className="vl-yt-pl-nav"
+                role="tablist"
+                aria-label="Choose course playlist"
+              >
+                {multiPlaylists.map((pl, idx) => (
+                  <button
+                    key={pl.playlistId}
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === activePlaylistTab}
+                    className={
+                      idx === activePlaylistTab
+                        ? "primary vl-sm-btn"
+                        : "secondary vl-sm-btn"
+                    }
+                    onClick={() => {
+                      setActivePlaylistTab(idx);
+                      setActiveEpIdx(0);
+                      setPlaylistIds([]);
+                      setYtStatus("idle");
+                    }}
+                  >
+                    <ListVideo size={13} /> {pl.label}
+                  </button>
+                ))}
+              </div>
+            )}
 
             {(isSeries ? seriesVideos.length : playlistIds.length) > 0 && (
               <div className="vl-yt-pl-nav">

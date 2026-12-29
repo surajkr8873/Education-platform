@@ -527,11 +527,579 @@ export const STUDY_NOTE_PDFS = {
     author: "Suraj Kumar",
     subtitle: "Data Structures & Algorithms · Topic 12 Study Notes (PDF)",
   },
+
+  // === 05. WEB DEVELOPMENT (FRONTEND · BACKEND · FULL STACK) ===
+  html: {
+    number: "01",
+    skillSlug: "html",
+    sectionId: "web-development",
+    folder: "EduPath_Web_Development_Basic_to_Advanced_Detailed/01_Frontend",
+    title: "HTML",
+    fileName: "EduPath_01_HTML.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Web Development · Frontend 01 Study Notes (PDF)",
+  },
+  css: {
+    number: "02",
+    skillSlug: "css",
+    sectionId: "web-development",
+    folder: "EduPath_Web_Development_Basic_to_Advanced_Detailed/01_Frontend",
+    title: "CSS",
+    fileName: "EduPath_02_CSS.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Web Development · Frontend 02 Study Notes (PDF)",
+  },
+  "web-development::javascript": {
+    number: "03",
+    skillSlug: "javascript",
+    sectionId: "web-development",
+    folder: "EduPath_Web_Development_Basic_to_Advanced_Detailed/01_Frontend",
+    title: "JavaScript (Web Frontend)",
+    fileName: "EduPath_03_JavaScript.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Web Development · Frontend 03 Study Notes (PDF)",
+  },
+  bootstrap: {
+    number: "04",
+    skillSlug: "bootstrap",
+    sectionId: "web-development",
+    folder: "EduPath_Web_Development_Basic_to_Advanced_Detailed/01_Frontend",
+    title: "Bootstrap",
+    fileName: "EduPath_04_Bootstrap.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Web Development · Frontend 04 Study Notes (PDF)",
+  },
+  "tailwind-css": {
+    number: "05",
+    skillSlug: "tailwind-css",
+    sectionId: "web-development",
+    folder: "EduPath_Web_Development_Basic_to_Advanced_Detailed/01_Frontend",
+    title: "Tailwind CSS",
+    fileName: "EduPath_05_Tailwind_CSS.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Web Development · Frontend 05 Study Notes (PDF)",
+  },
+  "react-js": {
+    number: "06",
+    skillSlug: "react-js",
+    sectionId: "web-development",
+    folder: "EduPath_Web_Development_Basic_to_Advanced_Detailed/01_Frontend",
+    title: "React.js",
+    fileName: "EduPath_06_React_js.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Web Development · Frontend 06 Study Notes (PDF)",
+  },
+  "next-js": {
+    number: "07",
+    skillSlug: "next-js",
+    sectionId: "web-development",
+    folder: "EduPath_Web_Development_Basic_to_Advanced_Detailed/01_Frontend",
+    title: "Next.js",
+    fileName: "EduPath_07_Next_js.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Web Development · Frontend 07 Study Notes (PDF)",
+  },
+  angular: {
+    number: "08",
+    skillSlug: "angular",
+    sectionId: "web-development",
+    folder: "EduPath_Web_Development_Basic_to_Advanced_Detailed/01_Frontend",
+    title: "Angular",
+    fileName: "EduPath_08_Angular.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Web Development · Frontend 08 Study Notes (PDF)",
+  },
+  "vue-js": {
+    number: "09",
+    skillSlug: "vue-js",
+    sectionId: "web-development",
+    folder: "EduPath_Web_Development_Basic_to_Advanced_Detailed/01_Frontend",
+    title: "Vue.js",
+    fileName: "EduPath_09_Vue_js.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Web Development · Frontend 09 Study Notes (PDF)",
+  },
+  "node-js": {
+    number: "10",
+    skillSlug: "node-js",
+    sectionId: "web-development",
+    folder: "EduPath_Web_Development_Basic_to_Advanced_Detailed/02_Backend",
+    title: "Node.js",
+    fileName: "EduPath_10_Node_js.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Web Development · Backend 10 Study Notes (PDF)",
+  },
+  "express-js": {
+    number: "11",
+    skillSlug: "express-js",
+    sectionId: "web-development",
+    folder: "EduPath_Web_Development_Basic_to_Advanced_Detailed/02_Backend",
+    title: "Express.js",
+    fileName: "EduPath_11_Express_js.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Web Development · Backend 11 Study Notes (PDF)",
+  },
+  django: {
+    number: "12",
+    skillSlug: "django",
+    sectionId: "web-development",
+    folder: "EduPath_Web_Development_Basic_to_Advanced_Detailed/02_Backend",
+    title: "Django",
+    fileName: "EduPath_12_Django.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Web Development · Backend 12 Study Notes (PDF)",
+  },
+  flask: {
+    number: "13",
+    skillSlug: "flask",
+    sectionId: "web-development",
+    folder: "EduPath_Web_Development_Basic_to_Advanced_Detailed/02_Backend",
+    title: "Flask",
+    fileName: "EduPath_13_Flask.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Web Development · Backend 13 Study Notes (PDF)",
+  },
+  fastapi: {
+    number: "14",
+    skillSlug: "fastapi",
+    sectionId: "web-development",
+    folder: "EduPath_Web_Development_Basic_to_Advanced_Detailed/02_Backend",
+    title: "FastAPI",
+    fileName: "EduPath_14_FastAPI.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Web Development · Backend 14 Study Notes (PDF)",
+  },
+  "web-development::php": {
+    number: "15",
+    skillSlug: "php",
+    sectionId: "web-development",
+    folder: "EduPath_Web_Development_Basic_to_Advanced_Detailed/02_Backend",
+    title: "PHP (Web Backend)",
+    fileName: "EduPath_15_PHP.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Web Development · Backend 15 Study Notes (PDF)",
+  },
+  laravel: {
+    number: "16",
+    skillSlug: "laravel",
+    sectionId: "web-development",
+    folder: "EduPath_Web_Development_Basic_to_Advanced_Detailed/02_Backend",
+    title: "Laravel",
+    fileName: "EduPath_16_Laravel.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Web Development · Backend 16 Study Notes (PDF)",
+  },
+  "rest-api": {
+    number: "17",
+    skillSlug: "rest-api",
+    sectionId: "web-development",
+    folder: "EduPath_Web_Development_Basic_to_Advanced_Detailed/02_Backend",
+    title: "REST API",
+    fileName: "EduPath_17_REST_API.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Web Development · Backend 17 Study Notes (PDF)",
+  },
+  "authentication-and-authorization": {
+    number: "18",
+    skillSlug: "authentication-and-authorization",
+    sectionId: "web-development",
+    folder: "EduPath_Web_Development_Basic_to_Advanced_Detailed/02_Backend",
+    title: "Authentication & Authorization",
+    fileName: "EduPath_18_Authentication_Authorization.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Web Development · Backend 18 Study Notes (PDF)",
+  },
+  "mern-stack": {
+    number: "19",
+    skillSlug: "mern-stack",
+    sectionId: "web-development",
+    folder: "EduPath_Web_Development_Basic_to_Advanced_Detailed/03_Full_Stack",
+    title: "MERN Stack",
+    fileName: "EduPath_19_MERN_Stack.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Web Development · Full Stack 19 Study Notes (PDF)",
+  },
+  "mean-stack": {
+    number: "20",
+    skillSlug: "mean-stack",
+    sectionId: "web-development",
+    folder: "EduPath_Web_Development_Basic_to_Advanced_Detailed/03_Full_Stack",
+    title: "MEAN Stack",
+    fileName: "EduPath_20_MEAN_Stack.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Web Development · Full Stack 20 Study Notes (PDF)",
+  },
+  "python-full-stack": {
+    number: "21",
+    skillSlug: "python-full-stack",
+    sectionId: "web-development",
+    folder: "EduPath_Web_Development_Basic_to_Advanced_Detailed/03_Full_Stack",
+    title: "Python Full Stack",
+    fileName: "EduPath_21_Python_Full_Stack.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Web Development · Full Stack 21 Study Notes (PDF)",
+  },
+  "website-hosting-and-deployment": {
+    number: "22",
+    skillSlug: "website-hosting-and-deployment",
+    sectionId: "web-development",
+    folder: "EduPath_Web_Development_Basic_to_Advanced_Detailed/03_Full_Stack",
+    title: "Website Hosting & Deployment",
+    fileName: "EduPath_22_Website_Hosting_and_Deployment.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Web Development · Full Stack 22 Study Notes (PDF)",
+  },
+  "real-world-projects": {
+    number: "23",
+    skillSlug: "real-world-projects",
+    sectionId: "web-development",
+    folder: "EduPath_Web_Development_Basic_to_Advanced_Detailed/03_Full_Stack",
+    title: "Real-world Projects",
+    fileName: "EduPath_23_Real_World_Projects.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Web Development · Full Stack 23 Study Notes (PDF)",
+  },
+
+  // === 06. APP DEVELOPMENT (12 PDFs) ===
+  "android-development": {
+    number: "01",
+    skillSlug: "android-development",
+    sectionId: "app-development",
+    folder: "EduPath_Mobile_App_Development_Basic_to_Advanced",
+    title: "Android Development",
+    fileName: "EduPath_01_Android_Development.pdf",
+    author: "Suraj Kumar",
+    subtitle: "App Development · Course 01 Study Notes (PDF)",
+  },
+  "java-and-kotlin": {
+    number: "02",
+    skillSlug: "java-and-kotlin",
+    sectionId: "app-development",
+    folder: "EduPath_Mobile_App_Development_Basic_to_Advanced",
+    title: "Java & Kotlin",
+    fileName: "EduPath_02_Java_and_Kotlin.pdf",
+    author: "Suraj Kumar",
+    subtitle: "App Development · Course 02 Study Notes (PDF)",
+    tabLabel: "Java & Kotlin (App Dev)",
+    extraPdfs: [
+      {
+        number: "04",
+        folder: "EduPath_Programming_and_Development",
+        title: "Java (Language Notes)",
+        tabLabel: "Java (Language PDF)",
+        fileName: "EduPath_04_Java.pdf",
+        author: "Suraj Kumar",
+      },
+      {
+        number: "10",
+        folder: "EduPath_Programming_and_Development",
+        title: "Kotlin (Language Notes)",
+        tabLabel: "Kotlin (Language PDF)",
+        fileName: "EduPath_10_Kotlin.pdf",
+        author: "Suraj Kumar",
+      },
+    ],
+  },
+  "android-studio": {
+    number: "03",
+    skillSlug: "android-studio",
+    sectionId: "app-development",
+    folder: "EduPath_Mobile_App_Development_Basic_to_Advanced",
+    title: "Android Studio",
+    fileName: "EduPath_03_Android_Studio.pdf",
+    author: "Suraj Kumar",
+    subtitle: "App Development · Course 03 Study Notes (PDF)",
+  },
+  "ios-development": {
+    number: "04",
+    skillSlug: "ios-development",
+    sectionId: "app-development",
+    folder: "EduPath_Mobile_App_Development_Basic_to_Advanced",
+    title: "iOS Development",
+    fileName: "EduPath_04_iOS_Development.pdf",
+    author: "Suraj Kumar",
+    subtitle: "App Development · Course 04 Study Notes (PDF)",
+  },
+  "swift-and-swiftui": {
+    number: "05",
+    skillSlug: "swift-and-swiftui",
+    sectionId: "app-development",
+    folder: "EduPath_Mobile_App_Development_Basic_to_Advanced",
+    title: "Swift & SwiftUI",
+    fileName: "EduPath_05_Swift_and_SwiftUI.pdf",
+    author: "Suraj Kumar",
+    subtitle: "App Development · Course 05 Study Notes (PDF)",
+    tabLabel: "Swift & SwiftUI (App Dev)",
+    extraPdfs: [
+      {
+        number: "11",
+        folder: "EduPath_Programming_and_Development",
+        title: "Swift (Language Notes)",
+        tabLabel: "Swift (Language PDF)",
+        fileName: "EduPath_11_Swift.pdf",
+        author: "Suraj Kumar",
+      },
+    ],
+  },
+  "flutter-and-dart": {
+    number: "06",
+    skillSlug: "flutter-and-dart",
+    sectionId: "app-development",
+    folder: "EduPath_Mobile_App_Development_Basic_to_Advanced",
+    title: "Flutter & Dart",
+    fileName: "EduPath_06_Flutter_and_Dart.pdf",
+    author: "Suraj Kumar",
+    subtitle: "App Development · Course 06 Study Notes (PDF)",
+    tabLabel: "Flutter & Dart (App Dev)",
+    extraPdfs: [
+      {
+        number: "13",
+        folder: "EduPath_Programming_and_Development",
+        title: "Flutter (Language Notes)",
+        tabLabel: "Flutter (PDF)",
+        fileName: "EduPath_13_Flutter.pdf",
+        author: "Suraj Kumar",
+      },
+      {
+        number: "12",
+        folder: "EduPath_Programming_and_Development",
+        title: "Dart (Language Notes)",
+        tabLabel: "Dart (PDF)",
+        fileName: "EduPath_12_Dart.pdf",
+        author: "Suraj Kumar",
+      },
+    ],
+  },
+  "react-native": {
+    number: "07",
+    skillSlug: "react-native",
+    sectionId: "app-development",
+    folder: "EduPath_Mobile_App_Development_Basic_to_Advanced",
+    title: "React Native",
+    fileName: "EduPath_07_React_Native.pdf",
+    author: "Suraj Kumar",
+    subtitle: "App Development · Course 07 Study Notes (PDF)",
+  },
+  "firebase-integration": {
+    number: "08",
+    skillSlug: "firebase-integration",
+    sectionId: "app-development",
+    folder: "EduPath_Mobile_App_Development_Basic_to_Advanced",
+    title: "Firebase Integration",
+    fileName: "EduPath_08_Firebase_Integration.pdf",
+    author: "Suraj Kumar",
+    subtitle: "App Development · Course 08 Study Notes (PDF)",
+  },
+  "mobile-app-ui-ux": {
+    number: "09",
+    skillSlug: "mobile-app-ui-ux",
+    sectionId: "app-development",
+    folder: "EduPath_Mobile_App_Development_Basic_to_Advanced",
+    title: "Mobile App UI/UX",
+    fileName: "EduPath_09_Mobile_App_UI_UX.pdf",
+    author: "Suraj Kumar",
+    subtitle: "App Development · Course 09 Study Notes (PDF)",
+  },
+  "api-integration": {
+    number: "10",
+    skillSlug: "api-integration",
+    sectionId: "app-development",
+    folder: "EduPath_Mobile_App_Development_Basic_to_Advanced",
+    title: "API Integration",
+    fileName: "EduPath_10_API_Integration.pdf",
+    author: "Suraj Kumar",
+    subtitle: "App Development · Course 10 Study Notes (PDF)",
+  },
+  "app-testing": {
+    number: "11",
+    skillSlug: "app-testing",
+    sectionId: "app-development",
+    folder: "EduPath_Mobile_App_Development_Basic_to_Advanced",
+    title: "App Testing",
+    fileName: "EduPath_11_App_Testing.pdf",
+    author: "Suraj Kumar",
+    subtitle: "App Development · Course 11 Study Notes (PDF)",
+  },
+  "app-publishing": {
+    number: "12",
+    skillSlug: "app-publishing",
+    sectionId: "app-development",
+    folder: "EduPath_Mobile_App_Development_Basic_to_Advanced",
+    title: "App Publishing",
+    fileName: "EduPath_12_App_Publishing.pdf",
+    author: "Suraj Kumar",
+    subtitle: "App Development · Course 12 Study Notes (PDF)",
+  },
+
+  // === 07. CYBERSECURITY & ETHICAL HACKING (16 PDFs) ===
+  "cybersecurity-fundamentals": {
+    number: "01",
+    skillSlug: "cybersecurity-fundamentals",
+    sectionId: "cybersecurity-and-ethical-hacking",
+    folder: "EduPath_Cybersecurity_and_Ethical_Hacking_Basic_to_Advanced",
+    title: "Cybersecurity Fundamentals",
+    fileName: "EduPath_01_Cybersecurity_Fundamentals.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Cybersecurity & Ethical Hacking · Course 01 Study Notes (PDF)",
+  },
+  "computer-networking": {
+    number: "02",
+    skillSlug: "computer-networking",
+    sectionId: "cybersecurity-and-ethical-hacking",
+    folder: "EduPath_Cybersecurity_and_Ethical_Hacking_Basic_to_Advanced",
+    title: "Computer Networking",
+    fileName: "EduPath_02_Computer_Networking.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Cybersecurity & Ethical Hacking · Course 02 Study Notes (PDF)",
+  },
+  "linux-fundamentals": {
+    number: "03",
+    skillSlug: "linux-fundamentals",
+    sectionId: "cybersecurity-and-ethical-hacking",
+    folder: "EduPath_Cybersecurity_and_Ethical_Hacking_Basic_to_Advanced",
+    title: "Linux Fundamentals",
+    fileName: "EduPath_03_Linux_Fundamentals.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Cybersecurity & Ethical Hacking · Course 03 Study Notes (PDF)",
+  },
+  cryptography: {
+    number: "04",
+    skillSlug: "cryptography",
+    sectionId: "cybersecurity-and-ethical-hacking",
+    folder: "EduPath_Cybersecurity_and_Ethical_Hacking_Basic_to_Advanced",
+    title: "Cryptography",
+    fileName: "EduPath_04_Cryptography.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Cybersecurity & Ethical Hacking · Course 04 Study Notes (PDF)",
+  },
+  "network-security": {
+    number: "05",
+    skillSlug: "network-security",
+    sectionId: "cybersecurity-and-ethical-hacking",
+    folder: "EduPath_Cybersecurity_and_Ethical_Hacking_Basic_to_Advanced",
+    title: "Network Security",
+    fileName: "EduPath_05_Network_Security.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Cybersecurity & Ethical Hacking · Course 05 Study Notes (PDF)",
+  },
+  "web-application-security": {
+    number: "06",
+    skillSlug: "web-application-security",
+    sectionId: "cybersecurity-and-ethical-hacking",
+    folder: "EduPath_Cybersecurity_and_Ethical_Hacking_Basic_to_Advanced",
+    title: "Web Application Security",
+    fileName: "EduPath_06_Web_Application_Security.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Cybersecurity & Ethical Hacking · Course 06 Study Notes (PDF)",
+  },
+  "ethical-hacking-fundamentals": {
+    number: "07",
+    skillSlug: "ethical-hacking-fundamentals",
+    sectionId: "cybersecurity-and-ethical-hacking",
+    folder: "EduPath_Cybersecurity_and_Ethical_Hacking_Basic_to_Advanced",
+    title: "Ethical Hacking Fundamentals",
+    fileName: "EduPath_07_Ethical_Hacking_Fundamentals.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Cybersecurity & Ethical Hacking · Course 07 Study Notes (PDF)",
+  },
+  "authorized-penetration-testing": {
+    number: "08",
+    skillSlug: "authorized-penetration-testing",
+    sectionId: "cybersecurity-and-ethical-hacking",
+    folder: "EduPath_Cybersecurity_and_Ethical_Hacking_Basic_to_Advanced",
+    title: "Authorized Penetration Testing",
+    fileName: "EduPath_08_Authorized_Penetration_Testing.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Cybersecurity & Ethical Hacking · Course 08 Study Notes (PDF)",
+  },
+  "vulnerability-assessment": {
+    number: "09",
+    skillSlug: "vulnerability-assessment",
+    sectionId: "cybersecurity-and-ethical-hacking",
+    folder: "EduPath_Cybersecurity_and_Ethical_Hacking_Basic_to_Advanced",
+    title: "Vulnerability Assessment",
+    fileName: "EduPath_09_Vulnerability_Assessment.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Cybersecurity & Ethical Hacking · Course 09 Study Notes (PDF)",
+  },
+  "digital-forensics": {
+    number: "10",
+    skillSlug: "digital-forensics",
+    sectionId: "cybersecurity-and-ethical-hacking",
+    folder: "EduPath_Cybersecurity_and_Ethical_Hacking_Basic_to_Advanced",
+    title: "Digital Forensics",
+    fileName: "EduPath_10_Digital_Forensics.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Cybersecurity & Ethical Hacking · Course 10 Study Notes (PDF)",
+  },
+  "soc-analyst-training": {
+    number: "11",
+    skillSlug: "soc-analyst-training",
+    sectionId: "cybersecurity-and-ethical-hacking",
+    folder: "EduPath_Cybersecurity_and_Ethical_Hacking_Basic_to_Advanced",
+    title: "SOC Analyst Training",
+    fileName: "EduPath_11_SOC_Analyst_Training.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Cybersecurity & Ethical Hacking · Course 11 Study Notes (PDF)",
+  },
+  "cloud-security": {
+    number: "12",
+    skillSlug: "cloud-security",
+    sectionId: "cybersecurity-and-ethical-hacking",
+    folder: "EduPath_Cybersecurity_and_Ethical_Hacking_Basic_to_Advanced",
+    title: "Cloud Security",
+    fileName: "EduPath_12_Cloud_Security.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Cybersecurity & Ethical Hacking · Course 12 Study Notes (PDF)",
+  },
+  "incident-response": {
+    number: "13",
+    skillSlug: "incident-response",
+    sectionId: "cybersecurity-and-ethical-hacking",
+    folder: "EduPath_Cybersecurity_and_Ethical_Hacking_Basic_to_Advanced",
+    title: "Incident Response",
+    fileName: "EduPath_13_Incident_Response.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Cybersecurity & Ethical Hacking · Course 13 Study Notes (PDF)",
+  },
+  "security-practice-labs": {
+    number: "14",
+    skillSlug: "security-practice-labs",
+    sectionId: "cybersecurity-and-ethical-hacking",
+    folder: "EduPath_Cybersecurity_and_Ethical_Hacking_Basic_to_Advanced",
+    title: "Security Practice Labs",
+    fileName: "EduPath_14_Security_Practice_Labs.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Cybersecurity & Ethical Hacking · Course 14 Study Notes (PDF)",
+  },
+  "ctf-challenges": {
+    number: "15",
+    skillSlug: "ctf-challenges",
+    sectionId: "cybersecurity-and-ethical-hacking",
+    folder: "EduPath_Cybersecurity_and_Ethical_Hacking_Basic_to_Advanced",
+    title: "CTF Challenges",
+    fileName: "EduPath_15_CTF_Challenges.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Cybersecurity & Ethical Hacking · Course 15 Study Notes (PDF)",
+  },
+  "cyber-laws-and-ethics": {
+    number: "16",
+    skillSlug: "cyber-laws-and-ethics",
+    sectionId: "cybersecurity-and-ethical-hacking",
+    folder: "EduPath_Cybersecurity_and_Ethical_Hacking_Basic_to_Advanced",
+    title: "Cyber Laws & Ethics",
+    fileName: "EduPath_16_Cyber_Laws_and_Ethics.pdf",
+    author: "Suraj Kumar",
+    subtitle: "Cybersecurity & Ethical Hacking · Course 16 Study Notes (PDF)",
+  },
 };
 
 export const STUDY_NOTE_PDF_LIST = Object.values(STUDY_NOTE_PDFS);
 
-export function getStudyNotePdf(skillSlug) {
+export function getStudyNotePdf(skillSlug, sectionId = "") {
+  if (sectionId && STUDY_NOTE_PDFS[`${sectionId}::${skillSlug}`]) {
+    return STUDY_NOTE_PDFS[`${sectionId}::${skillSlug}`];
+  }
   return STUDY_NOTE_PDFS[skillSlug] || null;
 }
 
@@ -540,7 +1108,12 @@ export function studyNotePdfCandidates(notePdf) {
   const folder = notePdf.folder || "EduPath_Computer_Fundamentals";
   const fileName = notePdf.fileName || "";
   if (!fileName) return [];
-  const rel = `${encodeURIComponent(folder)}/${encodeURIComponent(fileName)}`;
+  const encodedFolder = folder
+    .split("/")
+    .filter(Boolean)
+    .map(encodeURIComponent)
+    .join("/");
+  const rel = `${encodedFolder}/${encodeURIComponent(fileName)}`;
   const isFileProtocol =
     typeof window !== "undefined" && window.location.protocol === "file:";
   if (staticPreview) {
@@ -561,7 +1134,17 @@ export default function SkillStudyNotes({
   accent = "lime",
   onClose,
 }) {
-  const candidates = studyNotePdfCandidates(notePdf);
+  const pdfList = notePdf
+    ? [notePdf, ...(Array.isArray(notePdf.extraPdfs) ? notePdf.extraPdfs : [])]
+    : [];
+  const [activeIdx, setActiveIdx] = useState(0);
+
+  useEffect(() => {
+    setActiveIdx(0);
+  }, [notePdf?.fileName, notePdf?.skillSlug]);
+
+  const currentPdf = pdfList[activeIdx] || notePdf;
+  const candidates = studyNotePdfCandidates(currentPdf);
   const primaryHref = candidates[0] || "";
   const [resolvedHref, setResolvedHref] = useState(primaryHref);
 
@@ -595,30 +1178,30 @@ export default function SkillStudyNotes({
     };
   }, [primaryHref]);
 
-  if (!notePdf) return null;
+  if (!currentPdf) return null;
   const pdfHref = resolvedHref || primaryHref;
 
   return (
     <section
       className="study-notes-shell panel"
       data-accent={accent}
-      aria-label={`${notePdf.title} Study Notes PDF`}
+      aria-label={`${currentPdf.title} Study Notes PDF`}
     >
       <div className="sn-header">
         <div className="sn-header-copy">
           <span className="eyebrow">
             <span className="dash" />
-            OFFICIAL STUDY NOTES · PDF {notePdf.number} · BY{" "}
-            {notePdf.author.toUpperCase()}
+            OFFICIAL STUDY NOTES · PDF {currentPdf.number} · BY{" "}
+            {(currentPdf.author || "Suraj Kumar").toUpperCase()}
           </span>
-          <h2>{notePdf.title} — Study Notes</h2>
+          <h2>{currentPdf.title} — Study Notes</h2>
         </div>
 
         <div className="sn-header-actions">
           <a
             className="primary vl-sm-btn"
             href={pdfHref}
-            download={notePdf.fileName}
+            download={currentPdf.fileName}
           >
             <Download size={14} /> Download PDF
           </a>
@@ -646,17 +1229,42 @@ export default function SkillStudyNotes({
         </div>
       </div>
 
+      {pdfList.length > 1 && (
+        <div
+          className="sn-pdf-tabs"
+          role="tablist"
+          aria-label="Included study note PDFs"
+          style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}
+        >
+          {pdfList.map((item, idx) => (
+            <button
+              key={`${item.folder}/${item.fileName}`}
+              type="button"
+              role="tab"
+              aria-selected={idx === activeIdx}
+              className={
+                idx === activeIdx ? "primary vl-sm-btn" : "secondary vl-sm-btn"
+              }
+              onClick={() => setActiveIdx(idx)}
+            >
+              <FileText size={13} /> {item.tabLabel || item.title}
+            </button>
+          ))}
+        </div>
+      )}
+
       <div className="sn-viewer-wrap">
         <iframe
+          key={pdfHref}
           className="sn-viewer-frame"
-          title={`${notePdf.title} Study Notes PDF`}
+          title={`${currentPdf.title} Study Notes PDF`}
           src={`${pdfHref}#toolbar=1&navpanes=0&view=FitH`}
         />
       </div>
 
       <div className="sn-footer">
         <span>
-          <FileText size={14} /> {notePdf.fileName}
+          <FileText size={14} /> {currentPdf.fileName}
         </span>
         <a
           className="text-link"
