@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Download,
@@ -535,16 +535,25 @@ export function getStudyNotePdf(skillSlug) {
   return STUDY_NOTE_PDFS[skillSlug] || null;
 }
 
-export function studyNotePdfUrl(notePdf) {
-  if (!notePdf) return "";
+export function studyNotePdfCandidates(notePdf) {
+  if (!notePdf) return [];
   const folder = notePdf.folder || "EduPath_Computer_Fundamentals";
   const fileName = notePdf.fileName || "";
-  if (!fileName) return "";
+  if (!fileName) return [];
   const rel = `${encodeURIComponent(folder)}/${encodeURIComponent(fileName)}`;
+  const isFileProtocol =
+    typeof window !== "undefined" && window.location.protocol === "file:";
   if (staticPreview) {
-    return new URL("./assets/" + rel, document.baseURI).href;
+    if (isFileProtocol) {
+      return [new URL("./assets/" + rel, document.baseURI).href];
+    }
+    return ["/assets/" + rel, "/notes-pdf/" + rel];
   }
-  return "/notes-pdf/" + rel;
+  return ["/notes-pdf/" + rel, "/assets/" + rel];
+}
+
+export function studyNotePdfUrl(notePdf) {
+  return studyNotePdfCandidates(notePdf)[0] || "";
 }
 
 export default function SkillStudyNotes({
@@ -552,8 +561,42 @@ export default function SkillStudyNotes({
   accent = "lime",
   onClose,
 }) {
+  const candidates = studyNotePdfCandidates(notePdf);
+  const primaryHref = candidates[0] || "";
+  const [resolvedHref, setResolvedHref] = useState(primaryHref);
+
+  useEffect(() => {
+    setResolvedHref(primaryHref);
+    if (
+      !primaryHref ||
+      candidates.length < 2 ||
+      typeof window === "undefined" ||
+      window.location.protocol === "file:"
+    ) {
+      return;
+    }
+    let active = true;
+    (async () => {
+      for (const candidate of candidates) {
+        try {
+          const res = await fetch(candidate, { method: "HEAD" });
+          const ct = (res.headers.get("content-type") || "").toLowerCase();
+          if (res.ok && !ct.includes("text/html")) {
+            if (active) setResolvedHref(candidate);
+            return;
+          }
+        } catch {
+          // try next candidate
+        }
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, [primaryHref]);
+
   if (!notePdf) return null;
-  const pdfHref = studyNotePdfUrl(notePdf);
+  const pdfHref = resolvedHref || primaryHref;
 
   return (
     <section

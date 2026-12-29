@@ -1,52 +1,104 @@
 import { defineConfig } from "vite";
 import { createReadStream, existsSync, statSync } from "node:fs";
-import { cp, stat } from "node:fs/promises";
+import { copyFile, mkdir, readdir } from "node:fs/promises";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { api } from "../backend/node-api.mjs";
 import { manualChunks } from "./scripts/chunks.mjs";
 
-const backendApiPath = fileURLToPath(
-  new URL("../backend/api.mjs", import.meta.url),
-);
-const notesAssetsDir = resolve(
+const frontendDir = fileURLToPath(new URL(".", import.meta.url));
+const nodeApiModuleUrl = new URL("../backend/node-api.mjs", import.meta.url).href;
+const rootAssetsDir = resolve(
   fileURLToPath(new URL("../../assets", import.meta.url)),
 );
+const localPublicNotesDir = resolve(frontendDir, "public/notes-pdf");
 
-function notesPdfMiddleware(req, res, next) {
-  const urlPath = (req.url || "").split("?")[0];
-  if (!urlPath.startsWith("/notes-pdf/")) return next();
-  if (!["GET", "HEAD"].includes(req.method)) {
-    res.writeHead(405);
-    return res.end();
+function resolveNotesSourceDir() {
+  if (existsSync(rootAssetsDir)) return rootAssetsDir;
+  if (existsSync(localPublicNotesDir)) return localPublicNotesDir;
+  return rootAssetsDir;
+}
+
+async function copyPdfTree(srcDir, destDir) {
+  if (!existsSync(srcDir)) return 0;
+  let copied = 0;
+  const entries = await readdir(srcDir, { withFileTypes: true });
+  for (const entry of entries) {
+    const srcPath = resolve(srcDir, entry.name);
+    const destPath = resolve(destDir, entry.name);
+    if (entry.isDirectory()) {
+      copied += await copyPdfTree(srcPath, destPath);
+    } else if (entry.isFile() && /\.pdf$/i.test(entry.name)) {
+      await mkdir(destDir, { recursive: true });
+      await copyFile(srcPath, destPath);
+      copied += 1;
+    }
   }
-  let relPath;
-  try {
-    relPath = decodeURIComponent(urlPath.slice("/notes-pdf/".length));
-  } catch {
-    res.writeHead(400);
-    return res.end();
-  }
-  const file = resolve(notesAssetsDir, relPath);
-  if (
-    !file.startsWith(notesAssetsDir + sep) ||
-    extname(file).toLowerCase() !== ".pdf" ||
-    !existsSync(file) ||
-    !statSync(file).isFile()
-  ) {
-    res.writeHead(404);
-    return res.end("PDF not found");
-  }
-  const baseName = relPath.split("/").pop() || "study-notes.pdf";
-  res.writeHead(200, {
-    "Content-Type": "application/pdf",
-    "Content-Disposition": `inline; filename="${baseName.replace(/"/g, "")}"`,
-    "Cache-Control": "public, max-age=3600",
-  });
-  if (req.method === "HEAD") return res.end();
-  createReadStream(file)
-    .on("error", () => res.destroy())
-    .pipe(res);
+  return copied;
+}
+
+function createNotesPdfMiddleware(baseDirs) {
+  return function notesPdfMiddleware(req, res, next) {
+    const urlPath = (req.url || "").split("?")[0];
+    if (!urlPath.startsWith("/notes-pdf/")) return next();
+    if (!["GET", "HEAD"].includes(req.method)) {
+      res.writeHead(405);
+      return res.end();
+    }
+    let relPath;
+    try {
+      relPath = decodeURIComponent(urlPath.slice("/notes-pdf/".length));
+    } catch {
+      res.writeHead(400);
+      return res.end();
+    }
+    let foundFile = null;
+    for (const dir of baseDirs) {
+      if (!dir || !existsSync(dir)) continue;
+      const candidate = resolve(dir, relPath);
+      if (
+        candidate.startsWith(dir + sep) &&
+        extname(candidate).toLowerCase() === ".pdf" &&
+        existsSync(candidate) &&
+        statSync(candidate).isFile()
+      ) {
+        foundFile = candidate;
+        break;
+      }
+    }
+    if (!foundFile) {
+      res.writeHead(404);
+      return res.end("PDF not found");
+    }
+    const baseName = relPath.split("/").pop() || "study-notes.pdf";
+    res.writeHead(200, {
+      "Content-Type": "application/pdf",
+      "Content-Disposition": `inline; filename="${baseName.replace(/"/g, "")}"`,
+      "X-Content-Type-Options": "nosniff",
+      "Cache-Control": "public, max-age=3600",
+    });
+    if (req.method === "HEAD") return res.end();
+    createReadStream(foundFile)
+      .on("error", () => res.destroy())
+      .pipe(res);
+  };
+}
+
+function studyNotePdfsPlugin() {
+  let resolvedOutDir = resolve(frontendDir, "dist");
+  return {
+    name: "study-note-pdfs",
+    apply: "build",
+    configResolved(config) {
+      resolvedOutDir = resolve(
+        config.root || frontendDir,
+        config.build?.outDir || "dist",
+      );
+    },
+    async closeBundle() {
+      const srcDir = resolveNotesSourceDir();
+      await copyPdfTree(srcDir, resolve(resolvedOutDir, "notes-pdf"));
+    },
+  };
 }
 
 export default defineConfig({
@@ -67,31 +119,42 @@ export default defineConfig({
     },
   },
   plugins: [
-    {
-      name: "study-note-pdfs",
-      apply: "build",
-      async writeBundle({ dir }) {
-        await cp(notesAssetsDir, resolve(dir, "notes-pdf"), {
-          recursive: true,
-          filter: async (file) =>
-            (await stat(file)).isDirectory() || /\.pdf$/i.test(file),
-        });
-      },
-    },
+    studyNotePdfsPlugin(),
     {
       name: "learning-api",
-      configureServer(server) {
-        server.middlewares.use(notesPdfMiddleware);
-        server.middlewares.use(api);
-        server.watcher.add(backendApiPath);
+      async configureServer(server) {
+        server.middlewares.use(
+          createNotesPdfMiddleware([rootAssetsDir, localPublicNotesDir]),
+        );
+        try {
+          const { api } = await import(/* @vite-ignore */ nodeApiModuleUrl);
+          server.middlewares.use(api);
+        } catch (err) {
+          console.warn("Local API middleware skipped:", err?.message || err);
+        }
+        server.watcher.add(
+          fileURLToPath(new URL("../backend/api.mjs", import.meta.url)),
+        );
         server.watcher.on("change", (changed) => {
-          if (changed === backendApiPath) {
+          if (changed.endsWith("/backend/api.mjs")) {
             server.restart();
           }
         });
       },
-      configurePreviewServer(server) {
-        server.middlewares.use(api);
+      async configurePreviewServer(server) {
+        server.middlewares.use(
+          createNotesPdfMiddleware([
+            resolve(frontendDir, "dist/notes-pdf"),
+            rootAssetsDir,
+            localPublicNotesDir,
+          ]),
+        );
+        try {
+          const { api } = await import(/* @vite-ignore */ nodeApiModuleUrl);
+          server.middlewares.use(api);
+        } catch {
+          // ignore if running preview without SQLite backend
+        }
       },
     },
   ],
