@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import {
   Bell,
   CheckCircle2,
@@ -26,6 +26,7 @@ import {
   maskEmail,
   maskPhone,
   normalizePhoneInput,
+  accountStorage,
   request,
   useSession,
 } from "./session";
@@ -40,7 +41,8 @@ const COUNTRY_CODES = [
 
 function passwordStrength(pwd) {
   if (!pwd) return null;
-  if (pwd.length < 6) return { label: "Too short (min 6 chars)", level: "weak" };
+  if (pwd.length < 8)
+    return { label: "Too short (min 8 chars)", level: "weak" };
   let score = 0;
   if (pwd.length >= 8) score++;
   if (pwd.length >= 11) score++;
@@ -60,29 +62,14 @@ const TABS = [
 ];
 
 export default function SettingsPage() {
-  const {
-    user,
-    mode,
-    settings,
-    updateSettings,
-    refresh,
-    signOut,
-    patchUser,
-    saveLocalAccount,
-    listLocalAccounts,
-    localSwitchAccount,
-    localDeleteAccount,
-    localChangePassword,
-    resetLocalProgress,
-  } = useSession();
+  const { user, settings, updateSettings, refresh, signOut, deleteAccount } =
+    useSession();
   const [params, setParams] = useSearchParams();
   const nav = useNavigate();
 
   const initialTab = TABS.some(([id]) => id === params.get("tab"))
     ? params.get("tab")
-    : user.name
-      ? "profile"
-      : "preferences";
+    : "profile";
 
   const [tab, setTab] = useState(initialTab);
   const [busy, setBusy] = useState(false);
@@ -107,8 +94,6 @@ export default function SettingsPage() {
   const [confirmResetProgress, setConfirmResetProgress] = useState(false);
   const [confirmDeleteAcc, setConfirmDeleteAcc] = useState(false);
 
-  const savedAccounts = mode === "local" ? listLocalAccounts() : [];
-  const otherAccounts = savedAccounts.filter((a) => a.email !== user.email);
   const strength = passwordStrength(newPwd);
 
   useEffect(() => {
@@ -144,23 +129,12 @@ export default function SettingsPage() {
     setSuccess("");
     setNameNote("");
     try {
-      if (mode === "online") {
-        await request("profile", "POST", { name: clean });
-        patchUser({ name: clean });
-        await refresh();
-      } else {
-        saveLocalAccount({ name: clean });
-      }
+      await request("profile", "POST", { name: clean });
+      await refresh();
       setNameNote("Profile name saved!");
       setSuccess("Profile name updated!");
     } catch (err) {
-      if (err.staticHost) {
-        saveLocalAccount({ name: clean });
-        setNameNote("Profile name saved!");
-        setSuccess("Profile name updated!");
-      } else {
-        setError(err.message);
-      }
+      setError(err.message);
     } finally {
       setBusy(false);
     }
@@ -182,28 +156,15 @@ export default function SettingsPage() {
     setPhoneErr("");
     setPhoneNote("");
     try {
-      if (mode === "online") {
-        await request("phone", "POST", { phone: formatted });
-        patchUser({ phone: formatted });
-        await refresh();
-      } else {
-        saveLocalAccount({ phone: formatted });
-      }
+      await request("phone", "POST", { phone: formatted });
+      await refresh();
       setPhoneDigits("");
       const savedText = `Mobile number saved (${maskPhone(formatted)})`;
       setPhoneNote(savedText);
       setSuccess(savedText);
     } catch (err) {
-      if (err.staticHost) {
-        saveLocalAccount({ phone: formatted });
-        setPhoneDigits("");
-        const savedText = `Mobile number saved (${maskPhone(formatted)})`;
-        setPhoneNote(savedText);
-        setSuccess(savedText);
-      } else {
-        setPhoneErr(err.message);
-        setError(err.message);
-      }
+      setPhoneErr(err.message);
+      setError(err.message);
     } finally {
       setBusy(false);
     }
@@ -211,8 +172,8 @@ export default function SettingsPage() {
 
   async function savePassword(e) {
     e.preventDefault();
-    if (newPwd.length < 6) {
-      setError("Use at least 6 characters for your new password.");
+    if (newPwd.length < 8) {
+      setError("Use at least 8 characters for your new password.");
       return;
     }
     if (newPwd !== confirmPwd) {
@@ -223,15 +184,11 @@ export default function SettingsPage() {
     setError("");
     setSuccess("");
     try {
-      if (mode === "online") {
-        await request("password", "POST", {
-          currentPassword: currPwd,
-          newPassword: newPwd,
-        });
-        await refresh();
-      } else {
-        localChangePassword({ currentPassword: currPwd, newPassword: newPwd });
-      }
+      await request("password", "POST", {
+        currentPassword: currPwd,
+        newPassword: newPwd,
+      });
+      await refresh();
       setCurrPwd("");
       setNewPwd("");
       setConfirmPwd("");
@@ -260,12 +217,7 @@ export default function SettingsPage() {
     setBusy(true);
     setError("");
     try {
-      if (mode === "online") {
-        await request("account", "DELETE");
-        await refresh();
-      } else {
-        localDeleteAccount();
-      }
+      await deleteAccount();
       setConfirmDeleteAcc(false);
       nav("/");
     } catch (err) {
@@ -276,7 +228,7 @@ export default function SettingsPage() {
   }
 
   function handleExportData() {
-    const earnedRaw = localStorage.getItem("edupath_earned_exams_v2");
+    const earnedRaw = accountStorage.getItem("edupath_earned_exams_v2");
     const payload = {
       exportedAt: new Date().toISOString(),
       account: {
@@ -319,16 +271,19 @@ export default function SettingsPage() {
       />
 
       <div className="settings-shell">
-        <aside className="settings-sidebar panel" aria-label="Settings sections">
+        <aside
+          className="settings-sidebar panel"
+          aria-label="Settings sections"
+        >
           {user.name && (
             <div className="settings-user-card">
               <div className="nav-avatar nav-avatar-lg">{initials}</div>
               <div className="settings-user-meta">
                 <strong>{user.name}</strong>
-                <span>{user.email ? maskEmail(user.email) : "Local workspace"}</span>
+                <span>{maskEmail(user.email)}</span>
                 {user.phone && <span>{maskPhone(user.phone)}</span>}
                 <small className="level-pill">
-                  {user.provider === "google" ? "Google Account" : "Email Account"}
+                  {user.phone ? "Email & phone login" : "Email login"}
                 </small>
               </div>
             </div>
@@ -341,7 +296,9 @@ export default function SettingsPage() {
                 type="button"
                 role="tab"
                 aria-selected={tab === id}
-                className={tab === id ? "settings-tab is-active" : "settings-tab"}
+                className={
+                  tab === id ? "settings-tab is-active" : "settings-tab"
+                }
                 onClick={() => switchTab(id)}
               >
                 <Icon size={16} />
@@ -374,7 +331,11 @@ export default function SettingsPage() {
 
         <section className="settings-content stack">
           {success && (
-            <div className="auth-success-pill" role="status" style={{ marginBottom: 0 }}>
+            <div
+              className="auth-success-pill"
+              role="status"
+              style={{ marginBottom: 0 }}
+            >
               <CheckCircle2 size={15} />
               <span>{success}</span>
             </div>
@@ -388,320 +349,247 @@ export default function SettingsPage() {
           {/* ==================== TAB 1: PROFILE & ACCOUNT ==================== */}
           {tab === "profile" && (
             <>
-              {!user.name ? (
-                <div className="panel stack">
-                  <h2>Not signed in yet</h2>
-                  <p>
-                    Sign in or create an account to save your profile name,
-                    mobile number, certificates, and password settings.
-                  </p>
-                  <div className="actions">
-                    <Link className="primary" to="/login">
-                      Sign in
-                    </Link>
-                    <Link className="secondary" to="/register">
-                      Create account
-                    </Link>
-                  </div>
+              <div className="panel stack">
+                <div>
+                  <span className="eyebrow">
+                    <span className="dash" />
+                    PROFILE DETAILS
+                  </span>
+                  <h2>Personal Information</h2>
                 </div>
-              ) : (
-                <>
-                  <div className="panel stack">
-                    <div>
-                      <span className="eyebrow">
-                        <span className="dash" />
-                        PROFILE DETAILS
-                      </span>
-                      <h2>Personal Information</h2>
-                    </div>
 
-                    <form className="stack" onSubmit={saveProfileName}>
-                      <label>
-                        Full Name (shown on certificates)
-                        <input
-                          required
-                          maxLength={80}
-                          value={displayName}
-                          onChange={(e) => setDisplayName(e.target.value)}
-                          placeholder="Your full name"
-                        />
-                      </label>
-                      <label>
-                        Email Address
-                        <input
-                          value={user.email ? maskEmail(user.email) : ""}
-                          disabled
-                        />
-                      </label>
-                      <div className="actions">
-                        <button
-                          type="submit"
-                          className="primary"
-                          disabled={busy || displayName.trim() === user.name}
-                        >
-                          {busy ? "Saving…" : "Save Name"}
-                        </button>
-                      </div>
-                      {nameNote && (
-                        <small className="good" role="status">
-                          {nameNote}
-                        </small>
-                      )}
-                    </form>
+                <form className="stack" onSubmit={saveProfileName}>
+                  <label>
+                    Full Name (shown on certificates)
+                    <input
+                      required
+                      maxLength={80}
+                      value={displayName}
+                      onChange={(e) => setDisplayName(e.target.value)}
+                      placeholder="Your full name"
+                    />
+                  </label>
+                  <label>
+                    Email Address
+                    <input
+                      value={user.email ? maskEmail(user.email) : ""}
+                      disabled
+                    />
+                  </label>
+                  <div className="actions">
+                    <button
+                      type="submit"
+                      className="primary"
+                      disabled={busy || displayName.trim() === user.name}
+                    >
+                      {busy ? "Saving…" : "Save Name"}
+                    </button>
                   </div>
+                  {nameNote && (
+                    <small className="good" role="status">
+                      {nameNote}
+                    </small>
+                  )}
+                </form>
+              </div>
 
-                  <div className="panel stack">
-                    <div>
-                      <span className="eyebrow">
-                        <span className="dash" />
-                        CONTACT & RECOVERY
-                      </span>
-                      <h2>Mobile Number</h2>
-                      <p>
-                        Current mobile number:{" "}
-                        <strong>
-                          {user.phone ? maskPhone(user.phone) : "Not added yet"}
-                        </strong>
-                      </p>
-                    </div>
+              <div className="panel stack">
+                <div>
+                  <span className="eyebrow">
+                    <span className="dash" />
+                    CONTACT & RECOVERY
+                  </span>
+                  <h2>Mobile Number</h2>
+                  <p>
+                    Current mobile number:{" "}
+                    <strong>
+                      {user.phone ? maskPhone(user.phone) : "Not added yet"}
+                    </strong>
+                  </p>
+                </div>
 
-                    <form className="stack" onSubmit={saveMobile}>
-                      <label>
-                        {user.phone ? "Update mobile number" : "Add mobile number"}
-                        <div className="phone-input-row">
-                          <select
-                            aria-label="Country code"
-                            className="phone-code-select"
-                            value={countryCode}
-                            onChange={(e) => setCountryCode(e.target.value)}
-                          >
-                            {COUNTRY_CODES.map(([code, label]) => (
-                              <option key={code} value={code}>
-                                {label}
-                              </option>
-                            ))}
-                          </select>
-                          <input
-                            type="tel"
-                            inputMode="numeric"
-                            required
-                            maxLength={20}
-                            placeholder="9876543210"
-                            value={phoneDigits}
-                            onChange={(e) => {
-                              setPhoneDigits(e.target.value);
-                              if (phoneErr) setPhoneErr("");
-                            }}
-                          />
-                        </div>
-                      </label>
-                      <div className="actions">
-                        <button type="submit" className="primary" disabled={busy}>
-                          <Phone size={15} />
-                          {busy ? "Saving…" : user.phone ? "Update Number" : "Save Number"}
-                        </button>
-                      </div>
-                      {phoneNote && (
-                        <small className="good" role="status">
-                          {phoneNote}
-                        </small>
-                      )}
-                      {phoneErr && (
-                        <p className="notice" role="alert">
-                          {phoneErr}
-                        </p>
-                      )}
-                    </form>
-                  </div>
-
-                  <div className="panel stack">
-                    <div>
-                      <span className="eyebrow">
-                        <span className="dash" />
-                        ACCOUNTS ON THIS DEVICE
-                      </span>
-                      <h2>Switch or Create Another Account</h2>
-                      <p>
-                        Need a separate student profile? Create a new account or
-                        sign out cleanly below.
-                      </p>
-                    </div>
-
-                    {otherAccounts.length > 0 && (
-                      <div className="saved-accounts-list">
-                        {otherAccounts.map((acc) => (
-                          <div className="saved-account-row" key={acc.email}>
-                            <div>
-                              <strong>{acc.name}</strong>
-                              <small>{maskEmail(acc.email)}</small>
-                            </div>
-                            <button
-                              type="button"
-                              className="secondary"
-                              onClick={() => {
-                                localSwitchAccount(acc.email);
-                                setSuccess(`Switched to ${acc.name}`);
-                              }}
-                            >
-                              Switch
-                            </button>
-                          </div>
+                <form className="stack" onSubmit={saveMobile}>
+                  <label>
+                    {user.phone ? "Update mobile number" : "Add mobile number"}
+                    <div className="phone-input-row">
+                      <select
+                        aria-label="Country code"
+                        className="phone-code-select"
+                        value={countryCode}
+                        onChange={(e) => setCountryCode(e.target.value)}
+                      >
+                        {COUNTRY_CODES.map(([code, label]) => (
+                          <option key={code} value={code}>
+                            {label}
+                          </option>
                         ))}
-                      </div>
-                    )}
-
-                    <div className="actions">
-                      <button
-                        type="button"
-                        className="secondary"
-                        disabled={busy}
-                        onClick={() => handleSignOut("/register")}
-                      >
-                        <UserPlus size={15} /> Create new account
-                      </button>
-                      <button
-                        type="button"
-                        className="secondary settings-signout-btn"
-                        disabled={busy}
-                        onClick={() => handleSignOut("/")}
-                      >
-                        <LogOut size={15} /> Sign out
-                      </button>
+                      </select>
+                      <input
+                        type="tel"
+                        inputMode="numeric"
+                        required
+                        maxLength={20}
+                        placeholder="9876543210"
+                        value={phoneDigits}
+                        onChange={(e) => {
+                          setPhoneDigits(e.target.value);
+                          if (phoneErr) setPhoneErr("");
+                        }}
+                      />
                     </div>
+                  </label>
+                  <div className="actions">
+                    <button type="submit" className="primary" disabled={busy}>
+                      <Phone size={15} />
+                      {busy
+                        ? "Saving…"
+                        : user.phone
+                          ? "Update Number"
+                          : "Save Number"}
+                    </button>
                   </div>
-                </>
-              )}
+                  {phoneNote && (
+                    <small className="good" role="status">
+                      {phoneNote}
+                    </small>
+                  )}
+                  {phoneErr && (
+                    <p className="notice" role="alert">
+                      {phoneErr}
+                    </p>
+                  )}
+                </form>
+              </div>
+
+              <div className="panel stack">
+                <div>
+                  <span className="eyebrow">
+                    <span className="dash" />
+                    ACCOUNTS ON THIS DEVICE
+                  </span>
+                  <h2>Switch or Create Another Account</h2>
+                  <p>
+                    Need a separate student profile? Create a new account or
+                    sign out cleanly below.
+                  </p>
+                </div>
+
+                <div className="actions">
+                  <button
+                    type="button"
+                    className="secondary"
+                    disabled={busy}
+                    onClick={() => handleSignOut("/register")}
+                  >
+                    <UserPlus size={15} /> Create new account
+                  </button>
+                  <button
+                    type="button"
+                    className="secondary settings-signout-btn"
+                    disabled={busy}
+                    onClick={() => handleSignOut("/")}
+                  >
+                    <LogOut size={15} /> Sign out
+                  </button>
+                </div>
+              </div>
             </>
           )}
 
           {/* ==================== TAB 2: SECURITY & PASSWORD ==================== */}
           {tab === "security" && (
             <>
-              {!user.name ? (
-                <div className="panel stack">
-                  <h2>Sign in to manage password & security</h2>
-                  <p>
-                    Sign in to change your password, or use Forgot Password on
-                    the Sign in screen to recover an existing account.
-                  </p>
-                  <div className="actions">
-                    <Link className="primary" to="/login">
-                      Go to Sign in
-                    </Link>
-                  </div>
+              <div className="panel stack">
+                <div>
+                  <span className="eyebrow">
+                    <span className="dash" />
+                    LOGIN SECURITY
+                  </span>
+                  <h2>Change password</h2>
+                  <p>Changing your password signs out other devices.</p>
                 </div>
-              ) : (
-                <div className="panel stack">
-                  <div>
-                    <span className="eyebrow">
-                      <span className="dash" />
-                      LOGIN SECURITY
-                    </span>
-                    <h2>
-                      {user.hasPassword
-                        ? "Change Password"
-                        : "Set Account Password"}
-                    </h2>
-                    <p>
-                      Status:{" "}
-                      <strong>
-                        {user.hasPassword
-                          ? "Password set · Email + Password login active"
-                          : "No password set yet (Google sign-in only)"}
-                      </strong>
-                    </p>
-                  </div>
 
-                  <form className="stack" onSubmit={savePassword}>
-                    {user.hasPassword && (
-                      <label>
-                        Current Password
-                        <input
-                          type={showPwd ? "text" : "password"}
-                          required
-                          autoComplete="current-password"
-                          placeholder="Enter your current password"
-                          value={currPwd}
-                          onChange={(e) => setCurrPwd(e.target.value)}
-                        />
-                      </label>
-                    )}
-
+                <form className="stack" onSubmit={savePassword}>
+                  {user.hasPassword && (
                     <label>
-                      New Password
-                      <div className="password-field-wrap">
-                        <input
-                          type={showPwd ? "text" : "password"}
-                          required
-                          minLength={6}
-                          maxLength={256}
-                          autoComplete="new-password"
-                          placeholder="Create a new password (min 6 chars)"
-                          value={newPwd}
-                          onChange={(e) => setNewPwd(e.target.value)}
-                        />
-                        <button
-                          type="button"
-                          className="pwd-toggle-btn"
-                          aria-label={showPwd ? "Hide password" : "Show password"}
-                          onClick={() => setShowPwd((v) => !v)}
-                        >
-                          {showPwd ? <EyeOff size={16} /> : <Eye size={16} />}
-                        </button>
-                      </div>
-                    </label>
-
-                    {strength && (
-                      <div className={`pwd-strength is-${strength.level}`}>
-                        <span className="pwd-strength-bar" />
-                        <small>{strength.label}</small>
-                      </div>
-                    )}
-
-                    <label>
-                      Confirm New Password
+                      Current Password
                       <input
                         type={showPwd ? "text" : "password"}
                         required
-                        minLength={6}
-                        maxLength={256}
-                        autoComplete="new-password"
-                        placeholder="Re-enter your new password"
-                        value={confirmPwd}
-                        onChange={(e) => setConfirmPwd(e.target.value)}
+                        autoComplete="current-password"
+                        placeholder="Enter your current password"
+                        value={currPwd}
+                        onChange={(e) => setCurrPwd(e.target.value)}
                       />
                     </label>
-                    {confirmPwd && (
-                      <small>
-                        {newPwd === confirmPwd ? (
-                          <span className="good">Passwords match</span>
-                        ) : (
-                          <span className="try">Passwords do not match</span>
-                        )}
-                      </small>
-                    )}
+                  )}
 
-                    <div className="actions">
-                      <button type="submit" className="primary" disabled={busy}>
-                        <Lock size={15} />
-                        {busy
-                          ? "Updating…"
-                          : user.hasPassword
-                            ? "Update Password"
-                            : "Set Password"}
-                      </button>
+                  <label>
+                    New Password
+                    <div className="password-field-wrap">
+                      <input
+                        type={showPwd ? "text" : "password"}
+                        required
+                        minLength={8}
+                        maxLength={256}
+                        autoComplete="new-password"
+                        placeholder="Create a new password (min 8 chars)"
+                        value={newPwd}
+                        onChange={(e) => setNewPwd(e.target.value)}
+                      />
                       <button
                         type="button"
-                        className="secondary"
-                        disabled={busy}
-                        onClick={() => handleSignOut("/login")}
+                        className="pwd-toggle-btn"
+                        aria-label={showPwd ? "Hide password" : "Show password"}
+                        onClick={() => setShowPwd((v) => !v)}
                       >
-                        Forgot current password? Sign out to reset
+                        {showPwd ? <EyeOff size={16} /> : <Eye size={16} />}
                       </button>
                     </div>
-                  </form>
-                </div>
-              )}
+                  </label>
+
+                  {strength && (
+                    <div className={`pwd-strength is-${strength.level}`}>
+                      <span className="pwd-strength-bar" />
+                      <small>{strength.label}</small>
+                    </div>
+                  )}
+
+                  <label>
+                    Confirm New Password
+                    <input
+                      type={showPwd ? "text" : "password"}
+                      required
+                      minLength={8}
+                      maxLength={256}
+                      autoComplete="new-password"
+                      placeholder="Re-enter your new password"
+                      value={confirmPwd}
+                      onChange={(e) => setConfirmPwd(e.target.value)}
+                    />
+                  </label>
+                  {confirmPwd && (
+                    <small>
+                      {newPwd === confirmPwd ? (
+                        <span className="good">Passwords match</span>
+                      ) : (
+                        <span className="try">Passwords do not match</span>
+                      )}
+                    </small>
+                  )}
+
+                  <div className="actions">
+                    <button type="submit" className="primary" disabled={busy}>
+                      <Lock size={15} />
+                      {busy
+                        ? "Updating…"
+                        : user.hasPassword
+                          ? "Update Password"
+                          : "Set Password"}
+                    </button>
+                  </div>
+                </form>
+              </div>
             </>
           )}
 
@@ -820,7 +708,8 @@ export default function SettingsPage() {
                       <Bell size={15} /> Quiz &amp; Certificate Reminders
                     </strong>
                     <small>
-                      Show reminders when you are ready to finish a quiz and claim your certificate.
+                      Show reminders when you are ready to finish a quiz and
+                      claim your certificate.
                     </small>
                   </div>
                   <input
@@ -896,7 +785,9 @@ export default function SettingsPage() {
 
                 {confirmResetProgress ? (
                   <div className="danger-confirm-box">
-                    <strong>Reset all lesson progress on this device?</strong>
+                    <strong>
+                      Reset video, quiz and typing progress on this device?
+                    </strong>
                     <div className="actions">
                       <button
                         type="button"
@@ -909,14 +800,11 @@ export default function SettingsPage() {
                         type="button"
                         className="danger-btn"
                         onClick={() => {
-                          resetLocalProgress();
                           clearAllQuizProgress();
                           clearTypingStats();
                           clearVideoProgress();
                           setConfirmResetProgress(false);
-                          setSuccess(
-                            "Video, quiz, and typing progress reset.",
-                          );
+                          setSuccess("Video, quiz, and typing progress reset.");
                         }}
                       >
                         Yes, Reset Progress

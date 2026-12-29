@@ -1,5 +1,4 @@
 import { request, uid } from "./session";
-import { api } from "../services/store";
 let database;
 async function table(store, mode, run) {
   if (!database)
@@ -106,53 +105,4 @@ export async function downloadFile(online, file) {
   a.download = file.name;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1500);
-}
-export async function importOld(online, owner, existing) {
-  // Only the first local workspace imports the old single-user notebook.
-  const key = online ? "studio-import-owner" : "studio-import-local";
-  let assigned = api.read(key, null);
-  if (assigned && assigned !== owner) return;
-  if (!assigned) api.write(key, owner);
-  if (api.read(key + "-done", false)) return;
-  const notes = api.read("notes", []);
-  const records = Array.isArray(notes)
-    ? notes.map((n) => ({
-        id: n.id,
-        title: n.title,
-        body:
-          new DOMParser().parseFromString(n.body || "", "text/html").body
-            .textContent || "",
-      }))
-    : [];
-  for (let id = 1; id <= 12; id++)
-    for (let i = 0; i < 4; i++) {
-      const body = api.read("lesson-note" + id + "-" + i, "");
-      if (body)
-        records.push({
-          id: id + "-" + i,
-          title: "Course " + id + " · Lesson " + (i + 1),
-          body,
-        });
-    }
-  for (const n of records) {
-    const text = String(n.body || "");
-    const parts = Math.max(1, Math.ceil(text.length / 30000));
-    for (let part = 0; part < parts; part++) {
-      const id = owner + "-old-" + n.id + (part ? "-part-" + part : "");
-      if (existing.some((x) => x.id === id)) continue;
-      const suffix = parts > 1 ? " (" + (part + 1) + "/" + parts + ")" : "";
-      const title =
-        String(n.title || "Imported note").slice(0, 160 - suffix.length) +
-        suffix;
-      existing.push(
-        await createNote(
-          online,
-          title,
-          text.slice(part * 30000, (part + 1) * 30000),
-          id,
-        ),
-      );
-    }
-  }
-  api.write(key + "-done", true);
 }

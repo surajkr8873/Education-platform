@@ -22,7 +22,7 @@ import {
   Trophy,
 } from "lucide-react";
 import CertificateArt from "./CertificateArt";
-import { request, useSession } from "./session";
+import { accountStorage, request, useSession } from "./session";
 import {
   getSavedTypingCertificate,
   saveTypingCertificate,
@@ -99,7 +99,7 @@ export function readTypingStats() {
     history: [],
   };
   try {
-    const raw = localStorage.getItem(TYPING_STATS_KEY);
+    const raw = accountStorage.getItem(TYPING_STATS_KEY);
     if (!raw) return empty;
     const parsed = JSON.parse(raw);
     const history = (Array.isArray(parsed.history) ? parsed.history : []).filter(
@@ -143,7 +143,7 @@ export function readTypingStats() {
 
 export function clearTypingStats() {
   try {
-    localStorage.removeItem(TYPING_STATS_KEY);
+    accountStorage.removeItem(TYPING_STATS_KEY);
   } catch {
     // ignore
   }
@@ -160,7 +160,7 @@ function saveTypingResult(entry) {
     history: nextHistory,
   };
   try {
-    localStorage.setItem(TYPING_STATS_KEY, JSON.stringify(stored));
+    accountStorage.setItem(TYPING_STATS_KEY, JSON.stringify(stored));
     if (typeof window !== "undefined") {
       window.dispatchEvent(new Event("edupath-progress-updated"));
     }

@@ -9,3 +9,6 @@ EduPath/backend/data/
 .dev.vars*
 .env
 .env.*
+
+dist-vercel/
+.vercel/

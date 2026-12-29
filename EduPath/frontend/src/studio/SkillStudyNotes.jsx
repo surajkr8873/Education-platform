@@ -7,7 +7,6 @@ import {
   NotebookPen,
   X,
 } from "lucide-react";
-import { staticPreview } from "../utils/runtime";
 
 export const STUDY_NOTE_PDFS = {
   // === 01. COMPUTER FUNDAMENTALS ===
@@ -1114,15 +1113,7 @@ export function studyNotePdfCandidates(notePdf) {
     .map(encodeURIComponent)
     .join("/");
   const rel = `${encodedFolder}/${encodeURIComponent(fileName)}`;
-  const isFileProtocol =
-    typeof window !== "undefined" && window.location.protocol === "file:";
-  if (staticPreview) {
-    if (isFileProtocol) {
-      return [new URL("./assets/" + rel, document.baseURI).href];
-    }
-    return ["/assets/" + rel, "/notes-pdf/" + rel];
-  }
-  return ["/notes-pdf/" + rel, "/assets/" + rel];
+  return ["/notes-pdf/" + rel];
 }
 
 export function studyNotePdfUrl(notePdf) {
@@ -1144,42 +1135,8 @@ export default function SkillStudyNotes({
   }, [notePdf?.fileName, notePdf?.skillSlug]);
 
   const currentPdf = pdfList[activeIdx] || notePdf;
-  const candidates = studyNotePdfCandidates(currentPdf);
-  const primaryHref = candidates[0] || "";
-  const [resolvedHref, setResolvedHref] = useState(primaryHref);
-
-  useEffect(() => {
-    setResolvedHref(primaryHref);
-    if (
-      !primaryHref ||
-      candidates.length < 2 ||
-      typeof window === "undefined" ||
-      window.location.protocol === "file:"
-    ) {
-      return;
-    }
-    let active = true;
-    (async () => {
-      for (const candidate of candidates) {
-        try {
-          const res = await fetch(candidate, { method: "HEAD" });
-          const ct = (res.headers.get("content-type") || "").toLowerCase();
-          if (res.ok && !ct.includes("text/html")) {
-            if (active) setResolvedHref(candidate);
-            return;
-          }
-        } catch {
-          // try next candidate
-        }
-      }
-    })();
-    return () => {
-      active = false;
-    };
-  }, [primaryHref]);
-
   if (!currentPdf) return null;
-  const pdfHref = resolvedHref || primaryHref;
+  const pdfHref = studyNotePdfUrl(currentPdf);
 
   return (
     <section

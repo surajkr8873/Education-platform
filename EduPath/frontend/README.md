@@ -1,10 +1,8 @@
 # EduPath frontend
 
-The React application lives in src. App.jsx defines the public and workspace routes. The studio directory contains the course library, readings, quizzes, exam screens, account screens and notebook. Styles are in src/styles/studio.css.
+The React application starts in `src/main.jsx`. Only the login and registration screens load before the server confirms the session. `src/App.jsx` defines the authenticated routes. The studio directory contains the course library, readings, quizzes, assessments, settings and notebook.
 
-The root route and /home open the homepage. The workspace routes are /dashboard, /courses, /quizzes, /exams, /notes and /certificates. The curriculum in src/studio/curriculum.js drives the section grid and topic lists. /courses/section/:sectionId opens a section and /courses/section/:sectionId/:topicId opens the empty topic reading page. Existing numeric /courses/:id links open their original reading guides. A public certificate can be checked at /verify/:code.
-
-Run the development and production commands from the repository root. See the [deployment and persistence guide](../../README.md) for Node, SQLite and HTTPS settings. The build also updates the downloadable file preview in the repository root.
+Run the development and production commands from the repository root. See the [deployment and persistence guide](../../README.md) for Vercel, Node, and Cloudflare settings.
 
 ## Home illustration
 

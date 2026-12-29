@@ -16,7 +16,6 @@ import {
   createNote,
   deleteNote,
   downloadFile,
-  importOld,
   listNotes,
   saveNote,
 } from "./notebook";
@@ -358,7 +357,6 @@ export default function Notes() {
     setError("");
     (async () => {
       const rows = await listNotes(online);
-      await importOld(online, user.owner, rows);
       if (active) {
         setNotes(rows);
         select(rows[0]?.id ?? null);
@@ -495,11 +493,7 @@ export default function Notes() {
   return (
     <>
       <PageTitle label="WORKSPACE" title="My notebook">
-        {user.name
-          ? "Your notes and attachments are saved to your account."
-          : online
-            ? "Your notebook is saved for this browser. Sign in to open it on another device."
-            : "Your notes and attachments are saved in this browser on this device."}
+        Your notes and attachments are saved to your account.
       </PageTitle>
       {error && (
         <p role="alert" className="notice">

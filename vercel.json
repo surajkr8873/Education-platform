@@ -1,22 +1,25 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "npm run build",
-  "outputDirectory": "EduPath/frontend/dist",
-  "headers": [
-    {
-      "source": "/notes-pdf/(.*)\\.pdf",
-      "headers": [
-        { "key": "Content-Type", "value": "application/pdf" },
-        { "key": "Content-Disposition", "value": "inline" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Cache-Control", "value": "public, max-age=3600" }
-      ]
+  "buildCommand": "npm run build:vercel",
+  "outputDirectory": "EduPath/frontend/dist-vercel",
+  "functions": {
+    "api/edupath.mjs": {
+      "includeFiles": "{assets/**/*.pdf,EduPath/frontend/dist/private/*.js}"
     }
-  ],
+  },
   "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/edupath?endpoint=:path" },
     {
-      "source": "/((?!api/|assets/|notes-pdf/).*)",
+      "source": "/notes-pdf/:path*",
+      "destination": "/api/edupath?file=notes-pdf/:path"
+    },
+    {
+      "source": "/private/:path*",
+      "destination": "/api/edupath?file=private/:path"
+    },
+    {
+      "source": "/((?!api/|assets/|notes-pdf/|private/).*)",
       "destination": "/index.html"
     }
   ]

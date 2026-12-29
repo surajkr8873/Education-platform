@@ -6,7 +6,8 @@ import { fileURLToPath } from "node:url";
 import { manualChunks } from "./scripts/chunks.mjs";
 
 const frontendDir = fileURLToPath(new URL(".", import.meta.url));
-const nodeApiModuleUrl = new URL("../backend/node-api.mjs", import.meta.url).href;
+const nodeApiModuleUrl = new URL("../backend/node-api.mjs", import.meta.url)
+  .href;
 const rootAssetsDir = resolve(
   fileURLToPath(new URL("../../assets", import.meta.url)),
 );
@@ -74,7 +75,7 @@ function createNotesPdfMiddleware(baseDirs) {
       "Content-Type": "application/pdf",
       "Content-Disposition": `inline; filename="${baseName.replace(/"/g, "")}"`,
       "X-Content-Type-Options": "nosniff",
-      "Cache-Control": "public, max-age=3600",
+      "Cache-Control": "private, no-store",
     });
     if (req.method === "HEAD") return res.end();
     createReadStream(foundFile)
@@ -104,7 +105,15 @@ function studyNotePdfsPlugin() {
 export default defineConfig({
   publicDir: false,
   build: {
-    rollupOptions: { output: { manualChunks } },
+    rollupOptions: {
+      output: {
+        manualChunks,
+        chunkFileNames: (chunk) =>
+          chunk.name === "vendor"
+            ? "assets/[name]-[hash].js"
+            : "private/[name]-[hash].js",
+      },
+    },
   },
   server: {
     fs: {
@@ -123,25 +132,35 @@ export default defineConfig({
     {
       name: "learning-api",
       async configureServer(server) {
+        const { api, sqlite } = await import(
+          /* @vite-ignore */ nodeApiModuleUrl
+        );
+        const { guardAssets } = await import(
+          /* @vite-ignore */ new URL("./assets.mjs", nodeApiModuleUrl).href
+        );
+        server.middlewares.use(api);
+        server.middlewares.use(guardAssets(sqlite, true));
         server.middlewares.use(
           createNotesPdfMiddleware([rootAssetsDir, localPublicNotesDir]),
         );
-        try {
-          const { api } = await import(/* @vite-ignore */ nodeApiModuleUrl);
-          server.middlewares.use(api);
-        } catch (err) {
-          console.warn("Local API middleware skipped:", err?.message || err);
-        }
         server.watcher.add(
-          fileURLToPath(new URL("../backend/api.mjs", import.meta.url)),
+          fileURLToPath(new URL("../backend/", import.meta.url)),
         );
         server.watcher.on("change", (changed) => {
-          if (changed.endsWith("/backend/api.mjs")) {
+          if (/\/backend\/[^/]+\.mjs$/.test(changed)) {
             server.restart();
           }
         });
       },
       async configurePreviewServer(server) {
+        const { api, sqlite } = await import(
+          /* @vite-ignore */ nodeApiModuleUrl
+        );
+        const { guardAssets } = await import(
+          /* @vite-ignore */ new URL("./assets.mjs", nodeApiModuleUrl).href
+        );
+        server.middlewares.use(api);
+        server.middlewares.use(guardAssets(sqlite, false));
         server.middlewares.use(
           createNotesPdfMiddleware([
             resolve(frontendDir, "dist/notes-pdf"),
@@ -149,12 +168,6 @@ export default defineConfig({
             localPublicNotesDir,
           ]),
         );
-        try {
-          const { api } = await import(/* @vite-ignore */ nodeApiModuleUrl);
-          server.middlewares.use(api);
-        } catch {
-          // ignore if running preview without SQLite backend
-        }
       },
     },
   ],

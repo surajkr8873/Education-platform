@@ -1,32 +1,22 @@
 import { Buffer } from "node:buffer";
-import { randomBytes, randomUUID, scrypt, timingSafeEqual } from "node:crypto";
-import { promisify } from "node:util";
+import { randomBytes, randomUUID } from "node:crypto";
+import {
+  authenticate,
+  currentUser,
+  logout,
+  resetPassword,
+  updatePassword,
+  updateProfile,
+  fail,
+} from "./auth.mjs";
 import QRCode from "./vendor/QRCode/index.js";
 import { exams, publicExam, grade } from "./assessments.mjs";
 
-const derive = promisify(scrypt);
-function fail(status, message) {
-  throw Object.assign(new Error(message), { status });
-}
 const textValue = (s, max, title) => {
   if (typeof s !== "string" || !s.trim() || s.length > max)
     fail(400, "Check " + title + " and try again.");
   return s.trim();
 };
-function session(statement, user, res, req) {
-  const token = randomBytes(32).toString("hex"),
-    seconds = 60 * 60 * 24 * 180;
-  statement("INSERT INTO sessions VALUES(?,?,?)").run(
-    token,
-    user,
-    Date.now() + seconds * 1000,
-  );
-  const secure = req.socket.encrypted || process.env.EDUPATH_HTTPS === "1";
-  res.setHeader(
-    "Set-Cookie",
-    `edu_session=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${seconds}${secure ? "; Secure" : ""}`,
-  );
-}
 function send(res, data, status = 200) {
   res.writeHead(status, { "Content-Type": "application/json; charset=utf-8" });
   res.end(JSON.stringify(data));
@@ -84,17 +74,17 @@ function formatCertRow(row) {
     verifyPath: "/verify/" + encodeURIComponent(row.registration),
   };
 }
-function awardList(statement, id) {
-  return statement(
-    "SELECT registration,name,title,issued,course,status,kind,wpm,accuracy,raw_wpm,duration,score,badge,seal_text FROM certificates WHERE owner=? ORDER BY issued DESC",
-  )
-    .all(id)
-    .map(formatCertRow);
+async function awardList(statement, id) {
+  return (
+    await statement(
+      "SELECT registration,name,title,issued,course,status,kind,wpm,accuracy,raw_wpm,duration,score,badge,seal_text FROM certificates WHERE owner=? ORDER BY issued DESC",
+    ).all(id)
+  ).map(formatCertRow);
 }
-function generateRegistration(statement, prefix = "EP-2026") {
+function* generateRegistration(statement, prefix = "EP-2026") {
   for (let i = 0; i < 12; i++) {
     const code = `${prefix}-${randomBytes(3).toString("hex").toUpperCase()}`;
-    const exists = statement(
+    const exists = yield statement(
       "SELECT 1 FROM certificates WHERE registration=?",
     ).get(code);
     if (!exists) return code;
@@ -112,7 +102,8 @@ function qrSvg(value) {
       if (qr.isDark(r, c)) cells.push(`M${c + 4} ${r + 4}h1v1h-1z`);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size + 8} ${size + 8}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fbf9ef"/><path fill="#15130b" d="${cells.join("")}"/></svg>`;
 }
-export async function handleApi(req, res, next, { statement, transaction, demoAuth }) {
+export async function handleApi(req, res, next, db) {
+  const { statement, transaction } = db;
   const path = (req.url || "/").split("?")[0];
   if (!path.startsWith("/api/")) return next();
   res.setHeader("Cache-Control", "no-store");
@@ -127,12 +118,41 @@ export async function handleApi(req, res, next, { statement, transaction, demoAu
     if (method !== "GET" && req.headers.origin && req.headers.origin !== origin)
       fail(403, "Please submit this form from EduPath.");
     const [, , resource, id, action] = path.split("/");
-    // Demo login and recovery don't verify control of an email address.
-    if (!demoAuth && ["google-auth", "forgot-password", "reset-password"].includes(resource))
-      fail(404, "This sign-in method is unavailable.");
+    if (method === "POST" && path === "/api/logout") {
+      await body(req);
+      await logout(req, res, db);
+      return send(res, { ok: true });
+    }
+    const user = await currentUser(req, statement);
+    if (method === "POST" && path === "/api/password/reset") {
+      if (user) fail(409, "Sign out or use Settings to change your password.");
+      limit("auth:" + req.socket.remoteAddress);
+      return send(res, await resetPassword(db, await body(req, 4096)));
+    }
+    if (method === "POST" && ["/api/register", "/api/login"].includes(path)) {
+      if (user) fail(409, "Sign out before changing accounts.");
+      limit("auth:" + req.socket.remoteAddress);
+      await authenticate(
+        req,
+        res,
+        db,
+        await body(req, 4096),
+        resource === "register",
+      );
+      return send(res, { ok: true });
+    }
+    if (!user) fail(401, "Log in to access EduPath.");
+    const owner = user.id;
+    if (
+      req.headers["x-edupath-owner"] &&
+      req.headers["x-edupath-owner"] !== owner
+    )
+      fail(401, "Your account changed. Please reload.");
     if (resource === "verify" && method === "GET") {
-      const lookupCode = decodeURIComponent(id || "").trim().toUpperCase();
-      const rawRecord = statement(
+      const lookupCode = decodeURIComponent(id || "")
+        .trim()
+        .toUpperCase();
+      const rawRecord = await statement(
         "SELECT registration,name,title,issued,course,status,kind,wpm,accuracy,raw_wpm,duration,score,badge,seal_text FROM certificates WHERE upper(registration)=?",
       ).get(lookupCode);
       if (!rawRecord)
@@ -147,7 +167,7 @@ export async function handleApi(req, res, next, { statement, transaction, demoAu
         const isDownload = parsedUrl.searchParams.get("download") === "1";
         const headers = {
           "Content-Type": "image/svg+xml; charset=utf-8",
-          "Cache-Control": "public, max-age=3600",
+          "Cache-Control": "private, no-store",
         };
         if (isDownload) {
           headers["Content-Disposition"] =
@@ -163,359 +183,55 @@ export async function handleApi(req, res, next, { statement, transaction, demoAu
         qrSvg: qrSvg(verifyUrl),
       });
     }
-    const token =
-      (req.headers.cookie || "")
-        .split("; ")
-        .find((x) => x.startsWith("edu_session="))
-        ?.slice(12) || "";
-    let user = statement(
-      "SELECT u.* FROM users u JOIN sessions s ON u.id=s.owner WHERE s.token=? AND s.expires>?",
-    ).get(token, Date.now());
-    if (!user && resource === "session" && method === "GET") {
-      limit("guest:" + req.socket.remoteAddress, 240);
-      const uid = randomUUID();
-      transaction(() => {
-        statement("INSERT INTO users(id) VALUES(?)").run(uid);
-        session(statement, uid, res, req);
-      });
-      user = { id: uid };
-    }
-    if (!user) fail(401, "Reopen the workspace to start a session.");
-    const owner = user.id;
     if (resource === "session" && method === "GET") {
       const progress = {};
-      for (const row of statement(
+      for (const row of await statement(
         "SELECT course,lesson FROM progress WHERE owner=? ORDER BY lesson",
       ).all(owner))
         (progress[row.course] ??= []).push(row.lesson);
       return send(res, {
         owner,
+        expires: Number(user.expires),
         name: user.name || "",
         email: user.email || "",
         phone: user.phone || "",
         provider: user.provider || "email",
         hasPassword: user.has_password !== 0,
         progress,
-        certificates: awardList(statement, owner),
+        certificates: await awardList(statement, owner),
       });
     }
-    if (["register", "login"].includes(resource) && method === "POST") {
-      if (user.email) fail(409, "Sign out before changing accounts.");
-      limit("auth:" + req.socket.remoteAddress);
-      const data = await body(req);
-      const email = textValue(data.email, 254, "email").toLowerCase();
-      if (
-        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-        typeof data.password !== "string" ||
-        data.password.length > 256
-      )
-        fail(400, "Enter a valid email and password.");
-      let needsPhone = true;
-      if (resource === "register") {
-        const name = textValue(data.name, 80, "your name");
-        if (data.password.length < 6)
-          fail(400, "Use at least 6 characters for the password.");
-        const salt = randomBytes(16).toString("hex"),
-          hash = await derive(data.password, salt, 64);
-        transaction(() => {
-          if (
-            !statement("SELECT id FROM users WHERE id=? AND email IS NULL").get(
-              owner,
-            )
-          )
-            fail(409, "This session changed. Reload before continuing.");
-          if (statement("SELECT id FROM users WHERE email=?").get(email))
-            fail(409, "This email is already registered.");
-          statement(
-            "UPDATE users SET name=?,email=?,credential=?,provider='email',has_password=1 WHERE id=?",
-          ).run(name, email, salt + ":" + hash.toString("hex"), owner);
-          statement("DELETE FROM sessions WHERE owner=?").run(owner);
-          session(statement, owner, res, req);
-        });
-      } else {
-        const account = statement("SELECT * FROM users WHERE email=?").get(
-          email,
-        );
-        const [salt, expected] = (
-          account?.credential || "placeholder:" + "00".repeat(64)
-        ).split(":");
-        const hash = await derive(data.password, salt, 64);
-        if (!account || !timingSafeEqual(hash, Buffer.from(expected, "hex")))
-          fail(401, "Email or password is incorrect.");
-        needsPhone = !account.phone;
-        transaction(() => {
-          if (
-            !statement("SELECT id FROM users WHERE id=? AND email IS NULL").get(
-              owner,
-            )
-          )
-            fail(409, "This session changed. Reload before continuing.");
-          statement("UPDATE notes SET owner=? WHERE owner=?").run(
-            account.id,
-            owner,
-          );
-          statement(
-            "INSERT OR IGNORE INTO progress SELECT ?,course,lesson FROM progress WHERE owner=?",
-          ).run(account.id, owner);
-          statement("DELETE FROM progress WHERE owner=?").run(owner);
-          statement("UPDATE attempts SET owner=? WHERE owner=?").run(
-            account.id,
-            owner,
-          );
-          statement("UPDATE OR IGNORE certificates SET owner=? WHERE owner=?").run(
-            account.id,
-            owner,
-          );
-          statement("DELETE FROM certificates WHERE owner=?").run(owner);
-          statement("UPDATE typing_tests SET owner=? WHERE owner=?").run(
-            account.id,
-            owner,
-          );
-          statement("DELETE FROM sessions WHERE owner=?").run(owner);
-          statement("DELETE FROM users WHERE id=?").run(owner);
-          session(statement, account.id, res, req);
-        });
-      }
-      return send(res, { ok: true, needsPhone });
-    }
-    if (resource === "google-auth" && method === "POST") {
-      if (user.email) fail(409, "Sign out before changing accounts.");
-      limit("auth:" + req.socket.remoteAddress);
-      const data = await body(req);
-      const email = textValue(data.email, 254, "Google email").toLowerCase();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
-        fail(400, "Enter a valid Google email address.");
-      const name = textValue(data.name || email.split("@")[0], 80, "your name");
-      const existing = statement("SELECT * FROM users WHERE email=?").get(email);
-      let needsPhone = true;
-      if (existing) {
-        needsPhone = !existing.phone;
-        transaction(() => {
-          statement("UPDATE notes SET owner=? WHERE owner=?").run(
-            existing.id,
-            owner,
-          );
-          statement(
-            "INSERT OR IGNORE INTO progress SELECT ?,course,lesson FROM progress WHERE owner=?",
-          ).run(existing.id, owner);
-          statement("DELETE FROM progress WHERE owner=?").run(owner);
-          statement("UPDATE attempts SET owner=? WHERE owner=?").run(
-            existing.id,
-            owner,
-          );
-          statement("UPDATE OR IGNORE certificates SET owner=? WHERE owner=?").run(
-            existing.id,
-            owner,
-          );
-          statement("DELETE FROM certificates WHERE owner=?").run(owner);
-          statement("UPDATE typing_tests SET owner=? WHERE owner=?").run(
-            existing.id,
-            owner,
-          );
-          statement("DELETE FROM sessions WHERE owner=?").run(owner);
-          statement("DELETE FROM users WHERE id=?").run(owner);
-          session(statement, existing.id, res, req);
-        });
-      } else {
-        const chosenPassword =
-          typeof data.password === "string" && data.password.trim()
-            ? data.password
-            : "";
-        if (chosenPassword && chosenPassword.length < 6)
-          fail(400, "Use at least 6 characters for your password.");
-        const randSalt = randomBytes(16).toString("hex");
-        const randHash = await derive(
-          chosenPassword || randomBytes(24).toString("hex"),
-          randSalt,
-          64,
-        );
-        transaction(() => {
-          statement(
-            "UPDATE users SET name=?,email=?,credential=?,provider='google',has_password=? WHERE id=?",
-          ).run(
-            name,
-            email,
-            randSalt + ":" + randHash.toString("hex"),
-            chosenPassword ? 1 : 0,
-            owner,
-          );
-          statement("DELETE FROM sessions WHERE owner=?").run(owner);
-          session(statement, owner, res, req);
-        });
-      }
-      return send(res, { ok: true, needsPhone });
-    }
-    if (resource === "phone" && method === "POST") {
-      const data = await body(req);
-      const phone = textValue(data.phone, 28, "phone number");
-      const digits = phone.replace(/[^\d]/g, "");
-      if (digits.length < 8 || digits.length > 15)
-        fail(400, "Enter a valid mobile number (8–15 digits).");
-      statement("UPDATE users SET phone=? WHERE id=?").run(phone, owner);
-      return send(res, { ok: true, phone });
-    }
-    if (resource === "profile" && method === "POST") {
-      if (!user.email) fail(401, "Sign in to update your profile.");
+    if ((resource === "profile" || resource === "phone") && method === "POST") {
       const data = await body(req);
       const name =
-        data.name !== undefined
-          ? textValue(data.name, 80, "your name")
-          : user.name;
-      let phone = user.phone || "";
-      if (data.phone !== undefined) {
-        const cleanPhone = textValue(data.phone, 28, "phone number");
-        const digits = cleanPhone.replace(/[^\d]/g, "");
-        if (digits.length < 8 || digits.length > 15)
-          fail(400, "Enter a valid mobile number (8–15 digits).");
-        phone = cleanPhone;
-      }
-      statement("UPDATE users SET name=?,phone=? WHERE id=?").run(
-        name,
-        phone,
-        owner,
-      );
-      return send(res, { ok: true, name, phone });
+        data.name === undefined
+          ? user.name
+          : textValue(data.name, 80, "your name");
+      const phone =
+        data.phone !== undefined || resource === "phone"
+          ? textValue(data.phone, 28, "phone number")
+          : undefined;
+      return send(res, await updateProfile(db, user, name, phone));
     }
     if (resource === "account" && method === "DELETE") {
-      if (!user.email) fail(401, "Sign in first.");
-      transaction(() => {
-        statement("DELETE FROM sessions WHERE owner=?").run(owner);
-        statement("DELETE FROM progress WHERE owner=?").run(owner);
-        statement("DELETE FROM notes WHERE owner=?").run(owner);
-        statement("DELETE FROM attempts WHERE owner=?").run(owner);
-        statement("DELETE FROM certificates WHERE owner=?").run(owner);
-        statement("DELETE FROM typing_tests WHERE owner=?").run(owner);
-        statement("DELETE FROM password_resets WHERE email=?").run(
-          user.email.toLowerCase(),
-        );
-        statement("DELETE FROM users WHERE id=?").run(owner);
+      await transaction(function* (sql) {
+        for (const table of [
+          "sessions",
+          "progress",
+          "notes",
+          "attempts",
+          "certificates",
+          "typing_tests",
+        ])
+          yield sql("DELETE FROM " + table + " WHERE owner=?").run(owner);
+        yield sql("DELETE FROM users WHERE id=?").run(owner);
       });
-      res.setHeader(
-        "Set-Cookie",
-        "edu_session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0",
-      );
+      await logout(req, res, db);
       return send(res, { ok: true, deleted: true });
     }
     if (resource === "password" && method === "POST") {
-      if (!user.email) fail(401, "Sign in to update your password.");
       limit("auth:" + req.socket.remoteAddress);
-      const data = await body(req);
-      const newPassword =
-        typeof data.newPassword === "string" ? data.newPassword : "";
-      if (newPassword.length < 6 || newPassword.length > 256)
-        fail(400, "Use at least 6 characters for your new password.");
-      if (user.has_password !== 0) {
-        const current =
-          typeof data.currentPassword === "string" ? data.currentPassword : "";
-        const [salt, expected] = (
-          user.credential || "placeholder:" + "00".repeat(64)
-        ).split(":");
-        const hash = await derive(current, salt, 64);
-        if (!timingSafeEqual(hash, Buffer.from(expected, "hex")))
-          fail(401, "Current password is incorrect.");
-      }
-      const nextSalt = randomBytes(16).toString("hex");
-      const nextHash = await derive(newPassword, nextSalt, 64);
-      statement(
-        "UPDATE users SET credential=?,has_password=1 WHERE id=?",
-      ).run(nextSalt + ":" + nextHash.toString("hex"), owner);
-      return send(res, { ok: true });
-    }
-    if (resource === "forgot-password" && method === "POST") {
-      limit("reset:" + req.socket.remoteAddress, 15);
-      const data = await body(req);
-      const rawId = textValue(data.identifier, 254, "email or mobile number");
-      const lower = rawId.toLowerCase();
-      let account = statement("SELECT * FROM users WHERE email=?").get(lower);
-      if (!account) {
-        const digits = rawId.replace(/[^\d]/g, "");
-        if (digits.length >= 8) {
-          const allWithPhone = statement(
-            "SELECT * FROM users WHERE phone IS NOT NULL AND phone != ''",
-          ).all();
-          account = allWithPhone.find((u) => {
-            const uDigits = String(u.phone || "").replace(/[^\d]/g, "");
-            return (
-              uDigits === digits ||
-              (digits.length >= 10 && uDigits.endsWith(digits.slice(-10)))
-            );
-          });
-        }
-      }
-      if (!account || !account.email)
-        fail(404, "No account found with that email or mobile number.");
-      const code = String(100000 + (randomBytes(4).readUInt32BE(0) % 900000));
-      const expires = Date.now() + 10 * 60 * 1000;
-      statement(
-        "INSERT INTO password_resets(email,code,expires,attempts) VALUES(?,?,?,0) ON CONFLICT(email) DO UPDATE SET code=excluded.code,expires=excluded.expires,attempts=0",
-      ).run(account.email.toLowerCase(), code, expires);
-      const [localPart, domain] = account.email.split("@");
-      const keep = localPart.length <= 3 ? (localPart.length > 1 ? 1 : 0) : 3;
-      const maskedEmail =
-        localPart.slice(0, keep) +
-        "*".repeat(Math.max(1, localPart.length - keep)) +
-        "@" +
-        (domain || "email");
-      return send(res, {
-        ok: true,
-        email: account.email,
-        maskedEmail,
-        demoCode: code,
-      });
-    }
-    if (resource === "reset-password" && method === "POST") {
-      limit("reset:" + req.socket.remoteAddress, 20);
-      const data = await body(req);
-      const email = textValue(data.email, 254, "email").toLowerCase();
-      const code = textValue(data.code, 12, "verification code").replace(
-        /\s+/g,
-        "",
-      );
-      const password = typeof data.password === "string" ? data.password : "";
-      if (password.length < 6 || password.length > 256)
-        fail(400, "Use at least 6 characters for your new password.");
-      const record = statement(
-        "SELECT * FROM password_resets WHERE email=?",
-      ).get(email);
-      if (!record || record.expires < Date.now())
-        fail(400, "Reset code expired or not found. Request a new code.");
-      if ((record.attempts || 0) >= 5) {
-        statement("DELETE FROM password_resets WHERE email=?").run(email);
-        fail(429, "Too many wrong attempts. Request a new reset code.");
-      }
-      const expectedBuf = Buffer.from(String(record.code));
-      const givenBuf = Buffer.from(code);
-      if (
-        expectedBuf.length !== givenBuf.length ||
-        !timingSafeEqual(expectedBuf, givenBuf)
-      ) {
-        statement(
-          "UPDATE password_resets SET attempts=attempts+1 WHERE email=?",
-        ).run(email);
-        fail(400, "Invalid verification code. Please check and try again.");
-      }
-      const account = statement("SELECT id FROM users WHERE email=?").get(
-        email,
-      );
-      if (!account) fail(404, "Account not found.");
-      const nextSalt = randomBytes(16).toString("hex");
-      const nextHash = await derive(password, nextSalt, 64);
-      transaction(() => {
-        statement(
-          "UPDATE users SET credential=?,has_password=1 WHERE id=?",
-        ).run(nextSalt + ":" + nextHash.toString("hex"), account.id);
-        statement("DELETE FROM password_resets WHERE email=?").run(email);
-        statement("DELETE FROM sessions WHERE owner=?").run(account.id);
-      });
-      return send(res, { ok: true });
-    }
-    if (resource === "logout" && method === "POST") {
-      await body(req);
-      statement("DELETE FROM sessions WHERE token=?").run(token);
-      res.setHeader(
-        "Set-Cookie",
-        "edu_session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0",
-      );
+      await updatePassword(req, res, db, user, await body(req, 4096));
       return send(res, { ok: true });
     }
     if (resource === "progress" && method === "POST") {
@@ -527,19 +243,17 @@ export async function handleApi(req, res, next, { statement, transaction, demoAu
         lesson > 3
       )
         fail(400, "Unknown lesson.");
-      statement("INSERT OR IGNORE INTO progress VALUES(?,?,?)").run(
-        owner,
-        course,
-        lesson,
-      );
+      await statement(
+        "INSERT INTO progress VALUES(?,?,?) ON CONFLICT DO NOTHING",
+      ).run(owner, course, lesson);
       return send(res, { ok: true });
     }
     if (resource === "notes") {
       if (method === "GET") {
-        const notes = statement(
+        const notes = await statement(
           "SELECT id,title,body,revision FROM notes WHERE owner=? ORDER BY rowid DESC",
         ).all(owner);
-        const files = statement(
+        const files = await statement(
           "SELECT f.id,f.note,f.name,length(f.data) AS size FROM files f JOIN notes n ON f.note=n.id WHERE n.owner=?",
         ).all(owner);
         return send(
@@ -551,7 +265,7 @@ export async function handleApi(req, res, next, { statement, transaction, demoAu
         );
       }
       if (method === "DELETE" && id && !action) {
-        const result = statement(
+        const result = await statement(
           "DELETE FROM notes WHERE owner=? AND id=?",
         ).run(owner, id);
         if (!result.changes) fail(404, "Note not found.");
@@ -561,8 +275,11 @@ export async function handleApi(req, res, next, { statement, transaction, demoAu
       if (method === "POST" && !id) {
         const nid = textValue(data.id, 100, "note id");
         if (
-          statement("SELECT count(*) n FROM notes WHERE owner=?").get(owner)
-            .n >= 300
+          (
+            await statement("SELECT count(*) n FROM notes WHERE owner=?").get(
+              owner,
+            )
+          ).n >= 300
         )
           fail(409, "Your notebook has reached 300 notes.");
         const title = textValue(
@@ -572,19 +289,16 @@ export async function handleApi(req, res, next, { statement, transaction, demoAu
         );
         if (typeof data.body !== "string" || data.body.length > 30000)
           fail(400, "Keep each note under 30,000 characters.");
-        statement("INSERT INTO notes(id,owner,title,body) VALUES(?,?,?,?)").run(
-          nid,
-          owner,
-          title,
-          data.body,
-        );
+        await statement(
+          "INSERT INTO notes(id,owner,title,body) VALUES(?,?,?,?)",
+        ).run(nid, owner, title, data.body);
         return send(
           res,
           { id: nid, title, body: data.body, revision: 1, files: [] },
           201,
         );
       }
-      const note = statement(
+      const note = await statement(
         "SELECT id,revision FROM notes WHERE owner=? AND id=?",
       ).get(owner, id || "");
       if (!note) fail(404, "Note not found.");
@@ -596,7 +310,7 @@ export async function handleApi(req, res, next, { statement, transaction, demoAu
           data.body.length > 30000
         )
           fail(400, "This note is too long.");
-        const result = statement(
+        const result = await statement(
           "UPDATE notes SET title=?,body=?,revision=revision+1 WHERE id=? AND revision=?",
         ).run(data.title, data.body, id, Number(data.revision) || 0);
         if (!result.changes)
@@ -612,13 +326,15 @@ export async function handleApi(req, res, next, { statement, transaction, demoAu
         const bytes = Buffer.from(data.content, "base64");
         if (bytes.length > 5 * 1024 * 1024)
           fail(413, "Choose a file up to 5 MB.");
-        const used = statement(
-          "SELECT coalesce(sum(length(data)),0) n FROM files JOIN notes ON files.note=notes.id WHERE notes.owner=?",
-        ).get(owner).n;
-        if (used + bytes.length > 50 * 1024 * 1024)
+        const used = (
+          await statement(
+            "SELECT coalesce(sum(length(data)),0) n FROM files JOIN notes ON files.note=notes.id WHERE notes.owner=?",
+          ).get(owner)
+        ).n;
+        if (Number(used) + bytes.length > 50 * 1024 * 1024)
           fail(413, "Your notebook file limit is 50 MB.");
         const fid = randomUUID();
-        statement("INSERT INTO files VALUES(?,?,?,?)").run(
+        await statement("INSERT INTO files VALUES(?,?,?,?)").run(
           fid,
           id,
           name,
@@ -628,7 +344,7 @@ export async function handleApi(req, res, next, { statement, transaction, demoAu
       }
     }
     if (resource === "files" && method === "GET") {
-      const file = statement(
+      const file = await statement(
         "SELECT name,data FROM files JOIN notes ON files.note=notes.id WHERE files.id=? AND notes.owner=?",
       ).get(id || "", owner);
       if (!file) fail(404, "File not found.");
@@ -657,8 +373,8 @@ export async function handleApi(req, res, next, { statement, transaction, demoAu
           fail(400, "Complete both parts before submitting.");
         const result = grade(exam, choices, fields),
           issued = new Date().toISOString();
-        transaction(() => {
-          statement(
+        await transaction(function* (statement) {
+          yield statement(
             "INSERT INTO attempts(owner,course,objective,practical,passed,issued) VALUES(?,?,?,?,?,?)",
           ).run(
             owner,
@@ -668,17 +384,18 @@ export async function handleApi(req, res, next, { statement, transaction, demoAu
             Number(result.passed),
             issued,
           );
-          if (user.name && result.passed) issue(statement, owner, id, user.name, issued);
+          if (user.name && result.passed)
+            yield* issue(statement, owner, id, user.name, issued);
         });
         return send(res, result);
       }
     }
     if (resource === "typing") {
       if (method === "GET" && id === "stats") {
-        const runs = statement(
-          "SELECT wpm,raw_wpm AS rawWpm,accuracy,consistency,duration,mode,word_count AS wordCount,passed,registration,issued FROM typing_tests WHERE owner=? ORDER BY id DESC LIMIT 25",
+        const runs = await statement(
+          'SELECT wpm,raw_wpm AS "rawWpm",accuracy,consistency,duration,mode,word_count AS "wordCount",passed,registration,issued FROM typing_tests WHERE owner=? ORDER BY id DESC LIMIT 25',
         ).all(owner);
-        const certRow = statement(
+        const certRow = await statement(
           "SELECT registration,name,title,issued,course,status,kind,wpm,accuracy,raw_wpm,duration,score,badge,seal_text FROM certificates WHERE owner=? AND course='english-typing'",
         ).get(owner);
         const certificate = formatCertRow(certRow);
@@ -696,17 +413,35 @@ export async function handleApi(req, res, next, { statement, transaction, demoAu
       if (method === "POST" && id === "record") {
         limit("typing:" + owner, 120);
         const data = await body(req);
-        const wpm = Math.max(0, Math.min(300, Math.round(Number(data.wpm) || 0)));
-        const rawWpm = Math.max(0, Math.min(350, Math.round(Number(data.rawWpm) || wpm)));
-        const accuracy = Math.max(0, Math.min(100, Math.round(Number(data.accuracy) || 0)));
-        const consistency = Math.max(0, Math.min(100, Math.round(Number(data.consistency) || 0)));
-        const duration = Math.max(1, Math.min(3600, Math.round(Number(data.duration) || 1)));
-        const wordCount = Math.max(0, Math.min(2000, Math.round(Number(data.wordCount) || 0)));
+        const wpm = Math.max(
+          0,
+          Math.min(300, Math.round(Number(data.wpm) || 0)),
+        );
+        const rawWpm = Math.max(
+          0,
+          Math.min(350, Math.round(Number(data.rawWpm) || wpm)),
+        );
+        const accuracy = Math.max(
+          0,
+          Math.min(100, Math.round(Number(data.accuracy) || 0)),
+        );
+        const consistency = Math.max(
+          0,
+          Math.min(100, Math.round(Number(data.consistency) || 0)),
+        );
+        const duration = Math.max(
+          1,
+          Math.min(3600, Math.round(Number(data.duration) || 1)),
+        );
+        const wordCount = Math.max(
+          0,
+          Math.min(2000, Math.round(Number(data.wordCount) || 0)),
+        );
         const testMode = ["time", "words", "passage"].includes(data.mode)
           ? data.mode
           : "time";
         const issued = new Date().toISOString();
-        statement(
+        await statement(
           "INSERT INTO typing_tests(owner,wpm,raw_wpm,accuracy,consistency,duration,mode,word_count,passed,registration,issued) VALUES(?,?,?,?,?,?,?,?,0,NULL,?)",
         ).run(
           owner,
@@ -769,19 +504,22 @@ export async function handleApi(req, res, next, { statement, transaction, demoAu
 
         let registration;
         let upgraded = false;
-        const savedRow = transaction(() => {
-          const existing = statement(
+        const savedRow = await transaction(function* (statement) {
+          const existing = yield statement(
             "SELECT * FROM certificates WHERE owner=? AND course='english-typing'",
           ).get(owner);
           if (existing) {
             registration = existing.registration;
             const prevWpm = Number(existing.wpm) || 0;
             const bestWpm = Math.max(prevWpm, wpm);
-            const bestAcc = wpm >= prevWpm ? accuracy : existing.accuracy || accuracy;
-            const bestRaw = wpm >= prevWpm ? rawWpm : existing.raw_wpm || rawWpm;
-            const bestDur = wpm >= prevWpm ? duration : existing.duration || duration;
+            const bestAcc =
+              wpm >= prevWpm ? accuracy : existing.accuracy || accuracy;
+            const bestRaw =
+              wpm >= prevWpm ? rawWpm : existing.raw_wpm || rawWpm;
+            const bestDur =
+              wpm >= prevWpm ? duration : existing.duration || duration;
             upgraded = wpm > prevWpm;
-            statement(
+            yield statement(
               "UPDATE certificates SET name=?,title=?,issued=?,status='ACTIVE',kind='typing',wpm=?,accuracy=?,raw_wpm=?,duration=?,score=?,badge=?,seal_text=? WHERE registration=?",
             ).run(
               holderName,
@@ -797,8 +535,11 @@ export async function handleApi(req, res, next, { statement, transaction, demoAu
               registration,
             );
           } else {
-            registration = generateRegistration(statement, `EP-TYP-${year}`);
-            statement(
+            registration = yield* generateRegistration(
+              statement,
+              `EP-TYP-${year}`,
+            );
+            yield statement(
               "INSERT INTO certificates(registration,owner,course,name,title,issued,status,kind,wpm,accuracy,raw_wpm,duration,score,badge,seal_text) VALUES(?,?,?,?,?,?,'ACTIVE','typing',?,?,?,?,?,?,?)",
             ).run(
               registration,
@@ -816,7 +557,7 @@ export async function handleApi(req, res, next, { statement, transaction, demoAu
               sealText,
             );
           }
-          statement(
+          yield statement(
             "INSERT INTO typing_tests(owner,wpm,raw_wpm,accuracy,consistency,duration,mode,word_count,passed,registration,issued) VALUES(?,?,?,?,?,?,?,?,1,?,?)",
           ).run(
             owner,
@@ -830,7 +571,7 @@ export async function handleApi(req, res, next, { statement, transaction, demoAu
             registration,
             issued,
           );
-          return statement(
+          return yield statement(
             "SELECT registration,name,title,issued,course,status,kind,wpm,accuracy,raw_wpm,duration,score,badge,seal_text FROM certificates WHERE registration=?",
           ).get(registration);
         });
@@ -884,13 +625,13 @@ export async function handleApi(req, res, next, { statement, transaction, demoAu
       const issued = new Date().toISOString();
       const year = new Date().getFullYear();
 
-      const savedRow = transaction(() => {
-        const existing = statement(
+      const savedRow = await transaction(function* (statement) {
+        const existing = yield statement(
           "SELECT * FROM certificates WHERE owner=? AND course=?",
         ).get(owner, course);
         if (existing) {
           const bestScore = Math.max(Number(existing.score) || 0, score);
-          statement(
+          yield statement(
             "UPDATE certificates SET name=?,title=?,issued=?,status='ACTIVE',kind='quiz',score=?,badge=?,seal_text=? WHERE registration=?",
           ).run(
             holderName,
@@ -901,12 +642,15 @@ export async function handleApi(req, res, next, { statement, transaction, demoAu
             sealText || existing.seal_text || "CERTIFIED",
             existing.registration,
           );
-          return statement(
+          return yield statement(
             "SELECT registration,name,title,issued,course,status,kind,wpm,accuracy,raw_wpm,duration,score,badge,seal_text FROM certificates WHERE registration=?",
           ).get(existing.registration);
         }
-        const registration = generateRegistration(statement, `EP-${prefixClean}-${year}`);
-        statement(
+        const registration = yield* generateRegistration(
+          statement,
+          `EP-${prefixClean}-${year}`,
+        );
+        yield statement(
           "INSERT INTO certificates(registration,owner,course,name,title,issued,status,kind,score,badge,seal_text) VALUES(?,?,?,?,?,?,'ACTIVE','quiz',?,?,?)",
         ).run(
           registration,
@@ -919,7 +663,7 @@ export async function handleApi(req, res, next, { statement, transaction, demoAu
           badge,
           sealText,
         );
-        return statement(
+        return yield statement(
           "SELECT registration,name,title,issued,course,status,kind,wpm,accuracy,raw_wpm,duration,score,badge,seal_text FROM certificates WHERE registration=?",
         ).get(registration);
       });
@@ -944,23 +688,34 @@ export async function handleApi(req, res, next, { statement, transaction, demoAu
       );
     }
     if (resource === "certificates") {
-      if (method === "GET") return send(res, awardList(statement, owner));
+      if (method === "GET") return send(res, await awardList(statement, owner));
       if (method === "POST") {
         await body(req);
         if (user.name) {
-          const passed = statement(
+          const passed = await statement(
             "SELECT course,min(issued) issued FROM attempts WHERE owner=? AND passed=1 GROUP BY course",
           ).all(owner);
-          transaction(() =>
-            passed.forEach((a) => issue(statement, owner, a.course, user.name, a.issued)),
-          );
+          await transaction(function* (statement) {
+            for (const a of passed)
+              yield* issue(statement, owner, a.course, user.name, a.issued);
+          });
         }
-        return send(res, awardList(statement, owner));
+        return send(res, await awardList(statement, owner));
       }
     }
     fail(404, "Page not found.");
   } catch (e) {
-    if (!e.status) console.error(e.message);
+    if (
+      e.code === "23505" ||
+      e.errcode === 2067 ||
+      e.message?.includes("UNIQUE constraint failed: users.")
+    )
+      return send(
+        res,
+        { error: "This email or phone number is already registered." },
+        409,
+      );
+    if (!e.status) console.error(e.code || e.name);
     if (!res.headersSent)
       send(
         res,
@@ -973,16 +728,9 @@ export async function handleApi(req, res, next, { statement, transaction, demoAu
       );
   }
 }
-function issue(statement, owner, course, name, issued) {
+function* issue(statement, owner, course, name, issued) {
   const registration = "EP-" + randomBytes(8).toString("hex").toUpperCase();
-  statement(
-    "INSERT OR IGNORE INTO certificates(registration,owner,course,name,title,issued,status,kind) VALUES(?,?,?,?,?,?,'ACTIVE','course')",
-  ).run(
-    registration,
-    owner,
-    course,
-    name,
-    exams.get(course).title,
-    issued,
-  );
+  yield statement(
+    "INSERT INTO certificates(registration,owner,course,name,title,issued,status,kind) VALUES(?,?,?,?,?,?,'ACTIVE','course') ON CONFLICT DO NOTHING",
+  ).run(registration, owner, course, name, exams.get(course).title, issued);
 }

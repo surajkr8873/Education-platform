@@ -3,6 +3,7 @@
   "name": "edupath-learning",
   "main": "EduPath/backend/worker.mjs",
   "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
   "build": {
     "command": "npm run build:cloudflare",
@@ -12,7 +13,7 @@
     "directory": "./EduPath/frontend/dist-cloudflare",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": true
   },
   "durable_objects": {
     "bindings": [{ "name": "DATABASE", "class_name": "EduPathDatabase" }]

@@ -1,3 +1,4 @@
+import { accountStorage } from "./session";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   CheckCircle2,
@@ -586,7 +587,7 @@ export const DEFAULT_SKILL_VIDEOS = {
 
 function readJson(key, fallback) {
   try {
-    const raw = localStorage.getItem(key);
+    const raw = accountStorage.getItem(key);
     return raw ? JSON.parse(raw) : fallback;
   } catch {
     return fallback;
@@ -595,7 +596,7 @@ function readJson(key, fallback) {
 
 function writeJson(key, value) {
   try {
-    localStorage.setItem(key, JSON.stringify(value));
+    accountStorage.setItem(key, JSON.stringify(value));
   } catch {
     // ignore
   }
@@ -618,8 +619,8 @@ export function readAllVideoProgress() {
 
 export function clearVideoProgress() {
   try {
-    localStorage.removeItem(VIDEO_PROGRESS_KEY);
-    localStorage.removeItem("edupath_watched_lectures_v1");
+    accountStorage.removeItem(VIDEO_PROGRESS_KEY);
+    accountStorage.removeItem("edupath_watched_lectures_v1");
     window.dispatchEvent(new Event("edupath-progress-updated"));
   } catch {
     // ignore

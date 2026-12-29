@@ -1,3 +1,4 @@
+import { accountStorage } from "./session";
 import { curriculum } from "./curriculum";
 import { buildQrSvg, buildVerifyUrlForCode } from "../utils/qrClient";
 
@@ -405,7 +406,7 @@ export function resolveCertificateBlueprint(section, skillSlug, skillName) {
 
 export function loadEarnedCertificates() {
   try {
-    const raw = localStorage.getItem(EARNED_CERTIFICATES_KEY);
+    const raw = accountStorage.getItem(EARNED_CERTIFICATES_KEY);
     return raw ? JSON.parse(raw) : {};
   } catch {
     return {};
@@ -487,7 +488,7 @@ export function saveTypingCertificate({
   };
   all["english-typing"] = record;
   try {
-    localStorage.setItem(EARNED_CERTIFICATES_KEY, JSON.stringify(all));
+    accountStorage.setItem(EARNED_CERTIFICATES_KEY, JSON.stringify(all));
     if (typeof window !== "undefined") {
       window.dispatchEvent(new Event("edupath-progress-updated"));
     }
@@ -556,7 +557,7 @@ export function saveQuizCertificate({
   };
   all[bp.certKey] = record;
   try {
-    localStorage.setItem(EARNED_CERTIFICATES_KEY, JSON.stringify(all));
+    accountStorage.setItem(EARNED_CERTIFICATES_KEY, JSON.stringify(all));
     if (typeof window !== "undefined") {
       window.dispatchEvent(new Event("edupath-progress-updated"));
     }
@@ -568,7 +569,7 @@ export function saveQuizCertificate({
 
 export function readAllQuizProgress() {
   try {
-    const raw = localStorage.getItem(QUIZ_PROGRESS_KEY);
+    const raw = accountStorage.getItem(QUIZ_PROGRESS_KEY);
     return raw ? JSON.parse(raw) : {};
   } catch {
     return {};
@@ -658,7 +659,7 @@ export function saveSkillQuizRecord({
   }
 
   try {
-    localStorage.setItem(QUIZ_PROGRESS_KEY, JSON.stringify(all));
+    accountStorage.setItem(QUIZ_PROGRESS_KEY, JSON.stringify(all));
     if (typeof window !== "undefined") {
       window.dispatchEvent(new Event("edupath-progress-updated"));
     }
@@ -672,7 +673,7 @@ export function clearSkillQuizRecord(skillKey) {
   const all = readAllQuizProgress();
   delete all[skillKey];
   try {
-    localStorage.setItem(QUIZ_PROGRESS_KEY, JSON.stringify(all));
+    accountStorage.setItem(QUIZ_PROGRESS_KEY, JSON.stringify(all));
     if (typeof window !== "undefined") {
       window.dispatchEvent(new Event("edupath-progress-updated"));
     }
@@ -683,8 +684,8 @@ export function clearSkillQuizRecord(skillKey) {
 
 export function clearAllQuizProgress() {
   try {
-    localStorage.removeItem(QUIZ_PROGRESS_KEY);
-    localStorage.removeItem(EXAM_ATTEMPTS_KEY);
+    accountStorage.removeItem(QUIZ_PROGRESS_KEY);
+    accountStorage.removeItem(EXAM_ATTEMPTS_KEY);
     if (typeof window !== "undefined") {
       window.dispatchEvent(new Event("edupath-progress-updated"));
     }

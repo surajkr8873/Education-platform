@@ -8,15 +8,20 @@
     "dev": "npm run dev -w edupath --",
     "build": "npm run build -w edupath",
     "preview": "npm run preview -w edupath --",
+    "test": "node --test EduPath/backend/auth.test.mjs",
     "start": "node EduPath/backend/server.mjs",
     "build:cloudflare": "node EduPath/frontend/scripts/cloudflare.mjs",
     "dev:cloudflare": "wrangler dev --local",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "build:vercel": "npm run build:vercel -w edupath"
   },
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.13.0 <23"
   },
   "devDependencies": {
     "wrangler": "^4.177.0"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
   }
 }

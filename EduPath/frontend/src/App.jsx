@@ -1,7 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
-  BrowserRouter,
-  HashRouter,
   Link,
   Navigate,
   NavLink,
@@ -13,7 +11,6 @@ import {
   useParams,
 } from "react-router-dom";
 import {
-  ArrowUpRight,
   Award,
   BookOpen,
   ChevronDown,
@@ -27,10 +24,8 @@ import {
   Shield,
   Sliders,
   UserPlus,
-  UserRound,
   X,
 } from "lucide-react";
-import { staticPreview } from "./utils/runtime";
 import {
   Catalog,
   CurriculumSection,
@@ -40,16 +35,10 @@ import {
   Quiz,
   Reader,
 } from "./studio/Learning";
-import { Account, Certificates, Verify } from "./studio/Assessment";
+import { Certificates, Verify } from "./studio/Assessment";
 import Notes from "./studio/Notes";
 import SettingsPage from "./studio/Settings";
-import {
-  maskEmail,
-  maskPhone,
-  SessionProvider,
-  useSession,
-} from "./studio/session";
-const Router = staticPreview ? HashRouter : BrowserRouter;
+import { maskEmail, maskPhone, useSession } from "./studio/session";
 const workspace = [
   ["Dashboard", "/dashboard", LayoutDashboard],
   ["Course library", "/courses", BookOpen],
@@ -87,6 +76,15 @@ function Layout() {
     [menuOpen, setMenuOpen] = useState(false),
     [showKeys, setShowKeys] = useState(false),
     menuRef = useRef(null);
+  async function leave(path) {
+    setMenuOpen(false);
+    try {
+      await signOut();
+      navigate(path, { replace: true });
+    } catch (err) {
+      window.alert("Could not sign out. " + err.message);
+    }
+  }
   const inWorkspace =
     workspace.some(([, path]) => path === pathname) ||
     pathname.startsWith("/classroom/") ||
@@ -218,90 +216,74 @@ function Layout() {
               <Keyboard size={15} />
               <span className="keys-hint">?</span>
             </button>
-            {user.name ? (
-              <div className="nav-account-wrap" ref={menuRef}>
-                <button
-                  type="button"
-                  className="nav-account-btn"
-                  aria-expanded={menuOpen}
-                  aria-haspopup="menu"
-                  onClick={() => setMenuOpen((v) => !v)}
-                >
-                  <span className="nav-avatar">{initials || "U"}</span>
-                  <span className="sign-name">{user.name.split(" ")[0]}</span>
-                  <ChevronDown size={14} />
-                </button>
-                {menuOpen && (
-                  <div className="nav-account-menu" role="menu">
-                    <div className="nav-menu-head">
-                      <strong>{user.name}</strong>
-                      {user.email && <small>{maskEmail(user.email)}</small>}
-                      {user.phone && <small>{maskPhone(user.phone)}</small>}
-                    </div>
-                    <Link
-                      role="menuitem"
-                      className="nav-menu-item"
-                      to="/settings?tab=profile"
-                      onClick={() => setMenuOpen(false)}
-                    >
-                      <SettingsIcon size={15} />
-                      <span>Account & Settings</span>
-                    </Link>
-                    <Link
-                      role="menuitem"
-                      className="nav-menu-item"
-                      to="/settings?tab=security"
-                      onClick={() => setMenuOpen(false)}
-                    >
-                      <Shield size={15} />
-                      <span>Password & Security</span>
-                    </Link>
-                    <Link
-                      role="menuitem"
-                      className="nav-menu-item"
-                      to="/settings?tab=preferences"
-                      onClick={() => setMenuOpen(false)}
-                    >
-                      <Sliders size={15} />
-                      <span>Study Preferences</span>
-                    </Link>
-                    <div className="nav-menu-sep" />
-                    <button
-                      type="button"
-                      role="menuitem"
-                      className="nav-menu-item"
-                      onClick={async () => {
-                        setMenuOpen(false);
-                        await signOut();
-                        navigate("/register");
-                      }}
-                    >
-                      <UserPlus size={15} />
-                      <span>Create new account</span>
-                    </button>
-                    <button
-                      type="button"
-                      role="menuitem"
-                      className="nav-menu-item nav-menu-danger"
-                      onClick={async () => {
-                        setMenuOpen(false);
-                        await signOut();
-                        navigate("/");
-                      }}
-                    >
-                      <LogOut size={15} />
-                      <span>Sign out</span>
-                    </button>
+            <div className="nav-account-wrap" ref={menuRef}>
+              <button
+                type="button"
+                className="nav-account-btn"
+                aria-expanded={menuOpen}
+                aria-haspopup="menu"
+                onClick={() => setMenuOpen((v) => !v)}
+              >
+                <span className="nav-avatar">{initials || "U"}</span>
+                <span className="sign-name">{user.name.split(" ")[0]}</span>
+                <ChevronDown size={14} />
+              </button>
+              {menuOpen && (
+                <div className="nav-account-menu" role="menu">
+                  <div className="nav-menu-head">
+                    <strong>{user.name}</strong>
+                    {user.email && <small>{maskEmail(user.email)}</small>}
+                    {user.phone && <small>{maskPhone(user.phone)}</small>}
                   </div>
-                )}
-              </div>
-            ) : (
-              <Link className="sign-link" to="/login">
-                <UserRound size={15} />
-                <span className="sign-name">Sign in</span>
-                <ArrowUpRight size={13} />
-              </Link>
-            )}
+                  <Link
+                    role="menuitem"
+                    className="nav-menu-item"
+                    to="/settings?tab=profile"
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    <SettingsIcon size={15} />
+                    <span>Account & Settings</span>
+                  </Link>
+                  <Link
+                    role="menuitem"
+                    className="nav-menu-item"
+                    to="/settings?tab=security"
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    <Shield size={15} />
+                    <span>Password & Security</span>
+                  </Link>
+                  <Link
+                    role="menuitem"
+                    className="nav-menu-item"
+                    to="/settings?tab=preferences"
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    <Sliders size={15} />
+                    <span>Study Preferences</span>
+                  </Link>
+                  <div className="nav-menu-sep" />
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="nav-menu-item"
+                    onClick={() => leave("/register")}
+                  >
+                    <UserPlus size={15} />
+                    <span>Create new account</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="nav-menu-item nav-menu-danger"
+                    onClick={() => leave("/")}
+                  >
+                    <LogOut size={15} />
+                    <span>Sign out</span>
+                  </button>
+                </div>
+              )}
+            </div>
             <button
               className="mobile-menu"
               aria-label={open ? "Close navigation" : "Open navigation"}
@@ -313,14 +295,17 @@ function Layout() {
           </div>
         </nav>
         {open && (
-          <nav className="mobile-links" aria-label="Mobile navigation" onClick={() => setOpen(false)}>
+          <nav
+            className="mobile-links"
+            aria-label="Mobile navigation"
+            onClick={() => setOpen(false)}
+          >
             <Link to="/">Home</Link>
             {workspace.map(([n, p]) => (
               <Link key={p} to={p}>
                 {n}
               </Link>
             ))}
-            {!user.name && <Link to="/login">Sign in / Create account</Link>}
           </nav>
         )}
       </header>
@@ -369,10 +354,19 @@ function Layout() {
             <div className="kbd-grid">
               {[
                 ["/ or Ctrl+K", "Focus search bar"],
-                ["Enter (in search)", "Open top matching course / skill / note"],
+                [
+                  "Enter (in search)",
+                  "Open top matching course / skill / note",
+                ],
                 ["↑ / ↓ (in search)", "Move through search matches"],
-                ["Alt + 1 … 7", "Jump: Home, Courses, Dashboard, Quizzes, Notes, Certs, Settings"],
-                ["Delete / Alt+Del", "Delete selected note (← / → + Enter to confirm)"],
+                [
+                  "Alt + 1 … 7",
+                  "Jump: Home, Courses, Dashboard, Quizzes, Notes, Certs, Settings",
+                ],
+                [
+                  "Delete / Alt+Del",
+                  "Delete selected note (← / → + Enter to confirm)",
+                ],
                 ["Ctrl + S", "Save note immediately"],
                 ["Alt + N", "Create new note in Notebook"],
                 ["A–D or 1–4", "Pick quiz option (← / → or Enter for Next)"],
@@ -398,37 +392,31 @@ function RoutedReader() {
 }
 export default function App() {
   return (
-    <Router>
-      <SessionProvider>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route index element={<Home />} />
-            <Route path="/home" element={<Home />} />
-            <Route path="/index.html" element={<Home />} />
-            {["courses", "all-courses", "learning"].map((p) => (
-              <Route key={p} path={p} element={<Catalog />} />
-            ))}
-            <Route path="/courses/section/:sectionId/:topicId?" element={<CurriculumSection />} />
-            <Route path="/courses/:id" element={<RoutedReader />} />
-            <Route path="/classroom/:id" element={<RoutedReader />} />
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/notes" element={<Notes />} />
-            <Route path="/quizzes" element={<Quiz />} />
-            <Route path="/exams" element={<Navigate to="/quizzes" replace />} />
-            <Route path="/certificates" element={<Certificates />} />
-            <Route path="/settings" element={<SettingsPage />} />
-            <Route path="/account" element={<SettingsPage />} />
-            <Route path="/verify" element={<Verify />} />
-            <Route path="/verify/:code" element={<Verify />} />
-            <Route path="/login" element={<Account key="login" />} />
-            <Route
-              path="/register"
-              element={<Account key="register" register />}
-            />
-            <Route path="*" element={<Missing />} />
-          </Route>
-        </Routes>
-      </SessionProvider>
-    </Router>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Home />} />
+        <Route path="/home" element={<Home />} />
+        <Route path="/index.html" element={<Home />} />
+        {["courses", "all-courses", "learning"].map((p) => (
+          <Route key={p} path={p} element={<Catalog />} />
+        ))}
+        <Route
+          path="/courses/section/:sectionId/:topicId?"
+          element={<CurriculumSection />}
+        />
+        <Route path="/courses/:id" element={<RoutedReader />} />
+        <Route path="/classroom/:id" element={<RoutedReader />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/notes" element={<Notes />} />
+        <Route path="/quizzes" element={<Quiz />} />
+        <Route path="/exams" element={<Navigate to="/quizzes" replace />} />
+        <Route path="/certificates" element={<Certificates />} />
+        <Route path="/settings" element={<SettingsPage />} />
+        <Route path="/account" element={<SettingsPage />} />
+        <Route path="/verify" element={<Verify />} />
+        <Route path="/verify/:code" element={<Verify />} />
+        <Route path="*" element={<Missing />} />
+      </Route>
+    </Routes>
   );
 }

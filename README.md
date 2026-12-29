@@ -1,63 +1,54 @@
 # EduPath
 
-EduPath opens on a dark home page. The course library groups 209 topics into 16 curriculum sections. Choosing a topic opens a reading page reserved for future content. The original 15 courses are still available through their existing lesson links, practice questions and online tests. Learners can read and practise as guests. An account keeps a notebook available across devices and supplies the name for certificates.
+EduPath requires a server session to open the learning workspace, courses, PDFs, quizzes, notebook, attachments and certificate verification. A saved course link opens after login. Accounts require a name, phone, email and password. Learners can log in with either their email or phone and the password.
+
+## Deploy to Vercel
+
+1. Import the repository in Vercel or use its existing project. Set **Root Directory** to the repository root (`./`). Remove any old dashboard overrides for Build Command and Output Directory. The root `vercel.json` runs `npm run build:vercel` and serves `EduPath/frontend/dist-vercel`.
+2. Under **Storage**, connect [Neon Postgres](https://neon.com/docs/guides/vercel-managed-integration) with password credentials. Keep the default environment variable names. Alternatively set **DATABASE_URL** to the pooled connection string for an existing PostgreSQL database. The function also accepts **POSTGRES_URL**. Use server-side variables only. Enable the connection for Production and use a separate test database or branch for Preview.
+3. Deploy or redeploy after connecting the database. The first database request creates the `edupath` schema and tables automatically. Use a role with schema creation permissions. Keep the same database connection for later deployments.
+
+The [Vercel Function](api/edupath.mjs) handles API requests and authenticated downloads. The public output contains the login shell, shared dependencies, styles and artwork. Publishing the full `dist` folder, the repository, or study assets on another static host would expose course files. Keep the source repository private if the materials are private. Retire previously published guest sites and old public asset links separately.
+
+Local SQLite and Cloudflare data stay in their respective databases. They do not automatically transfer to PostgreSQL. No credentials or local database files belong in Git.
+
+### Deployment check
+
+Open `/courses/section/programming-languages/python` in a private window. Create an account, open the PDF and refresh. Sign out, then log in with the phone number and the same password. To see registrations, use the database SQL editor.
+
+```sql
+SELECT id, name, email, phone FROM edupath.users;
+```
 
 ## Run locally
 
-Use Node.js 22.13 or newer with npm.
+Use Node.js 22.13 or a later 22.x release with npm.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the address Vite prints. The development server includes the SQLite API. For the production build, run:
+Open the address Vite prints. The dev and preview servers use SQLite. Opening an HTML file directly cannot authenticate. For the production Node server run `npm run build` then `npm start`. The default port is 3000.
 
-```sh
-npm run build
-npm start
-```
-
-The production server serves both the site and the API on port 3000. The build copies study PDFs from `assets/` into `EduPath/frontend/dist/notes-pdf/`. If you host the frontend separately, publish the entire `EduPath/frontend/dist/` directory at the site root so links under `/notes-pdf/` work.
-
-Opening the repository's index.html directly also opens the home page. In that preview, readings and quizzes work offline, progress is stored in the browser, and IndexedDB keeps notes and attachments. Online exams, accounts and the public certificate registry use the server.
-
-## Publish with persistent storage
-
-Run the production command as a long-running Node service behind HTTPS. Mount a persistent volume for the database. The service creates the database on its first API request. These environment variables configure the deployment:
-
-| Variable | Setting |
+| Variable | Node server setting |
 | --- | --- |
-| PORT | Listening port (default 3000) |
-| HOST | Listening address (default 0.0.0.0) |
-| EDUPATH_DB | Full SQLite file path on a writable, persistent volume. Defaults to EduPath/backend/data/learning.sqlite |
-| EDUPATH_ORIGIN | Public site origin, for example https://learn.example.org. This sets the address encoded in certificate QR codes |
-| EDUPATH_HTTPS | Set to 1 behind an HTTPS reverse proxy to mark session cookies Secure |
+| PORT | Listening port |
+| HOST | Listening address, defaults to 0.0.0.0 |
+| EDUPATH_DB | SQLite path, defaults to EduPath/backend/data/learning.sqlite |
+| EDUPATH_ORIGIN | Public origin for form checks and certificate QR codes |
+| EDUPATH_HTTPS | Set to 1 behind an HTTPS reverse proxy for secure cookies |
 
-Preserve the database across builds and restarts. Back it up using the SQLite backup command against the live database, or stop the service before copying the database directory. The database includes notes, attachment bytes, password hashes, progress, exam attempts and issued certificates. Guest work is linked to the browser session. Register or sign in on that browser to keep access from other devices. Offline file-preview storage belongs to its own browser origin.
+Use HTTPS in production and keep SQLite on a persistent volume. Back up the database before upgrading. On the first upgrade, existing sessions are invalidated. Password accounts keep their details, notes, progress and certificates. If two legacy accounts share a phone number, use email login and update the number in Settings.
 
-## Exams and certificates
+## Account behavior
 
-Each course has three objective questions and a practical worksheet. The server grades both parts and stores the result. A learner passes with at least two correct objective answers and every practical blank correct. Guests may take the test and sign in afterwards to claim it. A named certificate has a unique registration number, issue date, course, and QR code pointing to its public verification page. The print view supports saving a PDF. The public registry returns certificate fields for the supplied number.
+- Indian numbers support 10 digits with or without +91. Include a country code with + for international numbers.
+- Passwords use salted scrypt hashes. New passwords require 8–256 characters. Email and phone serve as login identifiers. The app does not verify ownership via email or SMS. The simulated Google login and demo password recovery have been removed.
+- **Keep me logged in** defaults to 180 days on this browser. Uncheck it for a browser session with a 24-hour server limit. Sign out on shared devices. Changing a password signs out other sessions.
+- The API stores accounts, sessions, notes, files, lesson progress and issued certificates. Browser preferences and practice history are scoped to the signed-in account. Legacy unassigned browser data is not automatically claimed.
+- Run `npm test` for isolated SQLite checks. Set `EDUPATH_TEST_DATABASE_URL` to a disposable PostgreSQL database to run the same tests there.
 
-## Deploy the frontend to Vercel
+## Cloudflare Workers
 
-Set the Vercel project's Root Directory to the repository root (`./`) so the build can read the shared `assets/` folder. The root `vercel.json` runs `npm run build` and publishes `EduPath/frontend/dist`. Course links load the React app on refresh, and Vercel serves `/notes-pdf/` files directly. This frontend deployment does not run the SQLite API.
-
-To check a deployment, open `/courses/section/programming-languages/python`, refresh the page and select **Open study notes (PDF)**. The direct PDF link is `/notes-pdf/EduPath_Programming_and_Development/EduPath_03_Python.pdf`.
-
-## Deploy to Cloudflare Workers
-
-From the repository root, install dependencies with `npm ci` and run the following commands.
-
-```sh
-npx wrangler login
-npm run deploy
-```
-
-Approve Wrangler in the browser. The deploy command builds the frontend and study PDFs, deploys the API and creates the SQLite-backed Durable Object on the first deployment. Wrangler prints the public Workers URL. The Worker name is `edupath-learning` in `wrangler.jsonc`. Keep the same Worker and database binding on subsequent deployments to keep using the same records.
-
-- Run `npm run dev:cloudflare` for a local preview with separate local data.
-- Run `npm run deploy -- --dry-run` to check the package without publishing it.
-- The Cloudflare database starts empty. Deployment excludes the local Node database, including existing accounts and notes.
-- Cloudflare uses email and password sign-in. The Node demo's simulated Google login and password reset are disabled on Cloudflare because they do not verify ownership of the email address.
+Run `npm run dev:cloudflare` for a local preview or `npm run deploy -- --dry-run` to check the package. With an authorized Wrangler login, `npm run deploy` publishes the Worker and its SQLite-backed Durable Object. Keep the same Worker and database binding to retain accounts.
