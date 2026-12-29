@@ -50,8 +50,22 @@ function statements(client) {
 }
 
 export function createPostgres(connectionString) {
+  const isLocal = /@(localhost|127\.0\.0\.1|\[::1\])(?::|\/|$)/i.test(
+    String(connectionString || ""),
+  );
+  const sslModeMatch = String(connectionString || "").match(
+    /[?&]sslmode=([^&]+)/i,
+  );
+  const sslMode = sslModeMatch ? sslModeMatch[1].toLowerCase() : "";
+  const needsRelaxedSsl =
+    !isLocal &&
+    sslMode !== "disable" &&
+    sslMode !== "verify-ca" &&
+    sslMode !== "verify-full";
+
   const pool = new pg.Pool({
     connectionString,
+    ...(needsRelaxedSsl ? { ssl: { rejectUnauthorized: false } } : {}),
     max: 4,
     connectionTimeoutMillis: 10000,
     allowExitOnIdle: true,

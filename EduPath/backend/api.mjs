@@ -110,12 +110,32 @@ export async function handleApi(req, res, next, db) {
   res.setHeader("X-Content-Type-Options", "nosniff");
   try {
     const method = req.method;
-    const origin =
-      process.env.EDUPATH_ORIGIN ||
-      (req.socket.encrypted || process.env.EDUPATH_HTTPS === "1"
+    const proto =
+      String(req.headers["x-forwarded-proto"] || "")
+        .split(",")[0]
+        .trim()
+        .toLowerCase() === "https" ||
+      req.socket?.encrypted ||
+      process.env.EDUPATH_HTTPS === "1"
         ? "https://"
-        : "http://") + req.headers.host;
-    if (method !== "GET" && req.headers.origin && req.headers.origin !== origin)
+        : "http://";
+    const forwardedHost = String(req.headers["x-forwarded-host"] || "")
+      .split(",")[0]
+      .trim();
+    const primaryHost = forwardedHost || req.headers.host;
+    const origin = process.env.EDUPATH_ORIGIN || proto + primaryHost;
+    const allowedOrigins = new Set(
+      [
+        process.env.EDUPATH_ORIGIN,
+        req.headers.host && proto + req.headers.host,
+        forwardedHost && proto + forwardedHost,
+      ].filter(Boolean),
+    );
+    if (
+      method !== "GET" &&
+      req.headers.origin &&
+      !allowedOrigins.has(req.headers.origin)
+    )
       fail(403, "Please submit this form from EduPath.");
     const [, , resource, id, action] = path.split("/");
     if (method === "POST" && path === "/api/logout") {
