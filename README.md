@@ -18,7 +18,9 @@ npm run build
 npm start
 ```
 
-The production server serves both the site and the API on port 3000. Opening the repository's index.html directly also opens the home page. In that preview, readings and quizzes work offline, progress is stored in the browser, and IndexedDB keeps notes and attachments. Online exams, accounts and the public certificate registry use the server.
+The production server serves both the site and the API on port 3000. The build copies study PDFs from `assets/` into `EduPath/frontend/dist/notes-pdf/`. If you host the frontend separately, publish the entire `EduPath/frontend/dist/` directory at the site root so links under `/notes-pdf/` work.
+
+Opening the repository's index.html directly also opens the home page. In that preview, readings and quizzes work offline, progress is stored in the browser, and IndexedDB keeps notes and attachments. Online exams, accounts and the public certificate registry use the server.
 
 ## Publish with persistent storage
 
@@ -37,6 +39,12 @@ Preserve the database across builds and restarts. Back it up using the SQLite ba
 ## Exams and certificates
 
 Each course has three objective questions and a practical worksheet. The server grades both parts and stores the result. A learner passes with at least two correct objective answers and every practical blank correct. Guests may take the test and sign in afterwards to claim it. A named certificate has a unique registration number, issue date, course, and QR code pointing to its public verification page. The print view supports saving a PDF. The public registry returns certificate fields for the supplied number.
+
+## Deploy the frontend to Vercel
+
+Set the Vercel project's Root Directory to the repository root (`./`) so the build can read the shared `assets/` folder. The root `vercel.json` runs `npm run build` and publishes `EduPath/frontend/dist`. Course links load the React app on refresh, and Vercel serves `/notes-pdf/` files directly. This frontend deployment does not run the SQLite API.
+
+To check a deployment, open `/courses/section/programming-languages/python`, refresh the page and select **Open study notes (PDF)**. The direct PDF link is `/notes-pdf/EduPath_Programming_and_Development/EduPath_03_Python.pdf`.
 
 ## Deploy to Cloudflare Workers
 

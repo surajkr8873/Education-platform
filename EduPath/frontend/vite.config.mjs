@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import { createReadStream, existsSync, statSync } from "node:fs";
+import { cp, stat } from "node:fs/promises";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { api } from "../backend/node-api.mjs";
@@ -67,6 +68,17 @@ export default defineConfig({
   },
   plugins: [
     {
+      name: "study-note-pdfs",
+      apply: "build",
+      async writeBundle({ dir }) {
+        await cp(notesAssetsDir, resolve(dir, "notes-pdf"), {
+          recursive: true,
+          filter: async (file) =>
+            (await stat(file)).isDirectory() || /\.pdf$/i.test(file),
+        });
+      },
+    },
+    {
       name: "learning-api",
       configureServer(server) {
         server.middlewares.use(notesPdfMiddleware);
@@ -79,7 +91,6 @@ export default defineConfig({
         });
       },
       configurePreviewServer(server) {
-        server.middlewares.use(notesPdfMiddleware);
         server.middlewares.use(api);
       },
     },

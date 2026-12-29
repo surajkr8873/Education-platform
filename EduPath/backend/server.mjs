@@ -4,9 +4,7 @@ import { fileURLToPath } from "node:url";
 import { resolve, extname, sep } from "node:path";
 import { api } from "./node-api.mjs";
 const dist = fileURLToPath(new URL("../frontend/dist/", import.meta.url));
-const notesAssetsDir = resolve(
-  fileURLToPath(new URL("../../assets", import.meta.url)),
-);
+const notesAssetsDir = resolve(dist, "notes-pdf");
 const index = resolve(dist, "index.html");
 if (!existsSync(index))
   throw new Error("Build EduPath with npm run build first.");
