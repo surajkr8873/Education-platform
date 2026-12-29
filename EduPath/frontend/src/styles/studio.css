@@ -7391,3 +7391,326 @@ html.ep-density-compact .page {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   Typing 60+ WPM Certification, Registration QR & Database Verify Registry
+   ========================================================================== */
+
+.cert-metrics-line {
+  margin-top: 8px;
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font: 600 10.5px/1.2 var(--mono);
+  letter-spacing: 0.1em;
+  color: var(--cert-accent);
+  background: var(--cert-soft);
+  border: 1px solid var(--cert-border-inner);
+}
+
+.cert-art-qr-real {
+  display: block;
+  width: 66px;
+  height: 66px;
+  border-radius: 4px;
+  image-rendering: pixelated;
+}
+.cert-art.is-compact .cert-art-qr-real {
+  width: 42px;
+  height: 42px;
+}
+.cert-art-verify-link {
+  display: inline-flex;
+  transition: transform 0.16s ease;
+}
+.cert-art-verify-link:hover {
+  transform: scale(1.04);
+}
+
+.mt-cert-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(247, 223, 110, 0.28);
+  background: linear-gradient(135deg, #1b180e 0%, #121512 100%);
+}
+.mt-cert-info {
+  display: grid;
+  gap: 6px;
+}
+.mt-cert-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mt-cert-title-row strong {
+  font-size: 14.5px;
+  color: #f7f3e4;
+}
+.mt-cert-sub {
+  margin: 0;
+  font-size: 12.6px;
+  color: var(--muted);
+  line-height: 1.48;
+}
+.mt-cert-controls {
+  display: grid;
+  gap: 9px;
+}
+.mt-cert-name-input {
+  display: grid;
+  gap: 4px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.mt-cert-name-input input {
+  width: 100%;
+  padding: 8px 11px;
+  border-radius: 9px;
+  border: 1px solid #353020;
+  background: #0d0f0d;
+  color: #f7f5ec;
+  font-size: 13px;
+}
+.mt-cert-name-input input:focus {
+  outline: none;
+  border-color: rgba(247, 223, 110, 0.55);
+}
+.mt-cert-btn-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mt-cert-btn-row button {
+  flex: 1 1 auto;
+  justify-content: center;
+  min-height: 36px;
+  padding: 7px 12px;
+  font-size: 12.8px;
+}
+
+.mt-cert-active-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font: 620 11.5px/1.1 var(--mono);
+  color: var(--lime);
+  background: rgba(200, 246, 141, 0.13);
+  border: 1px solid rgba(200, 246, 141, 0.45);
+}
+.mt-cert-active-badge.is-lg {
+  padding: 7px 13px;
+  font-size: 12px;
+}
+
+.mt-metric-cert-near strong {
+  color: #f7df6e !important;
+}
+.mt-metric-cert-hit {
+  color: var(--lime) !important;
+}
+.mt-metric-cert-hit strong {
+  color: var(--lime) !important;
+}
+.mt-cert-live-tag {
+  margin-left: 5px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font: 700 10px var(--mono);
+  color: #0e140f;
+  background: var(--lime);
+}
+
+.mt-rank-pill {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #f7df6e;
+  background: rgba(247, 223, 110, 0.12);
+  border: 1px solid rgba(247, 223, 110, 0.28);
+}
+
+.mt-cert-unlocked-card {
+  display: grid;
+  gap: 18px;
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(247, 223, 110, 0.35);
+  background: linear-gradient(180deg, rgba(38, 34, 19, 0.48) 0%, #111512 100%);
+}
+.mt-cert-unlocked-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.mt-cert-unlocked-head h2 {
+  margin-top: 6px;
+  font-size: clamp(20px, 2vw, 25px);
+}
+
+.mt-qr-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  padding: 16px 18px;
+  border-radius: 13px;
+  border: 1px solid #2e3428;
+  background: #0f130f;
+}
+.mt-qr-visual {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #fbf9ef;
+  color: #15130b;
+}
+.mt-qr-visual img {
+  display: block;
+  width: 132px;
+  height: 132px;
+  image-rendering: pixelated;
+}
+.mt-qr-visual small {
+  font-size: 10.5px;
+  font-weight: 650;
+  color: #3b3523;
+  letter-spacing: 0.03em;
+}
+.mt-qr-details {
+  display: grid;
+  gap: 13px;
+}
+.mt-qr-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px 14px;
+}
+.mt-qr-meta-grid small {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+.mt-qr-meta-grid strong {
+  font-size: 14px;
+  color: #f4f6f0;
+}
+.mt-reg-mono {
+  font-family: var(--mono);
+  color: #f7df6e !important;
+  letter-spacing: 0.04em;
+}
+
+.mt-name-update-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mt-name-update-row input {
+  flex: 1 1 200px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  border: 1px solid #2f3830;
+  background: #141a15;
+  color: #f2f5ef;
+  font-size: 13px;
+}
+
+.mt-cert-gap-card {
+  display: grid;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 13px;
+  border: 1px solid rgba(247, 223, 110, 0.25);
+  background: rgba(247, 223, 110, 0.05);
+}
+.mt-cert-gap-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.mt-cert-gap-head strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  color: #f5f3ea;
+}
+.mt-cert-gap-head p {
+  margin: 5px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.verify-page {
+  display: grid;
+  gap: 20px;
+}
+.verify-status-card {
+  display: grid;
+  gap: 16px;
+  border-color: rgba(200, 246, 141, 0.32);
+}
+.verify-status-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.earned-cert-bar {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 860px) {
+  .mt-cert-strip {
+    grid-template-columns: 1fr;
+  }
+  .mt-qr-card {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+}
+
+.quiz-typing-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #f7df6e;
+  background: rgba(247, 223, 110, 0.1);
+  border: 1px solid rgba(247, 223, 110, 0.34);
+  cursor: pointer;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease;
+}
+.quiz-typing-shortcut:hover {
+  background: rgba(247, 223, 110, 0.18);
+  border-color: #f7df6e;
+}

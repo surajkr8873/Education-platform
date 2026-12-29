@@ -1,4 +1,5 @@
 import { curriculum } from "./curriculum";
+import { buildQrSvg, buildVerifyUrlForCode } from "../utils/qrClient";
 
 export const QUIZ_PROGRESS_KEY = "edupath_quiz_progress_v1";
 export const EARNED_CERTIFICATES_KEY = "edupath_earned_exams_v2";
@@ -63,11 +64,15 @@ const CERTIFICATE_QUIZ_ROUTES = {
     section: "digital-marketing",
     skill: "digital-marketing-fundamentals",
   },
+  "english-typing": {
+    directPath: "/courses/section/computer-fundamentals/english-typing",
+  },
 };
 
 export function quizRouteForCertificate(certId) {
   const match = CERTIFICATE_QUIZ_ROUTES[certId];
   if (!match) return "/quizzes";
+  if (match.directPath) return match.directPath;
   return `/quizzes?section=${match.section}&skill=${match.skill}`;
 }
 
@@ -414,6 +419,84 @@ export function getEarnedCertificateForSkill(section, skillSlug, skillName) {
   return all[bp.certKey] || all[directKey] || null;
 }
 
+export function getSavedTypingCertificate() {
+  const all = loadEarnedCertificates();
+  return all["english-typing"] || null;
+}
+
+export function saveTypingCertificate({
+  registration,
+  recipientName,
+  wpm,
+  rawWpm,
+  accuracy,
+  duration,
+  date,
+  status = "ACTIVE",
+  qrUrl = "",
+  qrSvg = "",
+  verifyPath = "",
+  verifyUrl = "",
+  dbActivated = false,
+}) {
+  const all = loadEarnedCertificates();
+  const existing = all["english-typing"];
+  const suffix = String(Math.floor(100000 + Math.random() * 900000));
+  const year = new Date().getFullYear();
+  const regCode =
+    registration || existing?.code || `EP-TYP-${year}-${suffix}`;
+  const issuedDate =
+    date ||
+    new Date().toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+  const bestWpm = Math.max(Number(existing?.wpm) || 0, Number(wpm) || 0);
+  const resolvedVerifyUrl = verifyUrl || existing?.verifyUrl || buildVerifyUrlForCode(regCode);
+  const resolvedQrSvg = qrSvg || existing?.qrSvg || buildQrSvg(resolvedVerifyUrl);
+  const record = {
+    examId: "english-typing",
+    certKey: "english-typing",
+    skillKey: "computer-fundamentals::english-typing",
+    sectionId: "computer-fundamentals",
+    sectionTitle: "Computer Fundamentals",
+    skillSlug: "english-typing",
+    skillName: "English Typing",
+    theme: "typing",
+    sealText: bestWpm >= 80 ? "80+ WPM ELITE" : "60+ WPM PRO",
+    badge: "ENGLISH TYPING CERTIFICATION",
+    title: "English Touch Typing Mastery",
+    recipient: (recipientName || "").trim() || "EduPath Learner",
+    code: regCode,
+    registration: regCode,
+    date: issuedDate,
+    status,
+    kind: "typing",
+    wpm: bestWpm,
+    rawWpm: rawWpm || bestWpm,
+    accuracy: accuracy || 100,
+    duration: duration || 60,
+    score: bestWpm,
+    qrUrl: qrUrl || `/api/verify/${encodeURIComponent(regCode)}/qr`,
+    qrSvg: resolvedQrSvg,
+    verifyPath: verifyPath || `/verify/${encodeURIComponent(regCode)}`,
+    verifyUrl: resolvedVerifyUrl,
+    dbActivated: Boolean(dbActivated || existing?.dbActivated),
+    source: "typing",
+  };
+  all["english-typing"] = record;
+  try {
+    localStorage.setItem(EARNED_CERTIFICATES_KEY, JSON.stringify(all));
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event("edupath-progress-updated"));
+    }
+  } catch {
+    // ignore storage quota errors
+  }
+  return record;
+}
+
 export function saveQuizCertificate({
   section,
   skillSlug,
@@ -422,6 +505,11 @@ export function saveQuizCertificate({
   score,
   objCorrect,
   manPassed,
+  registration = "",
+  qrUrl = "",
+  qrSvg = "",
+  verifyPath = "",
+  dbActivated = false,
 }) {
   const all = loadEarnedCertificates();
   const bp = resolveCertificateBlueprint(section, skillSlug, skillName);
@@ -432,6 +520,10 @@ export function saveQuizCertificate({
     month: "long",
     year: "numeric",
   });
+  const code =
+    registration || existing?.code || `EP-2026-${bp.prefix}-${suffix}`;
+  const resolvedQrSvg =
+    qrSvg || existing?.qrSvg || buildQrSvg(buildVerifyUrlForCode(code));
   const record = {
     examId: bp.certKey,
     certKey: bp.certKey,
@@ -445,11 +537,21 @@ export function saveQuizCertificate({
     badge: bp.badge,
     title: bp.title,
     recipient: (recipientName || "").trim() || "EduPath Learner",
-    code: existing?.code || `EP-2026-${bp.prefix}-${suffix}`,
+    code,
+    registration: code,
     date: issuedDate,
+    status: "ACTIVE",
+    kind: "quiz",
     score,
     objCorrect,
     manPassed,
+    qrUrl: qrUrl || existing?.qrUrl || "",
+    qrSvg: resolvedQrSvg,
+    verifyPath:
+      verifyPath ||
+      existing?.verifyPath ||
+      `/verify/${encodeURIComponent(code)}`,
+    dbActivated: Boolean(dbActivated || existing?.dbActivated),
     source: "quiz",
   };
   all[bp.certKey] = record;

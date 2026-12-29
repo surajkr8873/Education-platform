@@ -97,7 +97,9 @@ export const SKILL_PACKS_A1 = {
     ["Number Row & Symbols", "builds fluency with digits, brackets, and punctuation crucial for coding", "() {} [] ; : / - _"],
     ["Rhythm & Cadence Drills", "keeps steady even timing between keystrokes to minimize burst-induced typos", "15-minute daily cadence drill"],
     ["Punctuation & Passage Flow", "maintains speed across capitalized sentences, commas, quotes, and paragraphs", "Real-world document fluency"],
-    ["Timed Exam Simulation", "practices custom-duration passages matching official 35–60 WPM speed benchmarks", "35+ WPM with 95%+ accuracy"],
+    ["Timed Exam Simulation", "practices custom-duration passages matching official 60+ WPM certification benchmarks", "60+ WPM for official certificate"],
+    ["Consistency & Error Recovery", "uses quick Backspace correction without breaking steady typing flow", "Low variance across every second"],
+    ["Official Certification & QR Verification", "generates a unique registration number and scannable QR code once 60+ WPM is achieved", "EP-TYP-2026-XXXXXX active in DB"],
   ],
   "networking-fundamentals": [
     ["OSI 7-Layer Model", "separates networking into Physical, Data Link, Network, Transport, Session, Presentation, Application", "Layer 3 (IP) / Layer 4 (TCP)"],

@@ -1,5 +1,18 @@
 <!doctype html>
 <html lang="en" data-edupath-static>
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EduPath · Learning workspace</title><link rel="stylesheet" href="./edupath-app/workspace.css"></head>
-<body><div id="root"></div><script defer src="./edupath-app/workspace.js"></script></body>
+<body><div id="root"></div>
+<script>
+  const previewModules = new Map();
+  function defineEduPath(name, dependencies, factory) {
+    const exports = {};
+    previewModules.set("./" + name, exports);
+    factory(...dependencies.map(id => id === "exports" ? exports : previewModules.get(id)));
+  }
+</script>
+<script defer src="./edupath-app/vendor.js"></script>
+<script defer src="./edupath-app/skills.js"></script>
+<script defer src="./edupath-app/exams.js"></script>
+<script defer src="./edupath-app/workspace.js"></script>
+</body>
 </html>

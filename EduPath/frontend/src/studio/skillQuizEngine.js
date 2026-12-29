@@ -104,6 +104,19 @@ export function getSkillQuiz(sectionId, skillSlug) {
   const cacheKey = `${section.id}::${slug}`;
   if (quizCache.has(cacheKey)) return quizCache.get(cacheKey);
 
+  if (slug === "english-typing") {
+    const typingData = {
+      section,
+      skillName,
+      skillSlug: slug,
+      objective: [],
+      subjective: [],
+      isTyping: true,
+    };
+    quizCache.set(cacheKey, typingData);
+    return typingData;
+  }
+
   const pack = ALL_PACKS[slug];
   if (!pack || pack.length < 12) {
     throw new Error(`Missing 12-concept pack for skill: ${slug} (${skillName})`);

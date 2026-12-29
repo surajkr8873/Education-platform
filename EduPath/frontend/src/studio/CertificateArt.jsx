@@ -1,9 +1,10 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { BookOpen, ShieldCheck } from "lucide-react";
 
 // Unified EduPath Certificate Visual Design (JavaScript Obsidian & Gold Foil Edition)
 // Every certificate shares this exact visual style; only the subject title, pill label,
-// seal text, recipient name, date, and certificate ID change per course/skill.
+// seal text, recipient name, date, metrics, registration ID, and scannable QR change.
 const UNIFIED_CERT_STYLE = {
   accent: "#f7df6e",
   foil: "#e8be5a",
@@ -51,6 +52,8 @@ const THEME_LABELS = {
   datascience: "DATA SCIENCE CERTIFICATION",
   fundamentals: "COMPUTER FUNDAMENTALS CERTIFICATION",
   marketing: "DIGITAL MARKETING CERTIFICATION",
+  typing: "ENGLISH TYPING CERTIFICATION",
+  "english-typing": "ENGLISH TYPING CERTIFICATION",
 };
 
 function CornerOrnament({ position }) {
@@ -93,7 +96,13 @@ function WatermarkRosette() {
         strokeWidth="1"
         strokeDasharray="4 6"
       />
-      <circle cx="130" cy="130" r="96" stroke="currentColor" strokeWidth="1.2" />
+      <circle
+        cx="130"
+        cy="130"
+        r="96"
+        stroke="currentColor"
+        strokeWidth="1.2"
+      />
       <circle
         cx="130"
         cy="130"
@@ -215,6 +224,11 @@ export default function CertificateArt({
   code = "EP-2026-JS-4092",
   sealText = "CERTIFIED",
   date = "28 December 2026",
+  subtitleLine = "",
+  metricsLine = "",
+  qrSvg = "",
+  qrUrl = "",
+  verifyPath = "",
   compact = false,
 }) {
   const t = UNIFIED_CERT_STYLE;
@@ -223,6 +237,22 @@ export default function CertificateArt({
     THEME_LABELS[theme] ||
     badge ||
     `${String(title || "EDUPATH").toUpperCase()} CERTIFICATION`;
+
+  const resolvedQrSrc = qrSvg
+    ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(qrSvg)}`
+    : qrUrl || "";
+
+  const qrElement = resolvedQrSrc ? (
+    <img
+      src={resolvedQrSrc}
+      alt={`Verification QR code for ${code}`}
+      className="cert-art-qr cert-art-qr-real"
+      width={compact ? 42 : 68}
+      height={compact ? 42 : 68}
+    />
+  ) : (
+    <MiniQrSvg color={t.qrInk} />
+  );
 
   return (
     <div
@@ -286,10 +316,15 @@ export default function CertificateArt({
           <div className="cert-name-rule" aria-hidden="true" />
 
           <div className="cert-art-sub">
-            for successfully completing the official 100-question mastery quiz in
+            {subtitleLine ||
+              "for successfully completing the official 100-question mastery quiz in"}
           </div>
 
           <div className="cert-title-plaque">{title}</div>
+
+          {metricsLine && (
+            <div className="cert-metrics-line">{metricsLine}</div>
+          )}
         </div>
 
         <div className="cert-art-foot">
@@ -309,10 +344,18 @@ export default function CertificateArt({
           />
 
           <div className="cert-qr-col">
-            <div className="cert-art-verify">
-              <MiniQrSvg color={t.qrInk} />
-            </div>
-            <small>VERIFIED ID</small>
+            {verifyPath ? (
+              <Link
+                to={verifyPath}
+                className="cert-art-verify cert-art-verify-link"
+                title={`Verify registration ${code}`}
+              >
+                {qrElement}
+              </Link>
+            ) : (
+              <div className="cert-art-verify">{qrElement}</div>
+            )}
+            <small>{resolvedQrSrc ? "SCAN TO VERIFY" : "VERIFIED ID"}</small>
           </div>
         </div>
       </div>

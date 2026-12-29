@@ -3,6 +3,7 @@ import { createReadStream, existsSync, statSync } from "node:fs";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { api } from "../backend/api.mjs";
+import { manualChunks } from "./scripts/chunks.mjs";
 
 const backendApiPath = fileURLToPath(
   new URL("../backend/api.mjs", import.meta.url),
@@ -49,6 +50,9 @@ function notesPdfMiddleware(req, res, next) {
 
 export default defineConfig({
   publicDir: false,
+  build: {
+    rollupOptions: { output: { manualChunks } },
+  },
   server: {
     fs: {
       deny: [

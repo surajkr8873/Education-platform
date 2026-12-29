@@ -24,23 +24,30 @@ function db() {
     CREATE TABLE IF NOT EXISTS files(id TEXT PRIMARY KEY, note TEXT REFERENCES notes(id) ON DELETE CASCADE, name TEXT, data BLOB);
     CREATE TABLE IF NOT EXISTS attempts(id INTEGER PRIMARY KEY, owner TEXT REFERENCES users(id), course TEXT, objective INTEGER, practical INTEGER, passed INTEGER, issued TEXT);
     CREATE TABLE IF NOT EXISTS certificates(registration TEXT PRIMARY KEY, owner TEXT REFERENCES users(id), course TEXT, name TEXT, title TEXT, issued TEXT, UNIQUE(owner,course));
+    CREATE TABLE IF NOT EXISTS typing_tests(id INTEGER PRIMARY KEY, owner TEXT REFERENCES users(id), wpm INTEGER, raw_wpm INTEGER, accuracy INTEGER, consistency INTEGER, duration INTEGER, mode TEXT, word_count INTEGER, passed INTEGER, registration TEXT, issued TEXT);
     CREATE TABLE IF NOT EXISTS password_resets(email TEXT PRIMARY KEY, code TEXT, expires INTEGER, attempts INTEGER DEFAULT 0);
     CREATE INDEX IF NOT EXISTS note_owner ON notes(owner);
-    CREATE INDEX IF NOT EXISTS file_note ON files(note);`);
-  try {
-    database.exec("ALTER TABLE users ADD COLUMN phone TEXT");
-  } catch {
-    // column already exists
-  }
-  try {
-    database.exec("ALTER TABLE users ADD COLUMN provider TEXT");
-  } catch {
-    // column already exists
-  }
-  try {
-    database.exec("ALTER TABLE users ADD COLUMN has_password INTEGER DEFAULT 1");
-  } catch {
-    // column already exists
+    CREATE INDEX IF NOT EXISTS file_note ON files(note);
+    CREATE INDEX IF NOT EXISTS typing_owner ON typing_tests(owner);`);
+  for (const colSql of [
+    "ALTER TABLE users ADD COLUMN phone TEXT",
+    "ALTER TABLE users ADD COLUMN provider TEXT",
+    "ALTER TABLE users ADD COLUMN has_password INTEGER DEFAULT 1",
+    "ALTER TABLE certificates ADD COLUMN status TEXT DEFAULT 'ACTIVE'",
+    "ALTER TABLE certificates ADD COLUMN kind TEXT DEFAULT 'course'",
+    "ALTER TABLE certificates ADD COLUMN wpm INTEGER",
+    "ALTER TABLE certificates ADD COLUMN accuracy INTEGER",
+    "ALTER TABLE certificates ADD COLUMN raw_wpm INTEGER",
+    "ALTER TABLE certificates ADD COLUMN duration INTEGER",
+    "ALTER TABLE certificates ADD COLUMN score INTEGER",
+    "ALTER TABLE certificates ADD COLUMN badge TEXT",
+    "ALTER TABLE certificates ADD COLUMN seal_text TEXT",
+  ]) {
+    try {
+      database.exec(colSql);
+    } catch {
+      // column already exists
+    }
   }
   return database;
 }
@@ -114,10 +121,43 @@ function limit(key, max = 30) {
   if (++entry.n > max)
     fail(429, "Please wait a few minutes before trying again.");
 }
+function formatCertRow(row) {
+  if (!row) return null;
+  return {
+    registration: row.registration,
+    course: row.course,
+    name: row.name,
+    title: row.title,
+    issued: row.issued,
+    status: row.status || "ACTIVE",
+    kind: row.kind || (row.course === "english-typing" ? "typing" : "course"),
+    wpm: row.wpm ?? null,
+    accuracy: row.accuracy ?? null,
+    rawWpm: row.raw_wpm ?? null,
+    duration: row.duration ?? null,
+    score: row.score ?? null,
+    badge: row.badge || "",
+    sealText: row.seal_text || "",
+    qrUrl: "/api/verify/" + encodeURIComponent(row.registration) + "/qr",
+    verifyPath: "/verify/" + encodeURIComponent(row.registration),
+  };
+}
 function awardList(id) {
   return statement(
-    "SELECT registration,name,title,issued,course FROM certificates WHERE owner=? ORDER BY issued DESC",
-  ).all(id);
+    "SELECT registration,name,title,issued,course,status,kind,wpm,accuracy,raw_wpm,duration,score,badge,seal_text FROM certificates WHERE owner=? ORDER BY issued DESC",
+  )
+    .all(id)
+    .map(formatCertRow);
+}
+function generateRegistration(prefix = "EP-2026") {
+  for (let i = 0; i < 12; i++) {
+    const code = `${prefix}-${randomBytes(3).toString("hex").toUpperCase()}`;
+    const exists = statement(
+      "SELECT 1 FROM certificates WHERE registration=?",
+    ).get(code);
+    if (!exists) return code;
+  }
+  return `${prefix}-${randomBytes(5).toString("hex").toUpperCase()}`;
 }
 function qrSvg(value) {
   const qr = new QRCode(-1, 0);
@@ -128,7 +168,7 @@ function qrSvg(value) {
   for (let r = 0; r < size; r++)
     for (let c = 0; c < size; c++)
       if (qr.isDark(r, c)) cells.push(`M${c + 4} ${r + 4}h1v1h-1z`);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size + 8} ${size + 8}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="white"/><path d="${cells.join("")}"/></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size + 8} ${size + 8}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fbf9ef"/><path fill="#15130b" d="${cells.join("")}"/></svg>`;
 }
 export async function api(req, res, next) {
   const path = (req.url || "/").split("?")[0];
@@ -146,17 +186,37 @@ export async function api(req, res, next) {
       fail(403, "Please submit this form from EduPath.");
     const [, , resource, id, action] = path.split("/");
     if (resource === "verify" && method === "GET") {
-      const record = statement(
-        "SELECT registration,name,title,issued,course FROM certificates WHERE registration=?",
-      ).get(id || "");
-      if (!record)
-        fail(404, "No certificate matches that registration number.");
+      const lookupCode = decodeURIComponent(id || "").trim().toUpperCase();
+      const rawRecord = statement(
+        "SELECT registration,name,title,issued,course,status,kind,wpm,accuracy,raw_wpm,duration,score,badge,seal_text FROM certificates WHERE upper(registration)=?",
+      ).get(lookupCode);
+      if (!rawRecord)
+        fail(404, "No active certificate matches that registration number.");
+      const record = formatCertRow(rawRecord);
+      const verifyUrl = new URL(
+        "/verify/" + encodeURIComponent(record.registration),
+        origin,
+      ).href;
       if (action === "qr") {
-        res.writeHead(200, { "Content-Type": "image/svg+xml" });
-        res.end(qrSvg(new URL("/verify/" + id, origin).href));
+        const parsedUrl = new URL(req.url || "/", origin);
+        const isDownload = parsedUrl.searchParams.get("download") === "1";
+        const headers = {
+          "Content-Type": "image/svg+xml; charset=utf-8",
+          "Cache-Control": "public, max-age=3600",
+        };
+        if (isDownload) {
+          headers["Content-Disposition"] =
+            `attachment; filename="EduPath_QR_${record.registration}.svg"`;
+        }
+        res.writeHead(200, headers);
+        res.end(qrSvg(verifyUrl));
         return;
       }
-      return send(res, record);
+      return send(res, {
+        ...record,
+        verifyUrl,
+        qrSvg: qrSvg(verifyUrl),
+      });
     }
     const token =
       (req.headers.cookie || "")
@@ -257,6 +317,15 @@ export async function api(req, res, next) {
             account.id,
             owner,
           );
+          statement("UPDATE OR IGNORE certificates SET owner=? WHERE owner=?").run(
+            account.id,
+            owner,
+          );
+          statement("DELETE FROM certificates WHERE owner=?").run(owner);
+          statement("UPDATE typing_tests SET owner=? WHERE owner=?").run(
+            account.id,
+            owner,
+          );
           statement("DELETE FROM sessions WHERE owner=?").run(owner);
           statement("DELETE FROM users WHERE id=?").run(owner);
           session(account.id, res, req);
@@ -286,6 +355,15 @@ export async function api(req, res, next) {
           ).run(existing.id, owner);
           statement("DELETE FROM progress WHERE owner=?").run(owner);
           statement("UPDATE attempts SET owner=? WHERE owner=?").run(
+            existing.id,
+            owner,
+          );
+          statement("UPDATE OR IGNORE certificates SET owner=? WHERE owner=?").run(
+            existing.id,
+            owner,
+          );
+          statement("DELETE FROM certificates WHERE owner=?").run(owner);
+          statement("UPDATE typing_tests SET owner=? WHERE owner=?").run(
             existing.id,
             owner,
           );
@@ -361,6 +439,7 @@ export async function api(req, res, next) {
         statement("DELETE FROM notes WHERE owner=?").run(owner);
         statement("DELETE FROM attempts WHERE owner=?").run(owner);
         statement("DELETE FROM certificates WHERE owner=?").run(owner);
+        statement("DELETE FROM typing_tests WHERE owner=?").run(owner);
         statement("DELETE FROM password_resets WHERE email=?").run(
           user.email.toLowerCase(),
         );
@@ -649,17 +728,288 @@ export async function api(req, res, next) {
         return send(res, result);
       }
     }
+    if (resource === "typing") {
+      if (method === "GET" && id === "stats") {
+        const runs = statement(
+          "SELECT wpm,raw_wpm AS rawWpm,accuracy,consistency,duration,mode,word_count AS wordCount,passed,registration,issued FROM typing_tests WHERE owner=? ORDER BY id DESC LIMIT 25",
+        ).all(owner);
+        const certRow = statement(
+          "SELECT registration,name,title,issued,course,status,kind,wpm,accuracy,raw_wpm,duration,score,badge,seal_text FROM certificates WHERE owner=? AND course='english-typing'",
+        ).get(owner);
+        const certificate = formatCertRow(certRow);
+        return send(res, {
+          runs,
+          certificate: certificate
+            ? {
+                ...certificate,
+                verifyUrl: new URL(certificate.verifyPath, origin).href,
+                qrSvg: qrSvg(new URL(certificate.verifyPath, origin).href),
+              }
+            : null,
+        });
+      }
+      if (method === "POST" && id === "record") {
+        limit("typing:" + owner, 120);
+        const data = await body(req);
+        const wpm = Math.max(0, Math.min(300, Math.round(Number(data.wpm) || 0)));
+        const rawWpm = Math.max(0, Math.min(350, Math.round(Number(data.rawWpm) || wpm)));
+        const accuracy = Math.max(0, Math.min(100, Math.round(Number(data.accuracy) || 0)));
+        const consistency = Math.max(0, Math.min(100, Math.round(Number(data.consistency) || 0)));
+        const duration = Math.max(1, Math.min(3600, Math.round(Number(data.duration) || 1)));
+        const wordCount = Math.max(0, Math.min(2000, Math.round(Number(data.wordCount) || 0)));
+        const testMode = ["time", "words", "passage"].includes(data.mode)
+          ? data.mode
+          : "time";
+        const issued = new Date().toISOString();
+        statement(
+          "INSERT INTO typing_tests(owner,wpm,raw_wpm,accuracy,consistency,duration,mode,word_count,passed,registration,issued) VALUES(?,?,?,?,?,?,?,?,0,NULL,?)",
+        ).run(
+          owner,
+          wpm,
+          rawWpm,
+          accuracy,
+          consistency,
+          duration,
+          testMode,
+          wordCount,
+          issued,
+        );
+        return send(res, { ok: true, recorded: true });
+      }
+      if (method === "POST" && id === "certify") {
+        limit("typing-cert:" + owner, 60);
+        const data = await body(req);
+        const wpm = Math.round(Number(data.wpm) || 0);
+        const rawWpm = Math.max(wpm, Math.round(Number(data.rawWpm) || wpm));
+        const accuracy = Math.round(Number(data.accuracy) || 0);
+        const consistency = Math.max(
+          0,
+          Math.min(100, Math.round(Number(data.consistency) || 0)),
+        );
+        const duration = Math.round(Number(data.duration) || 0);
+        const wordCount = Math.round(Number(data.wordCount) || 0);
+        const testMode = ["time", "words", "passage"].includes(data.mode)
+          ? data.mode
+          : "time";
+        const holderName = textValue(
+          data.name || user.name || "EduPath Learner",
+          80,
+          "your name",
+        );
+
+        if (wpm < 60 || wpm > 300) {
+          fail(
+            400,
+            "Minimum 60 WPM net typing speed is required to activate your official Typing Certificate.",
+          );
+        }
+        if (accuracy < 60 || accuracy > 100) {
+          fail(
+            400,
+            "Minimum 60% accuracy is required along with 60+ WPM to activate your Typing Certificate.",
+          );
+        }
+        if (duration < 10 && wordCount < 10) {
+          fail(
+            400,
+            "Complete at least a 10-second or 10-word typing test to activate your official certificate.",
+          );
+        }
+
+        const issued = new Date().toISOString();
+        const year = new Date().getFullYear();
+        const sealText = wpm >= 80 ? "80+ WPM ELITE" : "60+ WPM PRO";
+        const badge = "ENGLISH TYPING CERTIFICATION";
+        const title = "English Touch Typing Mastery";
+
+        let registration;
+        let upgraded = false;
+        const savedRow = transaction(() => {
+          const existing = statement(
+            "SELECT * FROM certificates WHERE owner=? AND course='english-typing'",
+          ).get(owner);
+          if (existing) {
+            registration = existing.registration;
+            const prevWpm = Number(existing.wpm) || 0;
+            const bestWpm = Math.max(prevWpm, wpm);
+            const bestAcc = wpm >= prevWpm ? accuracy : existing.accuracy || accuracy;
+            const bestRaw = wpm >= prevWpm ? rawWpm : existing.raw_wpm || rawWpm;
+            const bestDur = wpm >= prevWpm ? duration : existing.duration || duration;
+            upgraded = wpm > prevWpm;
+            statement(
+              "UPDATE certificates SET name=?,title=?,issued=?,status='ACTIVE',kind='typing',wpm=?,accuracy=?,raw_wpm=?,duration=?,score=?,badge=?,seal_text=? WHERE registration=?",
+            ).run(
+              holderName,
+              title,
+              issued,
+              bestWpm,
+              bestAcc,
+              bestRaw,
+              bestDur,
+              bestWpm,
+              badge,
+              bestWpm >= 80 ? "80+ WPM ELITE" : "60+ WPM PRO",
+              registration,
+            );
+          } else {
+            registration = generateRegistration(`EP-TYP-${year}`);
+            statement(
+              "INSERT INTO certificates(registration,owner,course,name,title,issued,status,kind,wpm,accuracy,raw_wpm,duration,score,badge,seal_text) VALUES(?,?,?,?,?,?,'ACTIVE','typing',?,?,?,?,?,?,?)",
+            ).run(
+              registration,
+              owner,
+              "english-typing",
+              holderName,
+              title,
+              issued,
+              wpm,
+              accuracy,
+              rawWpm,
+              duration,
+              wpm,
+              badge,
+              sealText,
+            );
+          }
+          statement(
+            "INSERT INTO typing_tests(owner,wpm,raw_wpm,accuracy,consistency,duration,mode,word_count,passed,registration,issued) VALUES(?,?,?,?,?,?,?,?,1,?,?)",
+          ).run(
+            owner,
+            wpm,
+            rawWpm,
+            accuracy,
+            consistency,
+            duration,
+            testMode,
+            wordCount,
+            registration,
+            issued,
+          );
+          return statement(
+            "SELECT registration,name,title,issued,course,status,kind,wpm,accuracy,raw_wpm,duration,score,badge,seal_text FROM certificates WHERE registration=?",
+          ).get(registration);
+        });
+
+        const certificate = formatCertRow(savedRow);
+        const verifyUrl = new URL(certificate.verifyPath, origin).href;
+        const svg = qrSvg(verifyUrl);
+
+        return send(
+          res,
+          {
+            ok: true,
+            activated: true,
+            upgraded,
+            status: "ACTIVE",
+            registration: certificate.registration,
+            verifyPath: certificate.verifyPath,
+            verifyUrl,
+            qrUrl: certificate.qrUrl,
+            qrSvg: svg,
+            certificate,
+          },
+          201,
+        );
+      }
+    }
+    if (resource === "quiz" && id === "certify" && method === "POST") {
+      limit("quiz-cert:" + owner, 60);
+      const data = await body(req);
+      const course = textValue(data.course, 100, "course id");
+      const title = textValue(data.title, 140, "certificate title");
+      const holderName = textValue(
+        data.name || user.name || "EduPath Learner",
+        80,
+        "your name",
+      );
+      const score = Math.round(Number(data.score) || 0);
+      if (score < 60 || score > 100) {
+        fail(400, "Score 60% or higher to activate your quiz certificate.");
+      }
+      const badge =
+        typeof data.badge === "string" ? data.badge.trim().slice(0, 80) : "";
+      const sealText =
+        typeof data.sealText === "string"
+          ? data.sealText.trim().slice(0, 40)
+          : "CERTIFIED";
+      const prefixClean =
+        typeof data.prefix === "string" && /^[A-Z0-9]{2,4}$/.test(data.prefix)
+          ? data.prefix
+          : "QZ";
+      const issued = new Date().toISOString();
+      const year = new Date().getFullYear();
+
+      const savedRow = transaction(() => {
+        const existing = statement(
+          "SELECT * FROM certificates WHERE owner=? AND course=?",
+        ).get(owner, course);
+        if (existing) {
+          const bestScore = Math.max(Number(existing.score) || 0, score);
+          statement(
+            "UPDATE certificates SET name=?,title=?,issued=?,status='ACTIVE',kind='quiz',score=?,badge=?,seal_text=? WHERE registration=?",
+          ).run(
+            holderName,
+            title,
+            issued,
+            bestScore,
+            badge || existing.badge || "",
+            sealText || existing.seal_text || "CERTIFIED",
+            existing.registration,
+          );
+          return statement(
+            "SELECT registration,name,title,issued,course,status,kind,wpm,accuracy,raw_wpm,duration,score,badge,seal_text FROM certificates WHERE registration=?",
+          ).get(existing.registration);
+        }
+        const registration = generateRegistration(`EP-${prefixClean}-${year}`);
+        statement(
+          "INSERT INTO certificates(registration,owner,course,name,title,issued,status,kind,score,badge,seal_text) VALUES(?,?,?,?,?,?,'ACTIVE','quiz',?,?,?)",
+        ).run(
+          registration,
+          owner,
+          course,
+          holderName,
+          title,
+          issued,
+          score,
+          badge,
+          sealText,
+        );
+        return statement(
+          "SELECT registration,name,title,issued,course,status,kind,wpm,accuracy,raw_wpm,duration,score,badge,seal_text FROM certificates WHERE registration=?",
+        ).get(registration);
+      });
+
+      const certificate = formatCertRow(savedRow);
+      const verifyUrl = new URL(certificate.verifyPath, origin).href;
+      const svg = qrSvg(verifyUrl);
+      return send(
+        res,
+        {
+          ok: true,
+          activated: true,
+          status: "ACTIVE",
+          registration: certificate.registration,
+          verifyPath: certificate.verifyPath,
+          verifyUrl,
+          qrUrl: certificate.qrUrl,
+          qrSvg: svg,
+          certificate,
+        },
+        201,
+      );
+    }
     if (resource === "certificates") {
       if (method === "GET") return send(res, awardList(owner));
       if (method === "POST") {
         await body(req);
-        if (!user.name) fail(403, "Sign in to put your name on a certificate.");
-        const passed = statement(
-          "SELECT course,min(issued) issued FROM attempts WHERE owner=? AND passed=1 GROUP BY course",
-        ).all(owner);
-        transaction(() =>
-          passed.forEach((a) => issue(owner, a.course, user.name, a.issued)),
-        );
+        if (user.name) {
+          const passed = statement(
+            "SELECT course,min(issued) issued FROM attempts WHERE owner=? AND passed=1 GROUP BY course",
+          ).all(owner);
+          transaction(() =>
+            passed.forEach((a) => issue(owner, a.course, user.name, a.issued)),
+          );
+        }
         return send(res, awardList(owner));
       }
     }
@@ -680,7 +1030,9 @@ export async function api(req, res, next) {
 }
 function issue(owner, course, name, issued) {
   const registration = "EP-" + randomBytes(8).toString("hex").toUpperCase();
-  statement("INSERT OR IGNORE INTO certificates VALUES(?,?,?,?,?,?)").run(
+  statement(
+    "INSERT OR IGNORE INTO certificates(registration,owner,course,name,title,issued,status,kind) VALUES(?,?,?,?,?,?,'ACTIVE','course')",
+  ).run(
     registration,
     owner,
     course,

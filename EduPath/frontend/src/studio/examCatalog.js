@@ -1569,6 +1569,22 @@ for (const ex of EXAMS) {
   });
 }
 
+// Official English Touch Typing 60+ WPM Certificate in Preview Gallery
+CERTIFICATE_CATALOG.push({
+  id: "english-typing",
+  examId: "english-typing",
+  label: "English Typing (60+ WPM)",
+  title: "English Touch Typing Mastery",
+  theme: "typing",
+  badge: "ENGLISH TYPING CERTIFICATION",
+  sealText: "60+ WPM PRO",
+  group: "Design, Data & Core Tracks",
+  code: "EP-TYP-2026-842109",
+  examMode: "typing",
+  subtitle:
+    "Activated automatically in the EduPath database with a unique Registration ID & scannable QR code upon reaching 60+ WPM (80%+ accuracy, 15s+ test).",
+});
+
 export function gradeExamAttempt(exam, selectedMap, practicalInputs) {
   const objectiveCorrect = exam.objective.filter(
     (q) => selectedMap[q.id] === q.answer,

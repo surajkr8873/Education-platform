@@ -31,7 +31,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { findCourse, library, normalize } from "./library";
-import { useSession } from "./session";
+import { request, useSession } from "./session";
 import {
   HOME_FEATURED_IDS,
   commonFeatures,
@@ -49,6 +49,7 @@ import {
   clearSkillQuizRecord,
   getEarnedCertificateForSkill,
   getQuizProgressSummary,
+  getSavedTypingCertificate,
   loadSkillQuizRecord,
   resolveCertificateBlueprint,
   saveQuizCertificate,
@@ -831,7 +832,7 @@ export function CurriculumSection() {
                       <div className="topic-row-right">
                         <span className="topic-quick-meta">
                           {curriculumSlug(name) === "english-typing"
-                            ? "Live Typing · WPM"
+                            ? "Live Typing · 60+ WPM Cert"
                             : "Guide · 100 Qs"}
                         </span>
                         <span className="topic-arrow-circle" aria-hidden="true">
@@ -988,6 +989,7 @@ export function Dashboard() {
   const videoSummary = getVideoProgressSummary();
   const quizSummary = getQuizProgressSummary(user.certificates);
   const typingStats = readTypingStats();
+  const typingCert = getSavedTypingCertificate();
 
   // Combined study score from Section 1 (Videos) + Section 2 (Practice Quizzes)
   const videoPct = videoSummary.avgCompletion;
@@ -1016,7 +1018,7 @@ export function Dashboard() {
 
   const typingGoalPct = Math.min(
     100,
-    Math.round(((typingStats.bestWpm || 0) / 40) * 100),
+    Math.round(((typingStats.bestWpm || 0) / 60) * 100),
   );
 
   return (
@@ -1482,10 +1484,22 @@ export function Dashboard() {
           <div className="dash-typing-single-bar">
             <div className="dash-row-bar-labels">
               <span>
-                English Typing Benchmark ·{" "}
+                English Typing Certification Benchmark ·{" "}
                 <strong>{typingStats.bestWpm || 0} WPM</strong>
+                {typingCert && (
+                  <>
+                    {" "}
+                    ·{" "}
+                    <Link
+                      className="passed-pill"
+                      to={typingCert.verifyPath || "/certificates"}
+                    >
+                      <ShieldCheck size={12} /> ACTIVE · {typingCert.code}
+                    </Link>
+                  </>
+                )}
               </span>
-              <strong>{typingGoalPct}% of 40 WPM target</strong>
+              <strong>{typingGoalPct}% of 60 WPM certificate target</strong>
             </div>
             <div className="dash-bar-track">
               <div
@@ -1887,22 +1901,42 @@ export function Quiz() {
     }
   }
 
-  function handleCompleteQuizAndClaim() {
+  async function handleCompleteQuizAndClaim() {
     if (!allCompleted) {
       jumpToNextUnanswered();
       return;
     }
     const passed = scorePercent >= QUIZ_PASS_PERCENT;
+    const holder = recipientName.trim() || user.name || "EduPath Learner";
     let certificate = null;
     if (passed) {
+      let dbRes = null;
+      try {
+        dbRes = await request("quiz/certify", "POST", {
+          course: certBlueprint.certKey,
+          title: certBlueprint.title,
+          name: holder,
+          score: scorePercent,
+          badge: certBlueprint.badge,
+          sealText: certBlueprint.sealText,
+          prefix: certBlueprint.prefix,
+        });
+      } catch {
+        // Offline / static preview fallback handled gracefully below
+      }
       certificate = saveQuizCertificate({
         section: quizData.section,
         skillSlug: quizData.skillSlug,
         skillName: quizData.skillName,
-        recipientName: recipientName.trim() || user.name || "EduPath Learner",
+        recipientName: holder,
         score: scorePercent,
         objCorrect: objCorrectCount,
         manPassed: manPassedCount,
+        registration: dbRes?.registration || "",
+        qrUrl: dbRes?.qrUrl || "",
+        qrSvg: dbRes?.qrSvg || "",
+        verifyPath: dbRes?.verifyPath || "",
+        dbActivated: Boolean(dbRes?.activated),
       });
       setEarnedCert(certificate);
     }
@@ -1997,12 +2031,14 @@ export function Quiz() {
             </Link>
             <div className="eyebrow" style={{ marginTop: "8px" }}>
               <span className="dash" />
-              LIVE TYPING TEST · {quizData.section.title.toUpperCase()}
+              LIVE TYPING TEST &amp; CERTIFICATION ·{" "}
+              {quizData.section.title.toUpperCase()}
             </div>
             <h1>English Typing Test</h1>
             <p className="section-sub">
-              Monkeytype-style live speed test — track WPM, Raw WPM, Accuracy,
-              and Consistency with custom durations.
+              Reach <strong>60+ WPM</strong> to automatically generate your
+              Registration QR, activate your certificate in our database, and
+              unlock your official EduPath Typing Certificate.
             </p>
           </div>
         </div>
@@ -2016,13 +2052,13 @@ export function Quiz() {
             >
               {curriculum.map((sec) => (
                 <option key={sec.id} value={sec.id}>
-                  {sec.number}. {sec.title}
+                  {sec.number}. {sec.title} ({sec.topics.length} skills)
                 </option>
               ))}
             </select>
           </label>
           <label>
-            Skill Topic
+            Skill ({quizData.section.topics.length} available)
             <select
               value={quizData.skillSlug}
               onChange={(e) => selectSkill(e.target.value)}
@@ -2031,7 +2067,9 @@ export function Quiz() {
                 const slug = curriculumSlug(topicName);
                 return (
                   <option key={slug} value={slug}>
-                    {topicName}
+                    {slug === "english-typing"
+                      ? `${topicName} (Live Typing Test · 60+ WPM Cert)`
+                      : `${topicName} (100 Qs)`}
                   </option>
                 );
               })}
@@ -2068,6 +2106,19 @@ export function Quiz() {
         </div>
 
         <div className="quiz-summary-pills">
+          <button
+            type="button"
+            className="quiz-typing-shortcut"
+            onClick={() =>
+              setParams({
+                section: "computer-fundamentals",
+                skill: "english-typing",
+              })
+            }
+            title="Open English Typing Test (60+ WPM Certificate)"
+          >
+            <Keyboard size={14} /> Typing Test (60+ WPM)
+          </button>
           <span className="quiz-stat-pill">
             Objective{" "}
             <strong>
@@ -2124,14 +2175,16 @@ export function Quiz() {
             value={quizData.skillSlug}
             onChange={(e) => selectSkill(e.target.value)}
           >
-            {quizData.section.topics.map((topicName) => (
-              <option
-                key={topicName}
-                value={curriculumSlug(topicName)}
-              >
-                {topicName} (100 Qs)
-              </option>
-            ))}
+            {quizData.section.topics.map((topicName) => {
+              const slug = curriculumSlug(topicName);
+              return (
+                <option key={topicName} value={slug}>
+                  {slug === "english-typing"
+                    ? `${topicName} (Live Typing Test · 60+ WPM Cert)`
+                    : `${topicName} (100 Qs)`}
+                </option>
+              );
+            })}
           </select>
         </label>
       </div>
@@ -2210,6 +2263,21 @@ export function Quiz() {
                 code={quizResult.certificate.code}
                 sealText={quizResult.certificate.sealText}
                 date={quizResult.certificate.date}
+                metricsLine={
+                  quizResult.certificate.dbActivated
+                    ? `QUIZ SCORE: ${quizResult.percent}% · DATABASE STATUS: ACTIVE`
+                    : ""
+                }
+                qrSvg={quizResult.certificate.qrSvg}
+                qrUrl={
+                  quizResult.certificate.dbActivated
+                    ? quizResult.certificate.qrUrl
+                    : ""
+                }
+                verifyPath={
+                  quizResult.certificate.verifyPath ||
+                  `/verify/${quizResult.certificate.code}`
+                }
               />
             </div>
           )}

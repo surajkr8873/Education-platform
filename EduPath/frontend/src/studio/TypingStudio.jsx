@@ -1,19 +1,46 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import {
+  ArrowRight,
   Award,
+  Check,
   CheckCircle2,
+  Copy,
+  Download,
+  ExternalLink,
   Flame,
   Gauge,
   Keyboard,
+  Printer,
+  QrCode,
   RefreshCw,
   RotateCcw,
+  ShieldCheck,
   SlidersHorizontal,
   Target,
   Timer,
   Trophy,
 } from "lucide-react";
+import CertificateArt from "./CertificateArt";
+import { request, useSession } from "./session";
+import {
+  getSavedTypingCertificate,
+  saveTypingCertificate,
+} from "./quizProgress";
 
 export const TYPING_STATS_KEY = "edupath_typing_stats_v1";
+export const TYPING_CERT_MIN_WPM = 60;
+export const TYPING_CERT_MIN_ACC = 60;
+export const TYPING_CERT_MIN_SEC = 10;
+
+export function getTypingRank(wpm) {
+  const speed = Number(wpm) || 0;
+  if (speed >= 80) return { label: "Elite Master", tier: "elite" };
+  if (speed >= 60) return { label: "Certified Pro", tier: "pro" };
+  if (speed >= 45) return { label: "Proficient", tier: "good" };
+  if (speed >= 30) return { label: "Intermediate", tier: "mid" };
+  return { label: "Beginner", tier: "start" };
+}
 
 const ENGLISH_WORDS = [
   "the", "be", "of", "and", "to", "in", "that", "have", "for", "not",
@@ -287,6 +314,11 @@ function WpmChart({ timeline }) {
 }
 
 export default function TypingStudio({ compact = false }) {
+  const sessionCtx = useSession();
+  const user = sessionCtx?.user || {};
+  const sessionMode = sessionCtx?.mode || "static";
+  const refreshSession = sessionCtx?.refresh;
+
   const [mode, setMode] = useState("time"); // time | words | passage
   const [duration, setDuration] = useState(30); // customisable: 5s to 3600s
   const [wordTarget, setWordTarget] = useState(30); // customisable: 5 to 500
@@ -297,6 +329,66 @@ export default function TypingStudio({ compact = false }) {
   const [customSec, setCustomSec] = useState("30");
   const [customWordsInput, setCustomWordsInput] = useState("75");
   const [customErr, setCustomErr] = useState("");
+
+  // Official 60+ WPM Certification & Registration QR state
+  const [holderName, setHolderName] = useState(user.name || "");
+  const [activeCert, setActiveCert] = useState(() =>
+    getSavedTypingCertificate(),
+  );
+  const [showSavedCert, setShowSavedCert] = useState(false);
+  const [certStatus, setCertStatus] = useState({
+    loading: false,
+    error: "",
+    upgraded: false,
+    justActivated: false,
+  });
+  const [copiedKey, setCopiedKey] = useState("");
+
+  useEffect(() => {
+    if (user.name && !holderName) {
+      setHolderName(user.name);
+    }
+  }, [user.name]);
+
+  // Sync any existing DB-activated typing certificate when server is online
+  useEffect(() => {
+    if (sessionMode !== "online") return;
+    let active = true;
+    request("typing/stats")
+      .then((res) => {
+        if (!active || !res?.certificate) return;
+        const c = res.certificate;
+        const issuedDate = c.issued
+          ? new Date(c.issued).toLocaleDateString("en-GB", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+            })
+          : undefined;
+        const synced = saveTypingCertificate({
+          registration: c.registration,
+          recipientName: c.name,
+          wpm: c.wpm,
+          rawWpm: c.rawWpm,
+          accuracy: c.accuracy,
+          duration: c.duration,
+          date: issuedDate,
+          status: c.status || "ACTIVE",
+          qrUrl: c.qrUrl,
+          qrSvg: c.qrSvg,
+          verifyPath: c.verifyPath,
+          verifyUrl: c.verifyUrl,
+          dbActivated: true,
+        });
+        setActiveCert(synced);
+      })
+      .catch(() => {
+        // ignore if offline
+      });
+    return () => {
+      active = false;
+    };
+  }, [sessionMode, user.owner]);
 
   const [words, setWords] = useState(() =>
     generateWords({
@@ -399,6 +491,130 @@ export default function TypingStudio({ compact = false }) {
     };
   }
 
+  async function activateTypingCertificate(entry, customRecipientName) {
+    const cleanName =
+      (customRecipientName ?? holderName).trim() ||
+      user.name ||
+      "EduPath Learner";
+    setCertStatus({
+      loading: true,
+      error: "",
+      upgraded: false,
+      justActivated: false,
+    });
+    try {
+      const res = await request("typing/certify", "POST", {
+        name: cleanName,
+        wpm: entry.wpm,
+        rawWpm: entry.rawWpm,
+        accuracy: entry.accuracy,
+        consistency: entry.consistency,
+        duration: entry.elapsedSec,
+        mode: entry.mode,
+        wordCount: entry.wordCount,
+      });
+      const c = res.certificate || {};
+      const issuedDate = c.issued
+        ? new Date(c.issued).toLocaleDateString("en-GB", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          })
+        : undefined;
+      const saved = saveTypingCertificate({
+        registration: res.registration,
+        recipientName: c.name || cleanName,
+        wpm: c.wpm || entry.wpm,
+        rawWpm: c.rawWpm || entry.rawWpm,
+        accuracy: c.accuracy || entry.accuracy,
+        duration: c.duration || entry.elapsedSec,
+        date: issuedDate,
+        status: res.status || "ACTIVE",
+        qrUrl: res.qrUrl,
+        qrSvg: res.qrSvg,
+        verifyPath: res.verifyPath,
+        verifyUrl: res.verifyUrl,
+        dbActivated: true,
+      });
+      setActiveCert(saved);
+      setCertStatus({
+        loading: false,
+        error: "",
+        upgraded: Boolean(res.upgraded),
+        justActivated: true,
+      });
+      refreshSession?.().catch(() => {});
+    } catch (err) {
+      // Static file preview / offline fallback
+      if (err?.staticHost) {
+        const localSaved = saveTypingCertificate({
+          recipientName: cleanName,
+          wpm: entry.wpm,
+          rawWpm: entry.rawWpm,
+          accuracy: entry.accuracy,
+          duration: entry.elapsedSec,
+          status: "ACTIVE",
+          dbActivated: false,
+        });
+        setActiveCert(localSaved);
+        setCertStatus({
+          loading: false,
+          error:
+            "Unlocked locally. Start the EduPath server to activate in SQLite database & generate live Registration QR.",
+          upgraded: false,
+          justActivated: true,
+        });
+      } else {
+        setCertStatus({
+          loading: false,
+          error:
+            err?.message ||
+            "Could not activate typing certificate in database. Please retry.",
+          upgraded: false,
+          justActivated: false,
+        });
+      }
+    }
+  }
+
+  function startOfficialCertTest() {
+    setShowSavedCert(false);
+    setMode("time");
+    setDuration(60);
+    setPunctuation(false);
+    setNumbers(false);
+    setCustomOpen(false);
+    resetTest(false, {
+      mode: "time",
+      punctuation: false,
+      numbers: false,
+    });
+  }
+
+  function copyToClipboard(text, key) {
+    if (!text) return;
+    navigator.clipboard?.writeText(text).catch(() => {});
+    setCopiedKey(key);
+    setTimeout(() => setCopiedKey(""), 2000);
+  }
+
+  function downloadQrSvgFile(cert) {
+    if (!cert) return;
+    if (cert.qrSvg) {
+      const blob = new Blob([cert.qrSvg], {
+        type: "image/svg+xml;charset=utf-8",
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `EduPath_QR_${cert.code || "Typing"}.svg`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } else if (cert.qrUrl) {
+      window.open(`${cert.qrUrl}?download=1`, "_blank", "noopener");
+    }
+  }
+
   function finishTest(finalCompleted, finalInput, early = false) {
     const elapsedSec = Math.max(
       1,
@@ -419,21 +635,52 @@ export default function TypingStudio({ compact = false }) {
     }
 
     const prevBest = readTypingStats().bestWpm || 0;
+    const roundedSec = Math.round(elapsedSec);
+    const wordCount = finalCompleted.length + (finalInput.trim() ? 1 : 0);
+    const qualifies =
+      m.wpm >= TYPING_CERT_MIN_WPM &&
+      m.accuracy >= TYPING_CERT_MIN_ACC &&
+      (roundedSec >= TYPING_CERT_MIN_SEC || wordCount >= 10);
+
     const entry = {
       ...m,
       consistency,
-      elapsedSec: Math.round(elapsedSec),
+      elapsedSec: roundedSec,
       language: "english",
       mode,
-      duration: mode === "time" ? duration : Math.round(elapsedSec),
-      wordCount: finalCompleted.length + (finalInput.trim() ? 1 : 0),
+      duration: mode === "time" ? duration : roundedSec,
+      wordCount,
+      qualifies,
       date: new Date().toISOString(),
     };
     const updatedStats = saveTypingResult(entry);
     setStatsSummary(updatedStats);
     setIsNewBest(m.wpm > 0 && m.wpm > prevBest);
     setResultData(entry);
+    setShowSavedCert(false);
     setStatus("finished");
+
+    if (qualifies) {
+      activateTypingCertificate(entry);
+    } else {
+      setCertStatus({
+        loading: false,
+        error: "",
+        upgraded: false,
+        justActivated: false,
+      });
+      if (sessionMode === "online") {
+        request("typing/record", "POST", {
+          wpm: entry.wpm,
+          rawWpm: entry.rawWpm,
+          accuracy: entry.accuracy,
+          consistency: entry.consistency,
+          duration: entry.elapsedSec,
+          mode: entry.mode,
+          wordCount: entry.wordCount,
+        }).catch(() => {});
+      }
+    }
   }
 
   function resetTest(reuseSameWords = false, overrides = {}) {
@@ -459,6 +706,13 @@ export default function TypingStudio({ compact = false }) {
     setTimeline([]);
     setResultData(null);
     setIsNewBest(false);
+    setShowSavedCert(false);
+    setCertStatus({
+      loading: false,
+      error: "",
+      upgraded: false,
+      justActivated: false,
+    });
     startTimeRef.current = 0;
     totalKeystrokesRef.current = 0;
     errorKeystrokesRef.current = 0;
@@ -945,14 +1199,198 @@ export default function TypingStudio({ compact = false }) {
         </span>
       </div>
 
-      {/* ==================== RESULT SCREEN ==================== */}
-      {status === "finished" && resultData ? (
+      {/* Official 60+ WPM Certification & Registration QR Banner */}
+      <div className="mt-cert-strip">
+        <div className="mt-cert-info">
+          <div className="mt-cert-title-row">
+            <Award size={16} className="accent" />
+            <strong>Official Typing Certification (60+ WPM)</strong>
+            {activeCert ? (
+              <span className="mt-cert-active-badge">
+                <ShieldCheck size={13} /> ACTIVE · {activeCert.code}
+              </span>
+            ) : (
+              <span className="level-pill">
+                Target: {TYPING_CERT_MIN_WPM}+ WPM · {TYPING_CERT_MIN_SEC}s+ /
+                10+ words
+              </span>
+            )}
+          </div>
+          <p className="mt-cert-sub">
+            {activeCert
+              ? `Registered in database for ${activeCert.recipient} (${activeCert.wpm} WPM · ${activeCert.accuracy}% acc). Beat your speed anytime to upgrade your certificate.`
+              : "Score 60+ WPM on any completed test (10s+ or 10+ words) to automatically generate your unique Registration Number, scannable QR code, and activate your official certificate."}
+          </p>
+        </div>
+
+        <div className="mt-cert-controls">
+          <label className="mt-cert-name-input">
+            <span>Name on Certificate</span>
+            <input
+              type="text"
+              maxLength={80}
+              placeholder="Enter your full name"
+              value={holderName}
+              onChange={(e) => setHolderName(e.target.value)}
+            />
+          </label>
+          <div className="mt-cert-btn-row">
+            <button
+              type="button"
+              className="secondary"
+              onClick={startOfficialCertTest}
+            >
+              <Timer size={14} /> 60s Cert Test
+            </button>
+            {activeCert && (
+              <button
+                type="button"
+                className="primary"
+                onClick={() => setShowSavedCert((v) => !v)}
+              >
+                <QrCode size={14} />{" "}
+                {showSavedCert ? "Back to Typing" : "Certificate & QR"}
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* ==================== VIEW SAVED CERTIFICATE & REGISTRATION QR ==================== */}
+      {showSavedCert && activeCert && status !== "finished" ? (
+        <div className="mt-cert-unlocked-card panel">
+          <div className="mt-cert-unlocked-head">
+            <div>
+              <span className="eyebrow">
+                <span className="dash" />
+                {activeCert.dbActivated
+                  ? "DATABASE ACTIVATED · OFFICIAL REGISTRATION"
+                  : "CERTIFIED · LOCAL PREVIEW"}
+              </span>
+              <h2>Your Active Typing Certificate &amp; Registration QR</h2>
+            </div>
+            <span className="mt-cert-active-badge is-lg">
+              <ShieldCheck size={15} /> STATUS: {activeCert.status || "ACTIVE"}
+            </span>
+          </div>
+
+          <div className="mt-qr-card">
+            <div className="mt-qr-visual">
+              {activeCert.qrSvg ? (
+                <img
+                  src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(activeCert.qrSvg)}`}
+                  alt={`Registration QR for ${activeCert.code}`}
+                  width={132}
+                  height={132}
+                />
+              ) : (
+                <img
+                  src={activeCert.qrUrl}
+                  alt={`Registration QR for ${activeCert.code}`}
+                  width={132}
+                  height={132}
+                />
+              )}
+              <small>Scan to verify in database</small>
+            </div>
+
+            <div className="mt-qr-details">
+              <div className="mt-qr-meta-grid">
+                <div>
+                  <small>REGISTRATION NO.</small>
+                  <strong className="mt-reg-mono">{activeCert.code}</strong>
+                </div>
+                <div>
+                  <small>CANDIDATE NAME</small>
+                  <strong>{activeCert.recipient}</strong>
+                </div>
+                <div>
+                  <small>CERTIFIED SPEED</small>
+                  <strong>
+                    {activeCert.wpm} WPM ({activeCert.accuracy}% acc)
+                  </strong>
+                </div>
+                <div>
+                  <small>DATABASE STATUS</small>
+                  <strong className="good">
+                    {activeCert.dbActivated
+                      ? "ACTIVE & VERIFIED"
+                      : "ACTIVE (LOCAL)"}
+                  </strong>
+                </div>
+              </div>
+
+              <div className="actions">
+                <button
+                  type="button"
+                  className="secondary"
+                  onClick={() => copyToClipboard(activeCert.code, "reg")}
+                >
+                  {copiedKey === "reg" ? <Check size={14} /> : <Copy size={14} />}
+                  {copiedKey === "reg" ? "Copied ID" : "Copy Reg ID"}
+                </button>
+                <button
+                  type="button"
+                  className="secondary"
+                  onClick={() => downloadQrSvgFile(activeCert)}
+                >
+                  <Download size={14} /> Download QR (.svg)
+                </button>
+                <Link
+                  className="secondary"
+                  to={activeCert.verifyPath || `/verify/${activeCert.code}`}
+                >
+                  <ExternalLink size={14} /> Verify Page
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          <CertificateArt
+            theme="typing"
+            badge="ENGLISH TYPING CERTIFICATION"
+            title={activeCert.title}
+            recipient={activeCert.recipient}
+            code={activeCert.code}
+            sealText={activeCert.sealText}
+            date={activeCert.date}
+            subtitleLine={`for achieving an official verified English typing speed of ${activeCert.wpm} WPM (${activeCert.accuracy}% accuracy) in`}
+            metricsLine={`VERIFIED SPEED: ${activeCert.wpm} WPM · ACCURACY: ${activeCert.accuracy}% · STATUS: ACTIVE`}
+            qrSvg={activeCert.qrSvg}
+            qrUrl={activeCert.qrUrl}
+            verifyPath={activeCert.verifyPath}
+          />
+
+          <div className="mt-result-actions">
+            <button
+              type="button"
+              className="primary print-btn"
+              onClick={() => window.print()}
+            >
+              <Printer size={15} /> Print / Save Certificate PDF
+            </button>
+            <Link className="secondary" to="/certificates">
+              <Award size={15} /> Open My Certificates <ArrowRight size={15} />
+            </Link>
+            <button
+              type="button"
+              className="secondary"
+              onClick={() => setShowSavedCert(false)}
+            >
+              Back to Typing Test
+            </button>
+          </div>
+        </div>
+      ) : status === "finished" && resultData ? (
         <div className="mt-result-panel panel">
           <div className="mt-result-top">
             <div className="mt-big-stats">
               <div className="mt-hero-stat">
                 <span>wpm</span>
                 <strong>{resultData.wpm}</strong>
+                <small className="mt-rank-pill">
+                  {getTypingRank(resultData.wpm).label}
+                </small>
                 {isNewBest && (
                   <small className="mt-pb-badge">
                     <Award size={12} /> New Personal Best!
@@ -1002,10 +1440,225 @@ export default function TypingStudio({ compact = false }) {
             </div>
           </div>
 
+          {/* ==================== 60+ WPM DATABASE CERTIFICATE & QR ACTIVATION ==================== */}
+          {resultData.qualifies ? (
+            <div className="mt-cert-unlocked-card">
+              <div className="mt-cert-unlocked-head">
+                <div>
+                  <span className="eyebrow">
+                    <span className="dash" />
+                    60+ WPM ACHIEVED ·{" "}
+                    {certStatus.loading
+                      ? "ACTIVATING IN DATABASE…"
+                      : activeCert?.dbActivated
+                        ? "DATABASE ACTIVATED · QR GENERATED"
+                        : "CERTIFICATE UNLOCKED"}
+                  </span>
+                  <h2>
+                    {certStatus.upgraded
+                      ? `Certificate Upgraded to ${activeCert?.wpm || resultData.wpm} WPM!`
+                      : "Official Typing Certificate Activated!"}
+                  </h2>
+                </div>
+                {activeCert && (
+                  <span className="mt-cert-active-badge is-lg">
+                    <ShieldCheck size={15} /> STATUS:{" "}
+                    {activeCert.status || "ACTIVE"}
+                  </span>
+                )}
+              </div>
+
+              {certStatus.error && (
+                <p className="notice" role="status">
+                  {certStatus.error}
+                </p>
+              )}
+
+              {certStatus.loading ? (
+                <p role="status">
+                  Registering your typing certificate &amp; generating scannable
+                  QR code in database…
+                </p>
+              ) : (
+                activeCert && (
+                  <>
+                    <div className="mt-qr-card">
+                      <div className="mt-qr-visual">
+                        {activeCert.qrSvg ? (
+                          <img
+                            src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(activeCert.qrSvg)}`}
+                            alt={`Registration QR for ${activeCert.code}`}
+                            width={136}
+                            height={136}
+                          />
+                        ) : (
+                          <img
+                            src={activeCert.qrUrl}
+                            alt={`Registration QR for ${activeCert.code}`}
+                            width={136}
+                            height={136}
+                          />
+                        )}
+                        <small>Official Registration QR</small>
+                      </div>
+
+                      <div className="mt-qr-details">
+                        <div className="mt-qr-meta-grid">
+                          <div>
+                            <small>REGISTRATION NO.</small>
+                            <strong className="mt-reg-mono">
+                              {activeCert.code}
+                            </strong>
+                          </div>
+                          <div>
+                            <small>HOLDER NAME</small>
+                            <strong>{activeCert.recipient}</strong>
+                          </div>
+                          <div>
+                            <small>CERTIFIED SPEED</small>
+                            <strong>
+                              {activeCert.wpm} WPM · {activeCert.accuracy}% Acc
+                            </strong>
+                          </div>
+                          <div>
+                            <small>DATABASE RECORD</small>
+                            <strong className="good">
+                              {activeCert.dbActivated
+                                ? "ACTIVE IN SQLITE DB"
+                                : "SAVED LOCALLY"}
+                            </strong>
+                          </div>
+                        </div>
+
+                        <div className="mt-name-update-row">
+                          <input
+                            type="text"
+                            maxLength={80}
+                            placeholder="Update name on certificate"
+                            value={holderName}
+                            onChange={(e) => setHolderName(e.target.value)}
+                          />
+                          <button
+                            type="button"
+                            className="secondary"
+                            disabled={!holderName.trim() || certStatus.loading}
+                            onClick={() =>
+                              activateTypingCertificate(resultData, holderName)
+                            }
+                          >
+                            Update Name in DB
+                          </button>
+                        </div>
+
+                        <div className="actions">
+                          <button
+                            type="button"
+                            className="secondary"
+                            onClick={() =>
+                              copyToClipboard(activeCert.code, "reg")
+                            }
+                          >
+                            {copiedKey === "reg" ? (
+                              <Check size={14} />
+                            ) : (
+                              <Copy size={14} />
+                            )}
+                            {copiedKey === "reg" ? "Copied ID" : "Copy Reg ID"}
+                          </button>
+                          <button
+                            type="button"
+                            className="secondary"
+                            onClick={() => downloadQrSvgFile(activeCert)}
+                          >
+                            <Download size={14} /> Download QR (.svg)
+                          </button>
+                          <Link
+                            className="secondary"
+                            to={
+                              activeCert.verifyPath ||
+                              `/verify/${activeCert.code}`
+                            }
+                          >
+                            <ExternalLink size={14} /> Verify Registration
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+
+                    <CertificateArt
+                      theme="typing"
+                      badge="ENGLISH TYPING CERTIFICATION"
+                      title={activeCert.title}
+                      recipient={activeCert.recipient}
+                      code={activeCert.code}
+                      sealText={activeCert.sealText}
+                      date={activeCert.date}
+                      subtitleLine={`for achieving an official verified English typing speed of ${activeCert.wpm} WPM (${activeCert.accuracy}% accuracy) in`}
+                      metricsLine={`VERIFIED SPEED: ${activeCert.wpm} WPM · ACCURACY: ${activeCert.accuracy}% · STATUS: ACTIVE`}
+                      qrSvg={activeCert.qrSvg}
+                      qrUrl={activeCert.qrUrl}
+                      verifyPath={activeCert.verifyPath}
+                    />
+                  </>
+                )
+              )}
+            </div>
+          ) : (
+            <div className="mt-cert-gap-card">
+              <div className="mt-cert-gap-head">
+                <div>
+                  <strong>
+                    <Award size={15} className="accent" />{" "}
+                    {resultData.wpm < TYPING_CERT_MIN_WPM
+                      ? `${TYPING_CERT_MIN_WPM - resultData.wpm} more WPM needed to activate your Typing Certificate & Registration QR`
+                      : resultData.accuracy < TYPING_CERT_MIN_ACC
+                        ? `Speed hit ${resultData.wpm} WPM! Reach ${TYPING_CERT_MIN_ACC}%+ accuracy (you got ${resultData.accuracy}%) to activate your certificate`
+                        : `Speed hit ${resultData.wpm} WPM! Complete at least a ${TYPING_CERT_MIN_SEC}-second (or 10-word) test to register your official certificate`}
+                  </strong>
+                  <p>
+                    Criteria: <strong>{TYPING_CERT_MIN_WPM}+ WPM</strong> ·{" "}
+                    <strong>{TYPING_CERT_MIN_SEC}s+ / 10+ words</strong> ·{" "}
+                    <strong>{TYPING_CERT_MIN_ACC}%+ Accuracy</strong>
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="primary"
+                  onClick={startOfficialCertTest}
+                >
+                  <Timer size={14} /> Try Official 60s Cert Test
+                </button>
+              </div>
+              <div className="dash-bar-track" aria-hidden="true">
+                <div
+                  className="dash-bar-fill"
+                  style={{
+                    width: `${Math.min(100, Math.round((resultData.wpm / TYPING_CERT_MIN_WPM) * 100))}%`,
+                  }}
+                />
+              </div>
+            </div>
+          )}
+
           <div className="mt-result-actions">
+            {resultData.qualifies && activeCert && (
+              <>
+                <button
+                  type="button"
+                  className="primary print-btn"
+                  onClick={() => window.print()}
+                >
+                  <Printer size={15} /> Print / Save Certificate PDF
+                </button>
+                <Link className="secondary" to="/certificates">
+                  <Award size={15} /> Open My Certificates{" "}
+                  <ArrowRight size={15} />
+                </Link>
+              </>
+            )}
             <button
               type="button"
-              className="primary"
+              className={resultData.qualifies ? "secondary" : "primary"}
               onClick={() => resetTest(false)}
             >
               <RefreshCw size={15} /> Next Test
@@ -1036,8 +1689,19 @@ export default function TypingStudio({ compact = false }) {
             </div>
 
             <div className="mt-live-metrics">
-              <span>
+              <span
+                className={
+                  liveMetrics.wpm >= TYPING_CERT_MIN_WPM
+                    ? "mt-metric-cert-hit"
+                    : liveMetrics.wpm >= 45
+                      ? "mt-metric-cert-near"
+                      : ""
+                }
+              >
                 <Gauge size={14} /> WPM <strong>{liveMetrics.wpm}</strong>
+                {liveMetrics.wpm >= TYPING_CERT_MIN_WPM && (
+                  <small className="mt-cert-live-tag">60+ CERT</small>
+                )}
               </span>
               <span>
                 <Target size={14} /> Acc <strong>{liveMetrics.accuracy}%</strong>
@@ -1061,6 +1725,7 @@ export default function TypingStudio({ compact = false }) {
             value={currentInput}
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}
+            onPaste={(e) => e.preventDefault()}
             onKeyDown={handleKeyDown}
             onChange={(e) => applyTypedValue(e.target.value)}
           />

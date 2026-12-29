@@ -10,8 +10,12 @@ import {
   ArrowRight,
   Award,
   BookOpen,
+  Check,
   CheckCircle2,
   Clock,
+  Copy,
+  Download,
+  ExternalLink,
   Eye,
   EyeOff,
   GraduationCap,
@@ -1018,10 +1022,10 @@ export function Certificates() {
 
   useEffect(() => {
     let active = true;
-    if (mode === "online" && user.name)
-      request("certificates", "POST", {})
+    if (mode === "online")
+      request("certificates", "GET")
         .then((rows) => {
-          if (active) setRecords(rows);
+          if (active) setRecords(Array.isArray(rows) ? rows : []);
         })
         .catch((e) => {
           if (active) setError(e.message);
@@ -1046,14 +1050,62 @@ export function Certificates() {
     }))
     .filter((g) => g.items.length > 0);
 
-  const hasAny = records.length > 0 || localCerts.length > 0;
+  // Merge database records + local certificates without duplicates
+  const mergedEarned = [];
+  const seenCodes = new Set();
+  for (const r of records) {
+    const reg = r.registration;
+    if (!reg || seenCodes.has(reg)) continue;
+    seenCodes.add(reg);
+    const localMatch = localCerts.find(
+      (lc) => lc.code === reg || lc.examId === r.course,
+    );
+    const isTyping = r.kind === "typing" || r.course === "english-typing";
+    const formattedDate = r.issued
+      ? new Date(r.issued).toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        })
+      : localMatch?.date || "";
+    mergedEarned.push({
+      code: reg,
+      title: r.title || localMatch?.title || "EduPath Certification",
+      recipient: r.name || localMatch?.recipient || "EduPath Learner",
+      badge:
+        r.badge ||
+        localMatch?.badge ||
+        (isTyping ? "ENGLISH TYPING CERTIFICATION" : ""),
+      sealText:
+        r.sealText ||
+        localMatch?.sealText ||
+        (isTyping ? "60+ WPM PRO" : "CERTIFIED"),
+      theme: isTyping ? "typing" : localMatch?.theme || "javascript",
+      date: formattedDate,
+      status: r.status || "ACTIVE",
+      kind: isTyping ? "typing" : r.kind || "quiz",
+      wpm: r.wpm ?? localMatch?.wpm ?? null,
+      accuracy: r.accuracy ?? localMatch?.accuracy ?? null,
+      score: r.score ?? localMatch?.score ?? null,
+      qrUrl: r.qrUrl || `/api/verify/${encodeURIComponent(reg)}/qr`,
+      qrSvg: localMatch?.qrSvg || "",
+      verifyPath: r.verifyPath || `/verify/${encodeURIComponent(reg)}`,
+      dbActivated: true,
+    });
+  }
+  for (const lc of localCerts) {
+    if (!lc?.code || seenCodes.has(lc.code)) continue;
+    seenCodes.add(lc.code);
+    mergedEarned.push(lc);
+  }
+  const hasAny = mergedEarned.length > 0;
 
   return (
     <div className="certificates-page">
       <PageTitle label="CREDENTIALS" title="Certificates">
-        Preview any official EduPath certificate design below, or download your
-        earned certificates after completing a 100-question Practice Quiz
-        (60%+).
+        Preview any official EduPath certificate below, or view &amp; verify
+        your earned certificates after passing a 100-question Practice Quiz
+        (60%+) or reaching 60+ WPM in English Typing.
       </PageTitle>
 
       {/* ==================== SEE YOUR CERTIFICATE EXPLORER ==================== */}
@@ -1170,7 +1222,10 @@ export function Certificates() {
                       className="primary"
                       to={quizRouteForCertificate(selectedCert.id)}
                     >
-                      Take {selectedCert.label} Quiz <ArrowRight size={15} />
+                      {selectedCert.id === "english-typing"
+                        ? "Take English Typing Test (60+ WPM)"
+                        : `Take ${selectedCert.label} Quiz`}{" "}
+                      <ArrowRight size={15} />
                     </Link>
                   </div>
                 </div>
@@ -1216,47 +1271,80 @@ export function Certificates() {
 
         {error && <p role="alert">{error}</p>}
 
-        {localCerts.length > 0 && (
+        {mergedEarned.length > 0 && (
           <div className="stack" style={{ marginBottom: "24px" }}>
-            {localCerts.map((cert) => (
-              <div key={cert.code} className="earned-cert-showcase">
-                <CertificateArt
-                  theme={cert.theme}
-                  badge={cert.badge}
-                  title={cert.title}
-                  recipient={cert.recipient}
-                  code={cert.code}
-                  sealText={cert.sealText}
-                  date={cert.date}
-                />
-                <div className="actions" style={{ marginTop: "12px" }}>
-                  <button
-                    type="button"
-                    className="secondary print-btn"
-                    onClick={() => window.print()}
+            {mergedEarned.map((cert) => {
+              const isTyping =
+                cert.kind === "typing" || cert.examId === "english-typing";
+              return (
+                <div key={cert.code} className="earned-cert-showcase">
+                  <CertificateArt
+                    theme={cert.theme}
+                    badge={cert.badge}
+                    title={cert.title}
+                    recipient={cert.recipient}
+                    code={cert.code}
+                    sealText={cert.sealText}
+                    date={cert.date}
+                    subtitleLine={
+                      isTyping && cert.wpm
+                        ? `for achieving an official verified English typing speed of ${cert.wpm} WPM (${cert.accuracy || 100}% accuracy) in`
+                        : ""
+                    }
+                    metricsLine={
+                      isTyping && cert.wpm
+                        ? `VERIFIED SPEED: ${cert.wpm} WPM · ACCURACY: ${cert.accuracy || 100}% · STATUS: ${cert.status || "ACTIVE"}`
+                        : cert.dbActivated && cert.score
+                          ? `QUIZ SCORE: ${cert.score}% · DATABASE STATUS: ${cert.status || "ACTIVE"}`
+                          : ""
+                    }
+                    qrSvg={cert.qrSvg}
+                    qrUrl={cert.dbActivated ? cert.qrUrl : ""}
+                    verifyPath={cert.verifyPath || `/verify/${cert.code}`}
+                  />
+                  <div
+                    className="actions earned-cert-bar"
+                    style={{ marginTop: "12px" }}
                   >
-                    <Printer size={15} /> Print or save PDF
-                  </button>
-                  {cert.score && (
-                    <span className="muted">Quiz Score: {cert.score}%</span>
-                  )}
+                    <button
+                      type="button"
+                      className="secondary print-btn"
+                      onClick={() => window.print()}
+                    >
+                      <Printer size={15} /> Print or save PDF
+                    </button>
+                    {cert.dbActivated && cert.qrUrl && (
+                      <a
+                        className="secondary"
+                        href={`${cert.qrUrl}?download=1`}
+                        download={`EduPath_QR_${cert.code}.svg`}
+                      >
+                        <Download size={15} /> Download QR
+                      </a>
+                    )}
+                    <Link
+                      className="secondary"
+                      to={cert.verifyPath || `/verify/${cert.code}`}
+                    >
+                      <ShieldCheck size={15} /> Verify ({cert.code})
+                    </Link>
+                    {isTyping && cert.wpm ? (
+                      <span className="passed-pill">
+                        <ShieldCheck size={12} /> {cert.wpm} WPM ·{" "}
+                        {cert.accuracy || 100}% Acc · {cert.status || "ACTIVE"}
+                      </span>
+                    ) : (
+                      cert.score && (
+                        <span className="muted">
+                          Quiz Score: {cert.score}%
+                          {cert.dbActivated ? " · Active in DB" : ""}
+                        </span>
+                      )
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {records.length > 0 && (
-          <div className="stack">
-            {records.map((r) => (
-              <div key={r.registration}>
-                <Certificate record={r} />
-                <Link className="text-link" to={"/verify/" + r.registration}>
-                  <Printer size={16} />
-                  Open printable certificate
-                </Link>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
 
@@ -1265,13 +1353,19 @@ export function Certificates() {
             <GraduationCap />
             <h3>No earned certificates yet</h3>
             <p>
-              Complete any 100-question Practice Quiz (65 Objective + 35
-              Subjective) with a score of 60% or higher and your personalized
-              certificate will appear right here automatically.
+              Complete any 100-question Practice Quiz (60%+) or score 60+ WPM in
+              English Typing — your certificate &amp; Registration QR will
+              activate and appear here automatically.
             </p>
             <div className="actions">
               <Link className="primary" to="/quizzes">
                 Start a Practice Quiz <ArrowRight size={16} />
+              </Link>
+              <Link
+                className="secondary"
+                to="/courses/section/computer-fundamentals/english-typing"
+              >
+                English Typing Test (60+ WPM)
               </Link>
               {mode === "online" && !user.name && (
                 <Link className="secondary" to="/login?next=certificates">
@@ -1283,12 +1377,10 @@ export function Certificates() {
         )}
       </section>
 
-      {mode === "online" && (
-        <Link className="text-link" to="/verify">
-          <ShieldCheck size={16} />
-          Verify a registration number
-        </Link>
-      )}
+      <Link className="text-link" to="/verify">
+        <ShieldCheck size={16} />
+        Verify a registration number
+      </Link>
 
       {modalCert && (
         <CertificateModal cert={modalCert} onClose={() => setModalCert(null)} />
@@ -1301,35 +1393,83 @@ export function Verify() {
   const { code } = useParams(),
     [input, setInput] = useState(code || ""),
     [record, setRecord] = useState(null),
+    [source, setSource] = useState("db"),
     [error, setError] = useState(""),
     [loading, L] = useState(false),
+    [copied, setCopied] = useState(false),
     nav = useNavigate();
+
   useEffect(() => {
     let active = true;
     setRecord(null);
     setError("");
     setInput(code || "");
     L(!!code);
-    if (code)
-      request("verify/" + encodeURIComponent(code.toUpperCase()))
+    if (code) {
+      const normalized = code.trim().toUpperCase();
+      request("verify/" + encodeURIComponent(normalized))
         .then((r) => {
-          if (active) setRecord(r);
+          if (active) {
+            setSource("db");
+            setRecord(r);
+          }
         })
         .catch((e) => {
-          if (active) setError(e.message);
+          if (!active) return;
+          // Local device fallback if server is unavailable or certificate was earned offline
+          const localMatch = Object.values(loadEarnedCertificates()).find(
+            (c) => String(c.code || "").toUpperCase() === normalized,
+          );
+          if (localMatch) {
+            setSource("local");
+            setRecord({
+              registration: localMatch.code,
+              name: localMatch.recipient,
+              title: localMatch.title,
+              issued: localMatch.date,
+              course: localMatch.examId || localMatch.skillSlug,
+              status: localMatch.status || "ACTIVE",
+              kind: localMatch.kind || localMatch.source || "quiz",
+              wpm: localMatch.wpm ?? null,
+              accuracy: localMatch.accuracy ?? null,
+              rawWpm: localMatch.rawWpm ?? null,
+              duration: localMatch.duration ?? null,
+              score: localMatch.score ?? null,
+              badge: localMatch.badge || "",
+              sealText: localMatch.sealText || "CERTIFIED",
+              qrSvg: localMatch.qrSvg || "",
+              qrUrl: localMatch.dbActivated ? localMatch.qrUrl : "",
+            });
+          } else {
+            setError(e.message);
+          }
         })
         .finally(() => {
           if (active) L(false);
         });
+    }
     return () => {
       active = false;
     };
   }, [code]);
+
+  const isTyping =
+    record?.kind === "typing" || record?.course === "english-typing";
+  const formattedDate = record?.issued
+    ? Number.isNaN(Date.parse(record.issued))
+      ? record.issued
+      : new Date(record.issued).toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        })
+    : "";
+
   return (
-    <>
+    <div className="verify-page">
       <PageTitle label="PUBLIC REGISTRY" title="Verify a certificate">
-        Enter the registration number printed on the certificate to check its
-        details.
+        Enter the registration number printed on the certificate or scan its
+        official Registration QR code to confirm active status in our database.
       </PageTitle>
       <form
         className="verify-form input-line"
@@ -1343,30 +1483,140 @@ export function Verify() {
           required
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="EP-…"
+          placeholder="EP-TYP-2026-…"
           maxLength={60}
         />
         <button className="primary">Verify</button>
       </form>
-      {loading && <p role="status">Checking registration…</p>}
+      {loading && <p role="status">Checking database registry…</p>}
       {error && (
         <p className="notice" role="alert">
           {error}
         </p>
       )}
       {record && (
-        <>
-          <Certificate record={record} verified />
-          <button
-            className="secondary print-btn"
-            onClick={() => window.print()}
-          >
-            <Printer size={16} />
-            Print or save as PDF
-          </button>
-        </>
+        <div className="verify-result-wrap stack">
+          <div className="panel verify-status-card">
+            <div className="verify-status-top">
+              <span className="mt-cert-active-badge is-lg">
+                <ShieldCheck size={16} />
+                {source === "db"
+                  ? `ACTIVE · VERIFIED IN DATABASE`
+                  : "ACTIVE · LOCAL DEVICE RECORD"}
+              </span>
+              <span className="mt-reg-mono">{record.registration}</span>
+            </div>
+
+            <div className="mt-qr-meta-grid">
+              <div>
+                <small>CANDIDATE NAME</small>
+                <strong>{record.name}</strong>
+              </div>
+              <div>
+                <small>CERTIFICATION</small>
+                <strong>{record.title}</strong>
+              </div>
+              {isTyping && record.wpm ? (
+                <>
+                  <div>
+                    <small>VERIFIED SPEED</small>
+                    <strong>
+                      {record.wpm} WPM ({record.accuracy || 100}% acc)
+                    </strong>
+                  </div>
+                  <div>
+                    <small>RAW SPEED / TEST</small>
+                    <strong>
+                      {record.rawWpm || record.wpm} Raw ·{" "}
+                      {record.duration || 60}s
+                    </strong>
+                  </div>
+                </>
+              ) : (
+                record.score && (
+                  <div>
+                    <small>VERIFIED SCORE</small>
+                    <strong>{record.score}%</strong>
+                  </div>
+                )
+              )}
+              <div>
+                <small>ISSUED ON</small>
+                <strong>{formattedDate}</strong>
+              </div>
+              <div>
+                <small>REGISTRY STATUS</small>
+                <strong className="good">{record.status || "ACTIVE"}</strong>
+              </div>
+            </div>
+          </div>
+
+          <CertificateArt
+            theme={isTyping ? "typing" : "javascript"}
+            badge={
+              record.badge ||
+              (isTyping ? "ENGLISH TYPING CERTIFICATION" : "")
+            }
+            title={record.title}
+            recipient={record.name}
+            code={record.registration}
+            sealText={
+              record.sealText || (isTyping ? "60+ WPM PRO" : "CERTIFIED")
+            }
+            date={formattedDate}
+            subtitleLine={
+              isTyping && record.wpm
+                ? `for achieving an official verified English typing speed of ${record.wpm} WPM (${record.accuracy || 100}% accuracy) in`
+                : ""
+            }
+            metricsLine={
+              isTyping && record.wpm
+                ? `VERIFIED SPEED: ${record.wpm} WPM · ACCURACY: ${record.accuracy || 100}% · STATUS: ${record.status || "ACTIVE"}`
+                : record.score
+                  ? `VERIFIED SCORE: ${record.score}% · STATUS: ${record.status || "ACTIVE"}`
+                  : ""
+            }
+            qrSvg={record.qrSvg}
+            qrUrl={source === "db" ? record.qrUrl : ""}
+          />
+
+          <div className="actions">
+            <button
+              type="button"
+              className="primary print-btn"
+              onClick={() => window.print()}
+            >
+              <Printer size={16} />
+              Print or save as PDF
+            </button>
+            {source === "db" && record.qrUrl && (
+              <a
+                className="secondary"
+                href={`${record.qrUrl}?download=1`}
+                download={`EduPath_QR_${record.registration}.svg`}
+              >
+                <Download size={16} />
+                Download Registration QR (.svg)
+              </a>
+            )}
+            <button
+              type="button"
+              className="secondary"
+              onClick={() => {
+                navigator.clipboard
+                  ?.writeText(window.location.href)
+                  .catch(() => {});
+                setCopied(true);
+                setTimeout(() => setCopied(false), 2000);
+              }}
+            >
+              {copied ? <Check size={16} /> : <Copy size={16} />}
+              {copied ? "Copied Verify Link" : "Copy Verification Link"}
+            </button>
+          </div>
+        </div>
       )}
-    </>
+    </div>
   );
 }
 
