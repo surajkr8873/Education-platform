@@ -68,7 +68,7 @@ function createNotesPdfMiddleware(baseDirs) {
       "Content-Type": "application/pdf",
       "Content-Disposition": `inline; filename="${baseName.replace(/"/g, "")}"`,
       "X-Content-Type-Options": "nosniff",
-      "Cache-Control": "private, no-store",
+      "Cache-Control": "public, max-age=3600",
     });
     if (req.method === "HEAD") return res.end();
     createReadStream(foundFile)
@@ -101,30 +101,18 @@ function studyNotePdfsPlugin() {
       ]) {
         await rm(publicOut, { force: true, recursive: true });
         await mkdir(publicOut, { recursive: true });
-        for (const entry of ["index.html", "assets"]) {
+        for (const entry of ["index.html", "assets", "notes-pdf"]) {
           const src = resolve(resolvedOutDir, entry);
           if (existsSync(src)) {
             await cp(src, resolve(publicOut, entry), { recursive: true });
           }
         }
       }
-      const privSrc = resolve(resolvedOutDir, "private");
-      for (const privateBundle of [
+      for (const legacyPrivate of [
         resolve(repoRoot, "_vercel_private"),
         resolve(frontendDir, "_vercel_private"),
       ]) {
-        await rm(privateBundle, { force: true, recursive: true });
-        await mkdir(privateBundle, { recursive: true });
-        if (existsSync(privSrc)) {
-          await cp(privSrc, resolve(privateBundle, "private"), {
-            recursive: true,
-          });
-        }
-        if (existsSync(notesOut)) {
-          await cp(notesOut, resolve(privateBundle, "notes-pdf"), {
-            recursive: true,
-          });
-        }
+        await rm(legacyPrivate, { force: true, recursive: true });
       }
     },
   };
@@ -136,10 +124,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks,
-        chunkFileNames: (chunk) =>
-          chunk.name === "vendor"
-            ? "assets/[name]-[hash].js"
-            : "private/[name]-[hash].js",
+        chunkFileNames: "assets/[name]-[hash].js",
       },
     },
   },
@@ -160,14 +145,12 @@ export default defineConfig({
     {
       name: "learning-api",
       async configureServer(server) {
-        const { api, sqlite } = await import(
-          /* @vite-ignore */ nodeApiModuleUrl
-        );
+        const { api } = await import(/* @vite-ignore */ nodeApiModuleUrl);
         const { guardAssets } = await import(
           /* @vite-ignore */ new URL("./assets.mjs", nodeApiModuleUrl).href
         );
         server.middlewares.use(api);
-        server.middlewares.use(guardAssets(sqlite, true));
+        server.middlewares.use(guardAssets());
         server.middlewares.use(createNotesPdfMiddleware([rootAssetsDir]));
         server.watcher.add(
           fileURLToPath(new URL("../backend/", import.meta.url)),
@@ -179,14 +162,12 @@ export default defineConfig({
         });
       },
       async configurePreviewServer(server) {
-        const { api, sqlite } = await import(
-          /* @vite-ignore */ nodeApiModuleUrl
-        );
+        const { api } = await import(/* @vite-ignore */ nodeApiModuleUrl);
         const { guardAssets } = await import(
           /* @vite-ignore */ new URL("./assets.mjs", nodeApiModuleUrl).href
         );
         server.middlewares.use(api);
-        server.middlewares.use(guardAssets(sqlite, false));
+        server.middlewares.use(guardAssets());
         server.middlewares.use(
           createNotesPdfMiddleware([
             resolve(frontendDir, "dist/notes-pdf"),

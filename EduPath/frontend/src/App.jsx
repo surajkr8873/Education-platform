@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Link,
   Navigate,
@@ -13,17 +13,12 @@ import {
 import {
   Award,
   BookOpen,
-  ChevronDown,
   Keyboard,
   LayoutDashboard,
   ListChecks,
-  LogOut,
   Menu,
   NotebookPen,
   Settings as SettingsIcon,
-  Shield,
-  Sliders,
-  UserPlus,
   X,
 } from "lucide-react";
 import {
@@ -38,7 +33,8 @@ import {
 import { Certificates, Verify } from "./studio/Assessment";
 import Notes from "./studio/Notes";
 import SettingsPage from "./studio/Settings";
-import { maskEmail, maskPhone, useSession } from "./studio/session";
+import { useSession } from "./studio/session";
+
 const workspace = [
   ["Dashboard", "/dashboard", LayoutDashboard],
   ["Course library", "/courses", BookOpen],
@@ -47,6 +43,7 @@ const workspace = [
   ["Certificates", "/certificates", Award],
   ["Settings", "/settings", SettingsIcon],
 ];
+
 function Logo() {
   return (
     <Link className="brand" to="/" aria-label="EduPath home">
@@ -57,6 +54,7 @@ function Logo() {
     </Link>
   );
 }
+
 function isTypingTarget(el) {
   if (!el) return false;
   const tag = el.tagName;
@@ -71,47 +69,21 @@ function isTypingTarget(el) {
 function Layout() {
   const { pathname } = useLocation(),
     navigate = useNavigate(),
-    { user, settings, signOut } = useSession(),
+    { settings } = useSession(),
     [open, setOpen] = useState(false),
-    [menuOpen, setMenuOpen] = useState(false),
-    [showKeys, setShowKeys] = useState(false),
-    menuRef = useRef(null);
-  async function leave(path) {
-    setMenuOpen(false);
-    try {
-      await signOut();
-      navigate(path, { replace: true });
-    } catch (err) {
-      window.alert("Could not sign out. " + err.message);
-    }
-  }
+    [showKeys, setShowKeys] = useState(false);
+
   const inWorkspace =
     workspace.some(([, path]) => path === pathname) ||
     pathname.startsWith("/classroom/") ||
     pathname.startsWith("/courses/") ||
     pathname === "/learning" ||
     pathname === "/account";
-  const initials = (user.name || "")
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((w) => w[0]?.toUpperCase() || "")
-    .join("");
-  useEffect(() => {
-    setOpen(false);
-    setMenuOpen(false);
-    window.scrollTo(0, 0);
-  }, [pathname]);
 
   useEffect(() => {
-    if (!menuOpen) return;
-    function onOutsideClick(e) {
-      if (menuRef.current && !menuRef.current.contains(e.target)) {
-        setMenuOpen(false);
-      }
-    }
-    window.addEventListener("mousedown", onOutsideClick);
-    return () => window.removeEventListener("mousedown", onOutsideClick);
-  }, [menuOpen]);
+    setOpen(false);
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   useEffect(() => {
     const routes = [
@@ -124,12 +96,7 @@ function Layout() {
       "/settings",
     ];
     function onKeyDown(e) {
-      // Esc closes dropdown, shortcuts modal, or blurs active search box
       if (e.key === "Escape") {
-        if (menuOpen) {
-          setMenuOpen(false);
-          return;
-        }
         if (showKeys) {
           setShowKeys(false);
           return;
@@ -142,7 +109,6 @@ function Layout() {
 
       if (settings?.keyboardShortcuts === false) return;
 
-      // Ctrl+K / Cmd+K or "/" focuses the page search input (or jumps to /courses search)
       if (
         ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") ||
         (e.key === "/" && !isTypingTarget(e.target))
@@ -163,14 +129,12 @@ function Layout() {
         return;
       }
 
-      // Alt + 1..7 switches sections instantly with keyboard
       if (e.altKey && !e.ctrlKey && !e.metaKey && /^[1-7]$/.test(e.key)) {
         e.preventDefault();
         navigate(routes[Number(e.key) - 1]);
         return;
       }
 
-      // "?" opens Keyboard Shortcuts cheat sheet when not typing
       if (e.key === "?" && !isTypingTarget(e.target)) {
         e.preventDefault();
         setShowKeys((v) => !v);
@@ -178,7 +142,8 @@ function Layout() {
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [navigate, showKeys, menuOpen, settings]);
+  }, [navigate, showKeys, settings]);
+
   return (
     <>
       <a
@@ -216,74 +181,14 @@ function Layout() {
               <Keyboard size={15} />
               <span className="keys-hint">?</span>
             </button>
-            <div className="nav-account-wrap" ref={menuRef}>
-              <button
-                type="button"
-                className="nav-account-btn"
-                aria-expanded={menuOpen}
-                aria-haspopup="menu"
-                onClick={() => setMenuOpen((v) => !v)}
-              >
-                <span className="nav-avatar">{initials || "U"}</span>
-                <span className="sign-name">{user.name.split(" ")[0]}</span>
-                <ChevronDown size={14} />
-              </button>
-              {menuOpen && (
-                <div className="nav-account-menu" role="menu">
-                  <div className="nav-menu-head">
-                    <strong>{user.name}</strong>
-                    {user.email && <small>{maskEmail(user.email)}</small>}
-                    {user.phone && <small>{maskPhone(user.phone)}</small>}
-                  </div>
-                  <Link
-                    role="menuitem"
-                    className="nav-menu-item"
-                    to="/settings?tab=profile"
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    <SettingsIcon size={15} />
-                    <span>Account & Settings</span>
-                  </Link>
-                  <Link
-                    role="menuitem"
-                    className="nav-menu-item"
-                    to="/settings?tab=security"
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    <Shield size={15} />
-                    <span>Password & Security</span>
-                  </Link>
-                  <Link
-                    role="menuitem"
-                    className="nav-menu-item"
-                    to="/settings?tab=preferences"
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    <Sliders size={15} />
-                    <span>Study Preferences</span>
-                  </Link>
-                  <div className="nav-menu-sep" />
-                  <button
-                    type="button"
-                    role="menuitem"
-                    className="nav-menu-item"
-                    onClick={() => leave("/register")}
-                  >
-                    <UserPlus size={15} />
-                    <span>Create new account</span>
-                  </button>
-                  <button
-                    type="button"
-                    role="menuitem"
-                    className="nav-menu-item nav-menu-danger"
-                    onClick={() => leave("/")}
-                  >
-                    <LogOut size={15} />
-                    <span>Sign out</span>
-                  </button>
-                </div>
-              )}
-            </div>
+            <Link
+              to="/settings"
+              className="nav-account-btn"
+              aria-label="Settings"
+            >
+              <SettingsIcon size={15} />
+              <span className="sign-name">Settings</span>
+            </Link>
             <button
               className="mobile-menu"
               aria-label={open ? "Close navigation" : "Open navigation"}
@@ -385,11 +290,12 @@ function Layout() {
     </>
   );
 }
+
 function RoutedReader() {
-  const { id } = useParams(),
-    { mode } = useSession();
-  return mode === "loading" ? <p>Opening lessons…</p> : <Reader key={id} />;
+  const { id } = useParams();
+  return <Reader key={id} />;
 }
+
 export default function App() {
   return (
     <Routes>
@@ -397,6 +303,9 @@ export default function App() {
         <Route index element={<Home />} />
         <Route path="/home" element={<Home />} />
         <Route path="/index.html" element={<Home />} />
+        <Route path="/login" element={<Navigate to="/" replace />} />
+        <Route path="/register" element={<Navigate to="/" replace />} />
+        <Route path="/forgot-password" element={<Navigate to="/" replace />} />
         {["courses", "all-courses", "learning"].map((p) => (
           <Route key={p} path={p} element={<Catalog />} />
         ))}

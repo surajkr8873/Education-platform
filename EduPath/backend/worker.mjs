@@ -1,7 +1,5 @@
 import { DurableObject } from "cloudflare:workers";
 import { handleApi } from "./api.mjs";
-import { isProtectedFile } from "./assets.mjs";
-import { currentUser } from "./auth.mjs";
 import { initializeSchema, syncSteps } from "./schema.mjs";
 
 export class EduPathDatabase extends DurableObject {
@@ -49,10 +47,6 @@ export class EduPathDatabase extends DurableObject {
         if (request.body) yield* request.body;
       },
     };
-    if (!url.pathname.startsWith("/api/")) {
-      const valid = await currentUser(req, this.database.statement);
-      return new Response(null, { status: valid ? 204 : 401 });
-    }
     const headers = new Headers();
     let response;
     const res = {
@@ -75,15 +69,10 @@ export class EduPathDatabase extends DurableObject {
 export default {
   async fetch(request, env) {
     const path = new URL(request.url).pathname;
-    const db = env.DATABASE.getByName("edupath");
-    if (path.startsWith("/api/")) return db.fetch(request);
-    if (!isProtectedFile(decodeURIComponent(path)))
-      return env.ASSETS.fetch(request);
-    const auth = await db.fetch(request);
-    if (!auth.ok) return auth;
-    const asset = await env.ASSETS.fetch(request);
-    const response = new Response(asset.body, asset);
-    response.headers.set("Cache-Control", "private, no-store");
-    return response;
+    if (path.startsWith("/api/")) {
+      const db = env.DATABASE.getByName("edupath");
+      return db.fetch(request);
+    }
+    return env.ASSETS.fetch(request);
   },
 };

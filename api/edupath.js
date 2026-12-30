@@ -4,7 +4,6 @@ import { readFile } from "node:fs/promises";
 import { resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { handleApi } from "../EduPath/backend/api.mjs";
-import { currentUser, sessionKey } from "../EduPath/backend/auth.mjs";
 import { createPostgres } from "../EduPath/backend/postgres.mjs";
 
 const repoRoot = fileURLToPath(new URL("..", import.meta.url));
@@ -12,9 +11,13 @@ const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 let db;
 let dbConnectionKey = "";
 
-function error(res, status, message) {
+function sendJson(res, status, data) {
   res.writeHead(status, { "Content-Type": "application/json; charset=utf-8" });
-  res.end(JSON.stringify({ error: message }));
+  res.end(JSON.stringify(data));
+}
+
+function error(res, status, message) {
+  sendJson(res, status, { error: message });
 }
 
 function safeDecode(value) {
@@ -25,22 +28,14 @@ function safeDecode(value) {
   }
 }
 
-function resolvePrivateRoot(isPdf) {
-  const candidates = isPdf
-    ? [
-        resolve(process.cwd(), "_vercel_private", "notes-pdf"),
-        resolve(repoRoot, "_vercel_private", "notes-pdf"),
-        resolve(repoRoot, "EduPath", "frontend", "_vercel_private", "notes-pdf"),
-        resolve(process.cwd(), "assets"),
-        resolve(repoRoot, "assets"),
-      ]
-    : [
-        resolve(process.cwd(), "_vercel_private", "private"),
-        resolve(repoRoot, "_vercel_private", "private"),
-        resolve(repoRoot, "EduPath", "frontend", "_vercel_private", "private"),
-        resolve(process.cwd(), "EduPath", "frontend", "dist", "private"),
-        resolve(repoRoot, "EduPath", "frontend", "dist", "private"),
-      ];
+function resolvePdfRoot() {
+  const candidates = [
+    resolve(process.cwd(), "dist-vercel", "notes-pdf"),
+    resolve(repoRoot, "dist-vercel", "notes-pdf"),
+    resolve(repoRoot, "EduPath", "frontend", "dist", "notes-pdf"),
+    resolve(process.cwd(), "assets"),
+    resolve(repoRoot, "assets"),
+  ];
   return candidates.find((dir) => existsSync(dir)) || candidates[0];
 }
 
@@ -73,7 +68,6 @@ export function resolveDatabaseConfig(env = process.env) {
     )
     .sort();
 
-  // 1. Exact standard Vercel / Neon / Supabase / Railway env names
   for (const key of exactPriority) {
     const val = String(env?.[key] || "").trim();
     if (isPostgresUri(val)) {
@@ -81,7 +75,6 @@ export function resolveDatabaseConfig(env = process.env) {
     }
   }
 
-  // 2. Custom-prefixed Vercel Storage env vars (e.g. STORAGE_DATABASE_URL, EDUPATH_POSTGRES_URL)
   const suffixPriority = [
     "_DATABASE_URL",
     "_POSTGRES_URL",
@@ -104,7 +97,6 @@ export function resolveDatabaseConfig(env = process.env) {
     }
   }
 
-  // 3. Any env var holding a postgres:// or postgresql:// URI
   for (const [key, rawVal] of entries) {
     if (isPostgresUri(rawVal)) {
       return {
@@ -116,7 +108,6 @@ export function resolveDatabaseConfig(env = process.env) {
     }
   }
 
-  // 4. Discrete PGHOST/PGUSER/PGPASSWORD/PGDATABASE (or prefixed *_POSTGRES_HOST / *_PGHOST)
   const prefixes = [""];
   for (const [key] of entries) {
     const m = key.match(/^([A-Z0-9_]+_)(?:PGHOST|POSTGRES_HOST)$/);
@@ -149,7 +140,6 @@ export function resolveDatabaseConfig(env = process.env) {
     }
   }
 
-  // 5. Detect Prisma Accelerate URL (prisma+postgres://) which cannot be used by node-postgres directly
   const prismaKey = entries.find(([, rawVal]) => isPrismaAccelerateUri(rawVal))?.[0];
   return {
     url: "",
@@ -170,17 +160,17 @@ function getDatabase(connection) {
 function formatDatabaseError(err) {
   const code = String(err?.code || "");
   if (code === "28P01" || code === "28000") {
-    return `PostgreSQL authentication failed (${code}). Re-check your DATABASE_URL password in Vercel Environment Variables.`;
+    return `PostgreSQL authentication failed (${code}).`;
   }
   if (code === "3D000") {
-    return `PostgreSQL database name does not exist (${code}). Verify your DATABASE_URL in Vercel Environment Variables.`;
+    return `PostgreSQL database name does not exist (${code}).`;
   }
   if (
     ["ECONNREFUSED", "ENOTFOUND", "ETIMEDOUT", "ECONNRESET", "EAI_AGAIN"].includes(
       code,
     )
   ) {
-    return `Could not reach PostgreSQL host (${code}). Check DATABASE_URL in Vercel Environment Variables and ensure the database is active.`;
+    return `Could not reach PostgreSQL host (${code}).`;
   }
   if (
     [
@@ -189,48 +179,38 @@ function formatDatabaseError(err) {
       "DEPTH_ZERO_SELF_SIGNED_CERT",
     ].includes(code)
   ) {
-    return `PostgreSQL SSL handshake failed (${code}). Check your SSL mode in DATABASE_URL.`;
+    return `PostgreSQL SSL handshake failed (${code}).`;
   }
   if (code === "42501") {
-    return `PostgreSQL permission denied (${code}). Use the database owner connection string in DATABASE_URL.`;
+    return `PostgreSQL permission denied (${code}).`;
   }
   return null;
 }
 
-async function privateFile(req, res, rawPath, database) {
+async function publicPdfFile(req, res, rawPath) {
   if (!["GET", "HEAD"].includes(req.method))
     return error(res, 405, "Method not allowed.");
-  if (!(await currentUser(req, database.statement)))
-    return error(res, 401, "Log in to access EduPath.");
   const cleaned = safeDecode(String(rawPath || "")).replace(/^\/+/, "");
-  const isPdf = cleaned.startsWith("notes-pdf/");
-  const isPrivateJs = cleaned.startsWith("private/");
-  if (!isPdf && !isPrivateJs) return error(res, 404, "File not found.");
-  const rel = cleaned.slice(cleaned.indexOf("/") + 1);
-  const root = resolvePrivateRoot(isPdf);
+  if (!cleaned.startsWith("notes-pdf/")) return error(res, 404, "File not found.");
+  const rel = cleaned.slice("notes-pdf/".length);
+  const root = resolvePdfRoot();
   const file = resolve(root, rel);
-  if (!file.startsWith(root + sep) || !file.endsWith(isPdf ? ".pdf" : ".js"))
+  if (!file.startsWith(root + sep) || !file.endsWith(".pdf"))
     return error(res, 404, "File not found.");
   const content = await readFile(file);
   const baseName = rel.split("/").pop() || "study-notes.pdf";
-  const headers = {
-    "Content-Type": isPdf
-      ? "application/pdf"
-      : "text/javascript; charset=utf-8",
+  res.writeHead(200, {
+    "Content-Type": "application/pdf",
     "Content-Length": content.length,
-    "Cache-Control": "private, no-store",
+    "Content-Disposition": `inline; filename="${baseName.replace(/"/g, "")}"`,
+    "Cache-Control": "public, max-age=3600",
     "X-Content-Type-Options": "nosniff",
-  };
-  if (isPdf) {
-    headers["Content-Disposition"] =
-      `inline; filename="${baseName.replace(/"/g, "")}"`;
-  }
-  res.writeHead(200, headers);
+  });
   res.end(req.method === "HEAD" ? undefined : content);
 }
 
 export default async function handler(req, res) {
-  res.setHeader("Cache-Control", "private, no-store");
+  res.setHeader("Cache-Control", "no-store");
   res.setHeader("X-Content-Type-Options", "nosniff");
 
   const forwardedHost = String(req.headers["x-forwarded-host"] || "")
@@ -255,9 +235,16 @@ export default async function handler(req, res) {
     .join("/");
   const file =
     fileParam ||
-    (/^\/(private|notes-pdf)\//.test(url.pathname)
-      ? safeDecode(url.pathname.slice(1))
-      : "");
+    (/^\/notes-pdf\//.test(url.pathname) ? safeDecode(url.pathname.slice(1)) : "");
+
+  if (file) {
+    try {
+      return await publicPdfFile(req, res, file);
+    } catch (err) {
+      if (err?.code === "ENOENT") return error(res, 404, "File not found.");
+      return error(res, 500, "Could not load file.");
+    }
+  }
 
   const endpointParam = url.searchParams
     .getAll("endpoint")
@@ -273,9 +260,8 @@ export default async function handler(req, res) {
 
   const dbConfig = resolveDatabaseConfig(process.env);
 
-  if (req.method === "GET" && !file && (!endpoint || endpoint === "health")) {
-    const privateDir = resolvePrivateRoot(false);
-    const pdfDir = resolvePrivateRoot(true);
+  if (req.method === "GET" && (!endpoint || endpoint === "health")) {
+    const pdfDir = resolvePdfRoot();
     let databaseConnected = false;
     let databaseError = null;
     if (dbConfig.url) {
@@ -288,43 +274,35 @@ export default async function handler(req, res) {
           formatDatabaseError(err) ||
           `${err?.code || err?.name || "DB_ERROR"}: ${String(err?.message || "Connection failed").slice(0, 140)}`;
       }
-    } else if (dbConfig.prismaOnly) {
-      databaseError =
-        "Only a prisma+postgres:// Accelerate URL was found. Add a direct postgresql:// URL (e.g. Neon or Supabase POSTGRES_URL / DATABASE_URL) in Vercel Storage and redeploy.";
     }
-    res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
-    res.end(
-      JSON.stringify({
-        ok: true,
-        runtime: "vercel",
-        node: process.version,
-        databaseConfigured: Boolean(dbConfig.url),
-        databaseEnvVar: dbConfig.envVar,
-        databaseConnected,
-        databaseError,
-        dbEnvCandidatesFound: dbConfig.dbEnvCandidatesFound,
-        privateChunksReady: existsSync(privateDir),
-        pdfNotesReady: existsSync(pdfDir),
-      }),
-    );
-    return;
+    return sendJson(res, 200, {
+      ok: true,
+      runtime: "vercel",
+      mode: databaseConnected ? "online" : "local",
+      node: process.version,
+      databaseConfigured: Boolean(dbConfig.url),
+      databaseEnvVar: dbConfig.envVar,
+      databaseConnected,
+      databaseError,
+      pdfNotesReady: existsSync(pdfDir),
+    });
   }
 
-  if (!sessionKey(req) && (file || endpoint === "session"))
-    return error(res, 401, "Log in to access EduPath.");
-
   if (!dbConfig.url) {
-    if (dbConfig.prismaOnly) {
-      return error(
-        res,
-        503,
-        "Found a prisma+postgres:// URL, but EduPath requires a direct postgresql:// connection string. Connect Neon or Supabase in Vercel Storage (or add a direct DATABASE_URL) and redeploy.",
-      );
+    // Allow EduPath to run seamlessly in local browser mode without requiring a database
+    if (req.method === "GET" && endpoint === "session") {
+      return sendJson(res, 200, {
+        mode: "local",
+        owner: "local",
+        name: "",
+        progress: {},
+        certificates: [],
+      });
     }
     return error(
       res,
       503,
-      "No PostgreSQL database connected yet. Open Vercel → Storage → Create Database → Neon (Free) → Connect to Project, then click Deployments → Redeploy.",
+      "Cloud sync database is not configured; using local browser storage.",
     );
   }
 
@@ -332,7 +310,6 @@ export default async function handler(req, res) {
     const database = getDatabase(dbConfig.url);
     await database.initialize();
 
-    // Clean internal rewrite query params before forwarding to handleApi
     const cleanParams = new URLSearchParams(url.searchParams);
     cleanParams.delete("endpoint");
     cleanParams.delete("file");
@@ -373,7 +350,6 @@ export default async function handler(req, res) {
       },
     };
 
-    if (file) return await privateFile(request, res, file, database);
     await handleApi(request, res, () => error(res, 404, "Not found."), database);
   } catch (err) {
     if (err?.code === "ENOENT") return error(res, 404, "File not found.");
@@ -384,13 +360,19 @@ export default async function handler(req, res) {
       err?.code || err?.message || err,
     );
     if (!res.headersSent) {
+      if (req.method === "GET" && endpoint === "session") {
+        return sendJson(res, 200, {
+          mode: "local",
+          owner: "local",
+          name: "",
+          progress: {},
+          certificates: [],
+        });
+      }
       error(
         res,
         503,
-        friendlyDbErr ||
-          "EduPath database error (" +
-            (err?.code || "503") +
-            "). Open /api/health to inspect connection status.",
+        friendlyDbErr || "EduPath database temporarily unavailable.",
       );
     }
   }

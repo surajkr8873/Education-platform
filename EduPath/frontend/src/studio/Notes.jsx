@@ -351,7 +351,7 @@ export default function Notes() {
   const suppressFlushRef = useRef(null);
 
   useEffect(() => {
-    if (!user.owner) return;
+    if (mode === "loading") return;
     let active = true;
     setReady(false);
     setError("");
@@ -368,7 +368,7 @@ export default function Notes() {
     return () => {
       active = false;
     };
-  }, [user.owner, online]);
+  }, [user.owner, online, mode]);
 
   const filteredNotes = notes.filter((n) =>
     (n.title + " " + n.body).toLowerCase().includes(q.toLowerCase()),
@@ -493,7 +493,7 @@ export default function Notes() {
   return (
     <>
       <PageTitle label="WORKSPACE" title="My notebook">
-        Your notes and attachments are saved to your account.
+        Your notes and attachments are saved automatically.
       </PageTitle>
       {error && (
         <p role="alert" className="notice">

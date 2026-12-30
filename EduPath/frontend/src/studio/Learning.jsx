@@ -1656,7 +1656,7 @@ const DIFFICULTY_TABS = [
 ];
 
 export function Quiz() {
-  const { user, settings } = useSession();
+  const { user, settings, mode: sessionMode } = useSession();
   const [params, setParams] = useSearchParams();
   const resolved = resolveSkillSelection(
     params.get("section"),
@@ -1911,18 +1911,20 @@ export function Quiz() {
     let certificate = null;
     if (passed) {
       let dbRes = null;
-      try {
-        dbRes = await request("quiz/certify", "POST", {
-          course: certBlueprint.certKey,
-          title: certBlueprint.title,
-          name: holder,
-          score: scorePercent,
-          badge: certBlueprint.badge,
-          sealText: certBlueprint.sealText,
-          prefix: certBlueprint.prefix,
-        });
-      } catch {
-        // Offline / static preview fallback handled gracefully below
+      if (sessionMode === "online") {
+        try {
+          dbRes = await request("quiz/certify", "POST", {
+            course: certBlueprint.certKey,
+            title: certBlueprint.title,
+            name: holder,
+            score: scorePercent,
+            badge: certBlueprint.badge,
+            sealText: certBlueprint.sealText,
+            prefix: certBlueprint.prefix,
+          });
+        } catch {
+          // Offline / local fallback handled gracefully below
+        }
       }
       certificate = saveQuizCertificate({
         section: quizData.section,

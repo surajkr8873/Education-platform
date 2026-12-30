@@ -502,6 +502,25 @@ export default function TypingStudio({ compact = false }) {
       upgraded: false,
       justActivated: false,
     });
+    if (sessionMode !== "online") {
+      const localSaved = saveTypingCertificate({
+        recipientName: cleanName,
+        wpm: entry.wpm,
+        rawWpm: entry.rawWpm,
+        accuracy: entry.accuracy,
+        duration: entry.elapsedSec,
+        status: "ACTIVE",
+        dbActivated: false,
+      });
+      setActiveCert(localSaved);
+      setCertStatus({
+        loading: false,
+        error: "",
+        upgraded: false,
+        justActivated: true,
+      });
+      return;
+    }
     try {
       const res = await request("typing/certify", "POST", {
         name: cleanName,
@@ -545,8 +564,16 @@ export default function TypingStudio({ compact = false }) {
       });
       refreshSession?.().catch(() => {});
     } catch (err) {
-      // Static file preview / offline fallback
-      if (err?.staticHost) {
+      if (err?.status === 400) {
+        setCertStatus({
+          loading: false,
+          error:
+            err?.message ||
+            "Could not activate typing certificate. Please retry.",
+          upgraded: false,
+          justActivated: false,
+        });
+      } else {
         const localSaved = saveTypingCertificate({
           recipientName: cleanName,
           wpm: entry.wpm,
@@ -559,19 +586,9 @@ export default function TypingStudio({ compact = false }) {
         setActiveCert(localSaved);
         setCertStatus({
           loading: false,
-          error:
-            "Unlocked locally. Start the EduPath server to activate in SQLite database & generate live Registration QR.",
+          error: "",
           upgraded: false,
           justActivated: true,
-        });
-      } else {
-        setCertStatus({
-          loading: false,
-          error:
-            err?.message ||
-            "Could not activate typing certificate in database. Please retry.",
-          upgraded: false,
-          justActivated: false,
         });
       }
     }

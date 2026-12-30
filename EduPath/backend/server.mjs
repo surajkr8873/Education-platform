@@ -2,8 +2,8 @@ import http from "node:http";
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve, extname, sep } from "node:path";
-import { guardAssets, isProtectedFile } from "./assets.mjs";
-import { api, sqlite } from "./node-api.mjs";
+import { guardAssets } from "./assets.mjs";
+import { api } from "./node-api.mjs";
 const dist = fileURLToPath(new URL("../frontend/dist/", import.meta.url));
 const notesAssetsDir = resolve(dist, "notes-pdf");
 const index = resolve(dist, "index.html");
@@ -18,10 +18,10 @@ const types = {
   ".svg": "image/svg+xml",
   ".pdf": "application/pdf",
 };
-const protect = guardAssets(sqlite);
+const safePath = guardAssets();
 const server = http.createServer((req, res) =>
   api(req, res, () =>
-    protect(req, res, () => {
+    safePath(req, res, () => {
       if (!["GET", "HEAD"].includes(req.method)) {
         res.writeHead(405);
         return res.end();
@@ -52,7 +52,7 @@ const server = http.createServer((req, res) =>
           "Content-Type": "application/pdf",
           "Content-Disposition": `inline; filename="${baseName.replace(/"/g, "")}"`,
           "X-Content-Type-Options": "nosniff",
-          "Cache-Control": "private, no-store",
+          "Cache-Control": "public, max-age=3600",
         });
         if (req.method === "HEAD") return res.end();
         return createReadStream(pdfFile)
@@ -75,11 +75,8 @@ const server = http.createServer((req, res) =>
         "Content-Type": types[extname(file)] || "application/octet-stream",
         "X-Content-Type-Options": "nosniff",
         "Referrer-Policy": "same-origin",
-        "Cache-Control": isProtectedFile(path)
-          ? "private, no-store"
-          : file === index
-            ? "no-cache"
-            : "public,max-age=31536000,immutable",
+        "Cache-Control":
+          file === index ? "no-cache" : "public,max-age=31536000,immutable",
       });
       if (req.method === "HEAD") return res.end();
       createReadStream(file)

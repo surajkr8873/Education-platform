@@ -147,7 +147,7 @@ export function Exam() {
       <ExamRunner
         key={activeExam.id}
         exam={activeExam}
-        defaultName={user.name || "Suraj Kumar"}
+        defaultName={user.name || "EduPath Learner"}
         onBack={closeExam}
         onPassed={() => setEarned(loadEarnedExams())}
       />
@@ -330,7 +330,7 @@ export function Exam() {
                       code: `EP-2026-${ex.certPrefix}-4092`,
                       badge: ex.certBadge,
                       subtitle: ex.certNote,
-                      recipient: user.name || "Suraj Kumar",
+                      recipient: user.name || "EduPath Learner",
                     })
                   }
                   title="Preview certificate"
@@ -1000,7 +1000,9 @@ export function Certificates() {
   // "See Your Certificate" Explorer inside Certificates Section
   const [showExplorer, setShowExplorer] = useState(false);
   const [selectedCert, setSelectedCert] = useState(null);
-  const [previewName, setPreviewName] = useState(user.name || "Suraj Kumar");
+  const [previewName, setPreviewName] = useState(
+    user.name || "EduPath Learner",
+  );
   const [modalCert, setModalCert] = useState(null);
 
   useEffect(() => {
@@ -1206,7 +1208,7 @@ export function Certificates() {
                           code: selectedCert.code,
                           badge: selectedCert.badge,
                           subtitle: selectedCert.subtitle,
-                          recipient: previewName.trim() || "Suraj Kumar",
+                          recipient: previewName.trim() || "EduPath Learner",
                         })
                       }
                     >
@@ -1229,7 +1231,7 @@ export function Certificates() {
                     theme={selectedCert.theme}
                     badge={selectedCert.badge}
                     title={selectedCert.title}
-                    recipient={previewName.trim() || "Suraj Kumar"}
+                    recipient={previewName.trim() || "EduPath Learner"}
                     code={selectedCert.code}
                     sealText={selectedCert.sealText}
                   />

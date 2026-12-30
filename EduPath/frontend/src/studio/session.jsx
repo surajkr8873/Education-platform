@@ -1,18 +1,33 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
-let activeOwner = "";
+
+const STORAGE_NAMESPACE = "edupath";
+const DISPLAY_NAME_KEY = "edupath_display_name_v1";
+const COURSE_PROGRESS_KEY = "edupath_course_progress_v1";
+const SETTINGS_KEY = "edupath_settings_v1";
+
 export const accountStorage = {
-  getItem: (key) => localStorage.getItem(activeOwner + ":" + key),
-  setItem: (key, value) => localStorage.setItem(activeOwner + ":" + key, value),
-  removeItem: (key) => localStorage.removeItem(activeOwner + ":" + key),
+  getItem: (key) => {
+    try {
+      return localStorage.getItem(STORAGE_NAMESPACE + ":" + key);
+    } catch {
+      return null;
+    }
+  },
+  setItem: (key, value) => {
+    try {
+      localStorage.setItem(STORAGE_NAMESPACE + ":" + key, value);
+    } catch {
+      /* Storage disabled */
+    }
+  },
+  removeItem: (key) => {
+    try {
+      localStorage.removeItem(STORAGE_NAMESPACE + ":" + key);
+    } catch {
+      /* Storage disabled */
+    }
+  },
 };
-const sessionEvent = "edupath-session-changed";
-function broadcast() {
-  try {
-    localStorage.setItem(sessionEvent, uid());
-  } catch {
-    /* Storage disabled */
-  }
-}
 
 export async function request(path, method = "GET", data) {
   let res;
@@ -21,80 +36,39 @@ export async function request(path, method = "GET", data) {
       method,
       headers: {
         ...(data && { "Content-Type": "application/json" }),
-        ...(activeOwner &&
-          path !== "session" && { "X-EduPath-Owner": activeOwner }),
       },
       body: data ? JSON.stringify(data) : undefined,
       cache: "no-store",
     });
   } catch {
-    throw Error(
-      "Could not reach the server. Check your connection and try again.",
+    throw Object.assign(
+      Error("Could not reach the server. Working in local mode."),
+      { staticHost: true, status: 0 },
     );
   }
   const contentType = res.headers.get("Content-Type") || "";
   if (!contentType.includes("application/json")) {
-    let snippet = "";
-    try {
-      snippet = (await res.text()).slice(0, 240);
-    } catch {
-      /* Ignore unreadable response body */
-    }
-    let message;
-    if (res.status === 404) {
-      message =
-        "EduPath API (/api/" +
-        path +
-        ") was not found (HTTP 404). On Vercel, clear Build/Output overrides (keep Framework Preset = Other or Vite) and redeploy so api/edupath.js is built.";
-    } else if (res.status >= 500) {
-      const fnFailed =
-        /FUNCTION_INVOCATION_FAILED|MIDDLEWARE_INVOCATION_FAILED/i.test(
-          snippet,
-        );
-      message =
-        "EduPath server error on /api/" +
-        path +
-        " (HTTP " +
-        res.status +
-        (fnFailed ? " — FUNCTION_INVOCATION_FAILED" : "") +
-        "). Check Vercel → Deployments → Logs/Functions for details.";
-    } else if (/<!doctype|<html/i.test(snippet)) {
-      message =
-        "EduPath API (/api/" +
-        path +
-        ") returned HTML instead of JSON (HTTP " +
-        res.status +
-        "). On Vercel, confirm api/edupath.js is listed under Deployments → Functions.";
-    } else {
-      message =
-        "Open the running EduPath server to use this feature (HTTP " +
-        res.status +
-        " from /api/" +
-        path +
-        ").";
-    }
-    throw Object.assign(Error(message), {
-      staticHost: true,
-      status: res.status,
-    });
+    throw Object.assign(
+      Error("Server API unavailable (HTTP " + res.status + ")."),
+      { staticHost: true, status: res.status },
+    );
   }
   const result = await res.json();
-  if (res.status === 401 && activeOwner && path !== "session")
-    window.dispatchEvent(new Event(sessionEvent));
   if (!res.ok)
     throw Object.assign(Error(result.error || "Please try again."), {
       status: res.status,
     });
   return result;
 }
+
 export const uid = () =>
   crypto.randomUUID?.() ||
   Array.from(crypto.getRandomValues(new Uint32Array(4)), (n) =>
     n.toString(16),
   ).join("-");
+
 const Context = createContext(null);
 export const useSession = () => useContext(Context);
-const SETTINGS_KEY = "edupath_settings_v1";
 
 export const DEFAULT_SETTINGS = {
   dailyGoalMinutes: 30,
@@ -118,6 +92,30 @@ function readSettings() {
   }
 }
 
+function readLocalDisplayName() {
+  return String(accountStorage.getItem(DISPLAY_NAME_KEY) || "").trim();
+}
+
+function readLocalProgress() {
+  try {
+    const raw = accountStorage.getItem(COURSE_PROGRESS_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function mergeProgress(localProg, serverProg) {
+  const merged = { ...(localProg || {}) };
+  for (const [course, lessons] of Object.entries(serverProg || {})) {
+    merged[course] = [
+      ...new Set([...(merged[course] || []), ...(lessons || [])]),
+    ].sort((a, b) => a - b);
+  }
+  return merged;
+}
+
 function applySettingsToDocument(s) {
   if (typeof document === "undefined") return;
   const root = document.documentElement;
@@ -125,120 +123,59 @@ function applySettingsToDocument(s) {
   root.classList.toggle("ep-density-compact", s.density === "compact");
 }
 
-export function maskEmail(email) {
-  const clean = String(email || "").trim();
-  if (!clean) return "";
-  const atIndex = clean.indexOf("@");
-  if (atIndex === -1) {
-    if (clean.length <= 3) {
-      const keep = clean.length > 1 ? 1 : 0;
-      return (
-        clean.slice(0, keep) + "*".repeat(Math.max(1, clean.length - keep))
-      );
-    }
-    return clean.slice(0, 3) + "*".repeat(clean.length - 3);
-  }
-  const local = clean.slice(0, atIndex);
-  const domain = clean.slice(atIndex);
-  if (local.length <= 3) {
-    const keep = local.length > 1 ? 1 : 0;
-    return (
-      local.slice(0, keep) +
-      "*".repeat(Math.max(1, local.length - keep)) +
-      domain
-    );
-  }
-  return local.slice(0, 3) + "*".repeat(local.length - 3) + domain;
-}
-
-export function maskPhone(phone) {
-  const clean = String(phone || "").trim();
-  if (!clean) return "";
-  const match = clean.match(/^(\+\d{1,4}[\s-]*)(.+)$/);
-  const prefix = match ? match[1].trim() + " " : "";
-  const rawRest = match ? match[2] : clean;
-  const digits = rawRest.replace(/[^\d]/g, "");
-  if (digits.length <= 4) {
-    return prefix + "*".repeat(digits.length);
-  }
-  const hiddenCount = digits.length - 4;
-  return `${prefix}${digits.slice(0, 2)}${"*".repeat(hiddenCount)}${digits.slice(-2)}`;
-}
-
-export function normalizePhoneInput(countryCode, rawInput) {
-  let digits = String(rawInput || "").replace(/[^\d]/g, "");
-  const ccDigits = String(countryCode || "").replace(/[^\d]/g, "");
-  if (ccDigits && digits.length > 10 && digits.startsWith(ccDigits)) {
-    digits = digits.slice(ccDigits.length);
-  }
-  if (digits.length === 11 && digits.startsWith("0")) {
-    digits = digits.slice(1);
-  }
-  return digits;
-}
-
 export function SessionProvider({ children }) {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(() => ({
+    owner: "local",
+    name: readLocalDisplayName(),
+    progress: readLocalProgress(),
+    certificates: [],
+  }));
   const [mode, setMode] = useState("loading");
-  const [issue, setIssue] = useState("");
-  const [settings, setSettings] = useState(DEFAULT_SETTINGS);
+  const [settings, setSettings] = useState(() => readSettings());
   const version = React.useRef(0);
-
-  function install(account) {
-    const owner = account?.owner || "";
-    if (owner !== activeOwner) {
-      activeOwner = owner;
-      setSettings(owner ? readSettings() : DEFAULT_SETTINGS);
-    }
-    setUser(account);
-    setMode(owner ? "online" : "signed-out");
-    setIssue("");
-  }
 
   async function refresh() {
     const current = ++version.current;
     try {
       const account = await request("session");
-      if (current === version.current) install(account);
-      return account;
-    } catch (err) {
-      if (current !== version.current) return;
-      install(null);
-      if (err.staticHost || err.status !== 401) {
-        setMode("error");
-        setIssue(err.message);
+      if (current !== version.current) return null;
+      if (!account || account.mode === "local") {
+        setMode("local");
+        return null;
       }
+      const localName = readLocalDisplayName();
+      const resolvedName = (account.name || localName || "").trim();
+      if (resolvedName && resolvedName !== localName) {
+        accountStorage.setItem(DISPLAY_NAME_KEY, resolvedName);
+      }
+      const mergedProgress = mergeProgress(
+        readLocalProgress(),
+        account.progress,
+      );
+      accountStorage.setItem(
+        COURSE_PROGRESS_KEY,
+        JSON.stringify(mergedProgress),
+      );
+      setUser({
+        owner: account.owner || "local",
+        name: resolvedName,
+        progress: mergedProgress,
+        certificates: Array.isArray(account.certificates)
+          ? account.certificates
+          : [],
+      });
+      setMode("online");
+      return account;
+    } catch {
+      if (current !== version.current) return null;
+      setMode("local");
+      return null;
     }
   }
 
   useEffect(() => {
     refresh();
-    function recheck(event) {
-      if (event.type === "storage" && event.key !== sessionEvent) return;
-      if (event.type === "pageshow" && !event.persisted) return;
-      if (event.type === "visibilitychange" && document.hidden) return;
-      refresh();
-    }
-    window.addEventListener("storage", recheck);
-    window.addEventListener("pageshow", recheck);
-    window.addEventListener(sessionEvent, recheck);
-    document.addEventListener("visibilitychange", recheck);
-    return () => {
-      window.removeEventListener("storage", recheck);
-      window.removeEventListener("pageshow", recheck);
-      window.removeEventListener(sessionEvent, recheck);
-      document.removeEventListener("visibilitychange", recheck);
-    };
   }, []);
-
-  useEffect(() => {
-    if (!user) return;
-    const timer = setTimeout(
-      refresh,
-      Math.min(2_000_000_000, Math.max(1000, user.expires - Date.now())),
-    );
-    return () => clearTimeout(timer);
-  }, [user]);
 
   useEffect(() => {
     applySettingsToDocument(settings);
@@ -246,52 +183,58 @@ export function SessionProvider({ children }) {
 
   function updateSettings(patch) {
     const next = { ...settings, ...patch };
-    try {
-      accountStorage.setItem(SETTINGS_KEY, JSON.stringify(next));
-    } catch {
-      /* Storage disabled */
-    }
+    accountStorage.setItem(SETTINGS_KEY, JSON.stringify(next));
     setSettings(next);
   }
 
+  async function updateDisplayName(rawName) {
+    const clean = String(rawName || "").trim().slice(0, 80);
+    if (clean) {
+      accountStorage.setItem(DISPLAY_NAME_KEY, clean);
+    } else {
+      accountStorage.removeItem(DISPLAY_NAME_KEY);
+    }
+    setUser((previous) => ({ ...previous, name: clean }));
+    if (mode === "online") {
+      try {
+        await request("profile", "POST", { name: clean });
+      } catch {
+        /* Saved locally even if server is unavailable */
+      }
+    }
+    return clean;
+  }
+
   async function complete(course, lesson) {
-    await request("progress", "POST", { course, lesson });
-    setUser((previous) =>
-      previous?.owner !== user.owner
-        ? previous
-        : {
-            ...previous,
-            progress: {
-              ...previous.progress,
-              [course]: [
-                ...new Set([...(previous.progress[course] || []), lesson]),
-              ],
-            },
-          },
-    );
+    let nextProgress;
+    setUser((previous) => {
+      nextProgress = {
+        ...previous.progress,
+        [course]: [
+          ...new Set([...(previous.progress[course] || []), lesson]),
+        ].sort((a, b) => a - b),
+      };
+      accountStorage.setItem(
+        COURSE_PROGRESS_KEY,
+        JSON.stringify(nextProgress),
+      );
+      return {
+        ...previous,
+        progress: nextProgress,
+      };
+    });
+    if (mode === "online") {
+      try {
+        await request("progress", "POST", { course, lesson });
+      } catch {
+        /* Progress is already saved locally */
+      }
+    }
   }
 
-  async function authenticate(path, data) {
-    await request(path, "POST", data);
-    if (!(await refresh()))
-      throw Error("Please enable cookies and log in again.");
-    broadcast();
-  }
-
-  async function signOut() {
-    await request("logout", "POST", {});
-    clearSession();
-  }
-
-  async function deleteAccount() {
-    await request("account", "DELETE");
-    clearSession();
-  }
-
-  function clearSession() {
-    ++version.current;
-    install(null);
-    broadcast();
+  function clearCourseProgress() {
+    accountStorage.removeItem(COURSE_PROGRESS_KEY);
+    setUser((previous) => ({ ...previous, progress: {} }));
   }
 
   return (
@@ -301,36 +244,13 @@ export function SessionProvider({ children }) {
         mode,
         settings,
         updateSettings,
+        updateDisplayName,
+        clearCourseProgress,
         refresh,
         complete,
-        signOut,
-        deleteAccount,
-        authenticate,
       }}
     >
-      {issue ? (
-        <main className="entry-status" role="alert">
-          <div className="entry-status-card">
-            <h1>EduPath server unavailable</h1>
-            <p>{issue}</p>
-            <div className="entry-status-actions">
-              <button type="button" onClick={refresh}>
-                Try again
-              </button>
-              <a
-                className="entry-status-link"
-                href="/api/health"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Check /api/health
-              </a>
-            </div>
-          </div>
-        </main>
-      ) : (
-        children
-      )}
+      {children}
     </Context.Provider>
   );
 }

@@ -3,7 +3,6 @@ import { randomUUID } from "node:crypto";
 import { test } from "node:test";
 import { handleApi } from "./api.mjs";
 import { guardAssets } from "./assets.mjs";
-import { sessionKey } from "./auth.mjs";
 import { sqlite } from "./node-api.mjs";
 import { createPostgres } from "./postgres.mjs";
 
@@ -29,7 +28,8 @@ function client(db) {
       },
       socket: { encrypted: true, remoteAddress: "test" },
       async *[Symbol.asyncIterator]() {
-        if (data) yield Buffer.from(JSON.stringify(data));
+        if (data !== undefined && data !== null)
+          yield Buffer.from(JSON.stringify(data));
       },
     };
     const res = {
@@ -41,10 +41,19 @@ function client(db) {
         Object.assign(headers, values);
       },
       end(text) {
-        this.body = text ? JSON.parse(text) : null;
+        this.raw = text;
+        if (!text) {
+          this.body = null;
+          return;
+        }
+        try {
+          this.body = JSON.parse(text);
+        } catch {
+          this.body = text;
+        }
       },
     };
-    const assets = guardAssets(db);
+    const assets = guardAssets();
     await handleApi(
       req,
       res,
@@ -62,171 +71,99 @@ function client(db) {
 
 async function exercise(db) {
   const call = client(db);
-  const email = randomUUID() + "@example.org";
-  const phone = "9" + String(Date.now()).slice(-9);
-  const password = randomUUID();
-  const profile = { name: "Test Learner", phone, email, password };
-  const pdf = "/notes-pdf/lesson.pdf";
-  for (const path of [
-    "/api/session",
-    "/api/notes",
-    "/api/verify/ABC",
-    "/api/exams/1",
-    pdf,
-    "/private/App-123.js",
-  ]) {
-    const result = await call(path);
-    assert.equal(result.status, 401, path);
-    assert.equal(result.cookie, undefined);
-  }
-  assert.equal((await call("/api/google-auth", { email })).status, 401);
-  assert.equal(
-    (await call("/api/register", { ...profile, phone: "" })).status,
-    400,
-  );
-  assert.equal(
-    (await call("/api/register", { ...profile, password: "short" })).status,
-    400,
-  );
-  const signup = await call("/api/register", profile);
-  assert.equal(signup.status, 200);
-  assert.match(
-    signup.headers["Set-Cookie"],
-    /HttpOnly; SameSite=Lax; Path=\/; Max-Age=15552000; Secure/,
-  );
-  const first = signup.cookie;
-  const session = await call("/api/session", null, first);
-  assert.equal(session.body.email, email);
-  assert.equal(session.body.phone, phone);
-  assert.equal(session.body.name, profile.name);
-  assert.equal(session.body.credential, undefined);
-  const saved = await db
-    .statement("SELECT credential FROM users WHERE email=?")
-    .get(email);
-  assert.match(saved.credential, /^[a-f0-9]{32}:[a-f0-9]{128}$/);
-  assert.equal((await call(pdf, null, first)).status, 200);
-  assert.equal(
-    (
-      await call("/api/register", {
-        ...profile,
-        email: "new-" + email,
-        phone: "+91 " + phone,
-      })
-    ).status,
-    409,
-  );
-  assert.equal(
-    (
-      await call("/api/register", {
-        ...profile,
-        email: email.toUpperCase(),
-        phone: "8" + phone.slice(1),
-      })
-    ).status,
-    409,
-  );
-  assert.equal(
-    (await call("/api/login", { identifier: phone, password: "invalid" }))
-      .status,
-    401,
-  );
-  const second = await call("/api/login", {
-    identifier: "+91-" + phone,
-    password,
-    remember: false,
-  });
-  assert.equal(second.status, 200);
-  assert.doesNotMatch(second.headers["Set-Cookie"], /Max-Age/);
-  assert.equal(
-    (await call("/api/session", null, second.cookie)).body.owner,
-    session.body.owner,
-  );
-  const note = { id: randomUUID(), title: "Test", body: "My draft" };
-  assert.equal((await call("/api/notes", note, first)).status, 201);
-  assert.equal(
-    (await call("/api/notes", null, second.cookie)).body[0].body,
-    note.body,
-  );
-  const certificate = await call(
-    "/api/quiz/certify",
-    { course: "sample", score: 84, title: "Study test" },
-    first,
-  );
-  assert.equal(certificate.status, 201);
-  const verifyPath = "/api/verify/" + certificate.body.registration;
-  assert.equal((await call(verifyPath)).status, 401);
-  assert.equal((await call(verifyPath, null, first)).body.name, profile.name);
-  const other = await call("/api/register", {
-    ...profile,
-    email: "other-" + email,
-    phone: "8" + phone.slice(1),
-  });
-  assert.equal(other.status, 200);
-  assert.deepEqual((await call("/api/notes", null, other.cookie)).body, []);
-  assert.equal(
-    (await call("/api/profile", { phone }, other.cookie)).status,
-    409,
-  );
-  assert.equal(
-    (await call("/api/account", null, other.cookie, "DELETE")).status,
-    200,
-  );
-  const next = randomUUID();
-  const change = await call(
-    "/api/password",
-    { currentPassword: password, newPassword: next },
-    first,
-  );
-  assert.equal(change.status, 200);
-  assert.equal((await call("/api/session", null, second.cookie)).status, 401);
-  assert.equal((await call("/api/logout", {}, change.cookie)).status, 200);
-  assert.equal((await call(pdf, null, change.cookie)).status, 401);
 
-  // Forgot Password via registered Email + Mobile Number (no OTP)
-  const resetPw = randomUUID();
-  assert.equal(
-    (
-      await call("/api/password/reset", {
-        email,
-        phone: "8" + phone.slice(1),
-        newPassword: resetPw,
-      })
-    ).status,
-    400,
+  // 1. Public assets, health, and exams work immediately with no login
+  assert.equal((await call("/api/health")).status, 200);
+  assert.equal((await call("/notes-pdf/lesson.pdf")).status, 200);
+  assert.equal((await call("/notes-pdf/../secret.pdf")).status, 400);
+  assert.equal((await call("/api/exams/1")).status, 200);
+
+  // 2. Old login/register/password endpoints are removed
+  for (const removed of [
+    "/api/login",
+    "/api/register",
+    "/api/logout",
+    "/api/password",
+    "/api/password/reset",
+  ]) {
+    assert.equal((await call(removed, {})).status, 404, removed);
+  }
+
+  // 3. First visit automatically receives an anonymous visitor session with zero details
+  const firstSession = await call("/api/session");
+  assert.equal(firstSession.status, 200);
+  assert.equal(firstSession.body.mode, "online");
+  assert.equal(firstSession.body.name, "");
+  assert.deepEqual(firstSession.body.progress, {});
+  assert.deepEqual(firstSession.body.certificates, []);
+  assert.match(
+    firstSession.headers["Set-Cookie"],
+    /^edu_visitor=[a-f0-9]{64}; HttpOnly; SameSite=Lax; Path=\/; Max-Age=15552000; Secure$/,
   );
-  const resetDone = await call("/api/password/reset", {
-    email: email.toUpperCase(),
-    phone: "+91 " + phone,
-    newPassword: resetPw,
-  });
-  assert.equal(resetDone.status, 200);
+  const visitorA = firstSession.cookie;
+
+  // 4. Progress & notes work immediately for Visitor A and stay isolated from Visitor B
   assert.equal(
-    (await call("/api/login", { identifier: email, password: next })).status,
-    401,
-  );
-  const login = await call("/api/login", {
-    identifier: email.toUpperCase(),
-    password: resetPw,
-  });
-  assert.equal(login.status, 200);
-  const key = sessionKey({ headers: { cookie: login.cookie } });
-  await db.statement("UPDATE sessions SET expires=0 WHERE token=?").run(key);
-  assert.equal((await call("/api/session", null, login.cookie)).status, 401);
-  const last = await call("/api/login", {
-    identifier: phone,
-    password: resetPw,
-  });
-  assert.equal(
-    (await call("/api/account", null, last.cookie, "DELETE")).status,
+    (await call("/api/progress", { course: "1", lesson: 0 }, visitorA)).status,
     200,
   );
-  assert.equal((await call("/api/session", null, last.cookie)).status, 401);
+  const note = { id: randomUUID(), title: "Study Plan", body: "Start with HTML" };
+  assert.equal((await call("/api/notes", note, visitorA)).status, 201);
+  assert.equal((await call("/api/notes", null, visitorA)).body[0].body, note.body);
+
+  const visitorBNotes = await call("/api/notes");
+  assert.equal(visitorBNotes.status, 200);
+  assert.deepEqual(visitorBNotes.body, []);
+  assert.ok(visitorBNotes.cookie && visitorBNotes.cookie !== visitorA);
+
+  // 5. Quiz and typing certificates activate with zero personal details and are publicly verifiable
+  const quizCert = await call(
+    "/api/quiz/certify",
+    { course: "python", score: 86, title: "Python Programming" },
+    visitorA,
+  );
+  assert.equal(quizCert.status, 201);
+  assert.equal(quizCert.body.certificate.name, "EduPath Learner");
+
+  const verifyPath = "/api/verify/" + quizCert.body.registration;
+  const publicVerify = await call(verifyPath);
+  assert.equal(publicVerify.status, 200);
+  assert.equal(publicVerify.body.name, "EduPath Learner");
+  assert.equal(publicVerify.body.status, "ACTIVE");
+
+  const publicQr = await call(verifyPath + "/qr");
+  assert.equal(publicQr.status, 200);
+  assert.match(String(publicQr.body), /^<svg /);
+
+  const typingCert = await call(
+    "/api/typing/certify",
+    { wpm: 68, rawWpm: 72, accuracy: 96, duration: 60, wordCount: 70, mode: "time" },
+    visitorA,
+  );
+  assert.equal(typingCert.status, 201);
+  assert.equal(typingCert.body.certificate.name, "EduPath Learner");
+
+  // 6. Optional display name can be set or cleared without any account details
+  assert.equal(
+    (await call("/api/profile", { name: "Open Learner" }, visitorA)).status,
+    200,
+  );
+  assert.equal(
+    (await call("/api/session", null, visitorA)).body.name,
+    "Open Learner",
+  );
+  assert.equal(
+    (await call("/api/profile", { name: "" }, visitorA)).status,
+    200,
+  );
+  assert.equal((await call("/api/session", null, visitorA)).body.name, "");
 }
 
-test("SQLite account lifecycle and protected content", () => exercise(sqlite));
+test("SQLite open access workspace and public verification", () =>
+  exercise(sqlite));
 const testUrl = process.env.EDUPATH_TEST_DATABASE_URL;
 test(
-  "PostgreSQL account lifecycle and protected content",
+  "PostgreSQL open access workspace and public verification",
   { skip: !testUrl },
   async () => {
     const db = createPostgres(testUrl);

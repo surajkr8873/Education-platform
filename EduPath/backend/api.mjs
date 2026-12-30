@@ -1,14 +1,6 @@
 import { Buffer } from "node:buffer";
 import { randomBytes, randomUUID } from "node:crypto";
-import {
-  authenticate,
-  currentUser,
-  logout,
-  resetPassword,
-  updatePassword,
-  updateProfile,
-  fail,
-} from "./auth.mjs";
+import { ensureVisitor, updateProfile, fail } from "./auth.mjs";
 import QRCode from "./vendor/QRCode/index.mjs";
 import { exams, publicExam, grade } from "./assessments.mjs";
 
@@ -141,36 +133,6 @@ export async function handleApi(req, res, next, db) {
     if (method === "GET" && path === "/api/health") {
       return send(res, { ok: true, service: "edupath" });
     }
-    if (method === "POST" && path === "/api/logout") {
-      await body(req);
-      await logout(req, res, db);
-      return send(res, { ok: true });
-    }
-    const user = await currentUser(req, statement);
-    if (method === "POST" && path === "/api/password/reset") {
-      if (user) fail(409, "Sign out or use Settings to change your password.");
-      limit("auth:" + req.socket.remoteAddress);
-      return send(res, await resetPassword(db, await body(req, 4096)));
-    }
-    if (method === "POST" && ["/api/register", "/api/login"].includes(path)) {
-      if (user) fail(409, "Sign out before changing accounts.");
-      limit("auth:" + req.socket.remoteAddress);
-      await authenticate(
-        req,
-        res,
-        db,
-        await body(req, 4096),
-        resource === "register",
-      );
-      return send(res, { ok: true });
-    }
-    if (!user) fail(401, "Log in to access EduPath.");
-    const owner = user.id;
-    if (
-      req.headers["x-edupath-owner"] &&
-      req.headers["x-edupath-owner"] !== owner
-    )
-      fail(401, "Your account changed. Please reload.");
     if (resource === "verify" && method === "GET") {
       const lookupCode = decodeURIComponent(id || "")
         .trim()
@@ -190,7 +152,7 @@ export async function handleApi(req, res, next, db) {
         const isDownload = parsedUrl.searchParams.get("download") === "1";
         const headers = {
           "Content-Type": "image/svg+xml; charset=utf-8",
-          "Cache-Control": "private, no-store",
+          "Cache-Control": "public, max-age=300",
         };
         if (isDownload) {
           headers["Content-Disposition"] =
@@ -206,6 +168,26 @@ export async function handleApi(req, res, next, db) {
         qrSvg: qrSvg(verifyUrl),
       });
     }
+    if (resource === "exams" && exams.has(id) && method === "GET") {
+      return send(res, publicExam(exams.get(id)));
+    }
+    if (
+      ![
+        "session",
+        "profile",
+        "progress",
+        "notes",
+        "files",
+        "exams",
+        "typing",
+        "quiz",
+        "certificates",
+      ].includes(resource)
+    ) {
+      fail(404, "Page not found.");
+    }
+    const user = await ensureVisitor(req, res, db);
+    const owner = user.id;
     if (resource === "session" && method === "GET") {
       const progress = {};
       for (const row of await statement(
@@ -213,49 +195,19 @@ export async function handleApi(req, res, next, db) {
       ).all(owner))
         (progress[row.course] ??= []).push(row.lesson);
       return send(res, {
+        mode: "online",
         owner,
         expires: Number(user.expires),
         name: user.name || "",
-        email: user.email || "",
-        phone: user.phone || "",
-        provider: user.provider || "email",
-        hasPassword: user.has_password !== 0,
         progress,
         certificates: await awardList(statement, owner),
       });
     }
-    if ((resource === "profile" || resource === "phone") && method === "POST") {
+    if (resource === "profile" && method === "POST") {
       const data = await body(req);
-      const name =
-        data.name === undefined
-          ? user.name
-          : textValue(data.name, 80, "your name");
-      const phone =
-        data.phone !== undefined || resource === "phone"
-          ? textValue(data.phone, 28, "phone number")
-          : undefined;
-      return send(res, await updateProfile(db, user, name, phone));
-    }
-    if (resource === "account" && method === "DELETE") {
-      await transaction(function* (sql) {
-        for (const table of [
-          "sessions",
-          "progress",
-          "notes",
-          "attempts",
-          "certificates",
-          "typing_tests",
-        ])
-          yield sql("DELETE FROM " + table + " WHERE owner=?").run(owner);
-        yield sql("DELETE FROM users WHERE id=?").run(owner);
-      });
-      await logout(req, res, db);
-      return send(res, { ok: true, deleted: true });
-    }
-    if (resource === "password" && method === "POST") {
-      limit("auth:" + req.socket.remoteAddress);
-      await updatePassword(req, res, db, user, await body(req, 4096));
-      return send(res, { ok: true });
+      if (typeof data.name !== "string" || data.name.length > 80)
+        fail(400, "Use up to 80 characters for your name.");
+      return send(res, await updateProfile(db, user, data.name.trim()));
     }
     if (resource === "progress" && method === "POST") {
       const { course, lesson } = await body(req);
@@ -378,40 +330,43 @@ export async function handleApi(req, res, next, db) {
       });
       return res.end(Buffer.from(file.data));
     }
-    if (resource === "exams" && exams.has(id)) {
+    if (resource === "exams" && exams.has(id) && method === "POST") {
       const exam = exams.get(id);
-      if (method === "GET") return send(res, publicExam(exam));
-      if (method === "POST") {
-        limit("exam:" + owner, 100);
-        const { choices, fields } = await body(req);
-        if (
-          !Array.isArray(choices) ||
-          choices.length !== 3 ||
-          !Array.isArray(fields) ||
-          fields.length !== exam.keys.length ||
-          ![...fields, ...choices].every(
-            (v) => typeof v === "string" && v.trim() && v.length <= 200,
-          )
+      limit("exam:" + owner, 100);
+      const { choices, fields } = await body(req);
+      if (
+        !Array.isArray(choices) ||
+        choices.length !== 3 ||
+        !Array.isArray(fields) ||
+        fields.length !== exam.keys.length ||
+        ![...fields, ...choices].every(
+          (v) => typeof v === "string" && v.trim() && v.length <= 200,
         )
-          fail(400, "Complete both parts before submitting.");
-        const result = grade(exam, choices, fields),
-          issued = new Date().toISOString();
-        await transaction(function* (statement) {
-          yield statement(
-            "INSERT INTO attempts(owner,course,objective,practical,passed,issued) VALUES(?,?,?,?,?,?)",
-          ).run(
+      )
+        fail(400, "Complete both parts before submitting.");
+      const result = grade(exam, choices, fields),
+        issued = new Date().toISOString();
+      await transaction(function* (statement) {
+        yield statement(
+          "INSERT INTO attempts(owner,course,objective,practical,passed,issued) VALUES(?,?,?,?,?,?)",
+        ).run(
+          owner,
+          id,
+          result.objective,
+          result.practical,
+          Number(result.passed),
+          issued,
+        );
+        if (result.passed)
+          yield* issue(
+            statement,
             owner,
             id,
-            result.objective,
-            result.practical,
-            Number(result.passed),
+            user.name || "EduPath Learner",
             issued,
           );
-          if (user.name && result.passed)
-            yield* issue(statement, owner, id, user.name, issued);
-        });
-        return send(res, result);
-      }
+      });
+      return send(res, result);
     }
     if (resource === "typing") {
       if (method === "GET" && id === "stats") {
@@ -714,30 +669,24 @@ export async function handleApi(req, res, next, db) {
       if (method === "GET") return send(res, await awardList(statement, owner));
       if (method === "POST") {
         await body(req);
-        if (user.name) {
-          const passed = await statement(
-            "SELECT course,min(issued) issued FROM attempts WHERE owner=? AND passed=1 GROUP BY course",
-          ).all(owner);
-          await transaction(function* (statement) {
-            for (const a of passed)
-              yield* issue(statement, owner, a.course, user.name, a.issued);
-          });
-        }
+        const passed = await statement(
+          "SELECT course,min(issued) issued FROM attempts WHERE owner=? AND passed=1 GROUP BY course",
+        ).all(owner);
+        await transaction(function* (statement) {
+          for (const a of passed)
+            yield* issue(
+              statement,
+              owner,
+              a.course,
+              user.name || "EduPath Learner",
+              a.issued,
+            );
+        });
         return send(res, await awardList(statement, owner));
       }
     }
     fail(404, "Page not found.");
   } catch (e) {
-    if (
-      e.code === "23505" ||
-      e.errcode === 2067 ||
-      e.message?.includes("UNIQUE constraint failed: users.")
-    )
-      return send(
-        res,
-        { error: "This email or phone number is already registered." },
-        409,
-      );
     if (!e.status) console.error(e.code || e.name);
     if (!res.headersSent)
       send(

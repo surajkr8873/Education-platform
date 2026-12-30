@@ -9,16 +9,20 @@ function buildSchemaStatements(schemaName) {
   stmts.push(
     `CREATE TABLE IF NOT EXISTS ${q}.users(
       id TEXT PRIMARY KEY,
-      name TEXT NOT NULL,
-      email TEXT NOT NULL UNIQUE,
-      phone TEXT NOT NULL,
-      phone_key TEXT NOT NULL UNIQUE,
-      credential TEXT NOT NULL,
-      provider TEXT DEFAULT 'email',
-      has_password INTEGER DEFAULT 1
+      name TEXT NOT NULL DEFAULT '',
+      email TEXT UNIQUE,
+      phone TEXT DEFAULT '',
+      phone_key TEXT UNIQUE,
+      credential TEXT DEFAULT '',
+      provider TEXT DEFAULT 'open',
+      has_password INTEGER DEFAULT 0
     )`,
-    `ALTER TABLE ${q}.users ADD COLUMN IF NOT EXISTS provider TEXT DEFAULT 'email'`,
-    `ALTER TABLE ${q}.users ADD COLUMN IF NOT EXISTS has_password INTEGER DEFAULT 1`,
+    `ALTER TABLE ${q}.users ADD COLUMN IF NOT EXISTS provider TEXT DEFAULT 'open'`,
+    `ALTER TABLE ${q}.users ADD COLUMN IF NOT EXISTS has_password INTEGER DEFAULT 0`,
+    `ALTER TABLE ${q}.users ALTER COLUMN email DROP NOT NULL`,
+    `ALTER TABLE ${q}.users ALTER COLUMN phone DROP NOT NULL`,
+    `ALTER TABLE ${q}.users ALTER COLUMN phone_key DROP NOT NULL`,
+    `ALTER TABLE ${q}.users ALTER COLUMN credential DROP NOT NULL`,
     `CREATE TABLE IF NOT EXISTS ${q}.sessions(
       token TEXT PRIMARY KEY,
       owner TEXT REFERENCES ${q}.users(id),
