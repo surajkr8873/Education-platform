@@ -45,7 +45,7 @@ export async function request(path, method = "GET", data) {
       message =
         "EduPath API (/api/" +
         path +
-        ") was not found (HTTP 404). On Vercel, set Project Settings → General → Root Directory to empty (./ repo root), clear Build/Output overrides, and redeploy.";
+        ") was not found (HTTP 404). On Vercel, clear Build/Output overrides (keep Framework Preset = Other or Vite) and redeploy so api/edupath.js is built.";
     } else if (res.status >= 500) {
       const fnFailed =
         /FUNCTION_INVOCATION_FAILED|MIDDLEWARE_INVOCATION_FAILED/i.test(
@@ -64,7 +64,7 @@ export async function request(path, method = "GET", data) {
         path +
         ") returned HTML instead of JSON (HTTP " +
         res.status +
-        "). On Vercel, set Root Directory to empty (./ repo root) so api/edupath.mjs serves /api/* routes.";
+        "). On Vercel, confirm api/edupath.js is listed under Deployments → Functions.";
     } else {
       message =
         "Open the running EduPath server to use this feature (HTTP " +

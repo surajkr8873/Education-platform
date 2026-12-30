@@ -29,12 +29,14 @@ function resolvePrivateRoot(isPdf) {
     ? [
         resolve(process.cwd(), "_vercel_private", "notes-pdf"),
         resolve(repoRoot, "_vercel_private", "notes-pdf"),
+        resolve(repoRoot, "EduPath", "frontend", "_vercel_private", "notes-pdf"),
         resolve(process.cwd(), "assets"),
         resolve(repoRoot, "assets"),
       ]
     : [
         resolve(process.cwd(), "_vercel_private", "private"),
         resolve(repoRoot, "_vercel_private", "private"),
+        resolve(repoRoot, "EduPath", "frontend", "_vercel_private", "private"),
         resolve(process.cwd(), "EduPath", "frontend", "dist", "private"),
         resolve(repoRoot, "EduPath", "frontend", "dist", "private"),
       ];

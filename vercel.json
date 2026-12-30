@@ -1,10 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
   "buildCommand": "npm run build:vercel",
   "outputDirectory": "dist-vercel",
   "functions": {
-    "api/edupath.mjs": {
+    "api/edupath.js": {
       "includeFiles": "_vercel_private/**"
     }
   },
@@ -42,7 +41,7 @@
       "destination": "/api/edupath?file=private/:path*"
     },
     {
-      "source": "/:path((?!api/|assets/|notes-pdf/|private/).*)",
+      "source": "/((?!api/|assets/|notes-pdf/|private/).*)",
       "destination": "/index.html"
     }
   ]

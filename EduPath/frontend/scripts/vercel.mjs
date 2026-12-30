@@ -13,7 +13,10 @@ const publicOutputs = [
   join(repoRoot, "dist-vercel"),
   join(frontendRoot, "dist-vercel"),
 ];
-const privateBundle = join(repoRoot, "_vercel_private");
+const privateBundles = [
+  join(repoRoot, "_vercel_private"),
+  join(frontendRoot, "_vercel_private"),
+];
 
 for (const output of publicOutputs) {
   await rm(output, { force: true, recursive: true });
@@ -25,21 +28,22 @@ for (const output of publicOutputs) {
   }
 }
 
-await rm(privateBundle, { force: true, recursive: true });
-await mkdir(privateBundle, { recursive: true });
-
 const privateChunksSrc = join(frontendRoot, "dist", "private");
-if (existsSync(privateChunksSrc)) {
-  await cp(privateChunksSrc, join(privateBundle, "private"), {
-    recursive: true,
-  });
-}
-
 const notesPdfSrc = existsSync(join(frontendRoot, "dist", "notes-pdf"))
   ? join(frontendRoot, "dist", "notes-pdf")
   : join(repoRoot, "assets");
-if (existsSync(notesPdfSrc)) {
-  await cp(notesPdfSrc, join(privateBundle, "notes-pdf"), {
-    recursive: true,
-  });
+
+for (const privateBundle of privateBundles) {
+  await rm(privateBundle, { force: true, recursive: true });
+  await mkdir(privateBundle, { recursive: true });
+  if (existsSync(privateChunksSrc)) {
+    await cp(privateChunksSrc, join(privateBundle, "private"), {
+      recursive: true,
+    });
+  }
+  if (existsSync(notesPdfSrc)) {
+    await cp(notesPdfSrc, join(privateBundle, "notes-pdf"), {
+      recursive: true,
+    });
+  }
 }

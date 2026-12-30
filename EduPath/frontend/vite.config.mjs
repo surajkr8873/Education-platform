@@ -108,19 +108,23 @@ function studyNotePdfsPlugin() {
           }
         }
       }
-      const privateBundle = resolve(repoRoot, "_vercel_private");
-      await rm(privateBundle, { force: true, recursive: true });
-      await mkdir(privateBundle, { recursive: true });
       const privSrc = resolve(resolvedOutDir, "private");
-      if (existsSync(privSrc)) {
-        await cp(privSrc, resolve(privateBundle, "private"), {
-          recursive: true,
-        });
-      }
-      if (existsSync(notesOut)) {
-        await cp(notesOut, resolve(privateBundle, "notes-pdf"), {
-          recursive: true,
-        });
+      for (const privateBundle of [
+        resolve(repoRoot, "_vercel_private"),
+        resolve(frontendDir, "_vercel_private"),
+      ]) {
+        await rm(privateBundle, { force: true, recursive: true });
+        await mkdir(privateBundle, { recursive: true });
+        if (existsSync(privSrc)) {
+          await cp(privSrc, resolve(privateBundle, "private"), {
+            recursive: true,
+          });
+        }
+        if (existsSync(notesOut)) {
+          await cp(notesOut, resolve(privateBundle, "notes-pdf"), {
+            recursive: true,
+          });
+        }
       }
     },
   };
