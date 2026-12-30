@@ -126,6 +126,23 @@ export default async function handler(req, res) {
   const endpoint =
     endpointParam || (pathEndpoint !== "edupath" ? pathEndpoint : "");
 
+  if (req.method === "GET" && !file && (!endpoint || endpoint === "health")) {
+    const privateDir = resolvePrivateRoot(false);
+    const pdfDir = resolvePrivateRoot(true);
+    res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+    res.end(
+      JSON.stringify({
+        ok: true,
+        runtime: "vercel",
+        node: process.version,
+        databaseConfigured: Boolean(resolveConnectionString()),
+        privateChunksReady: existsSync(privateDir),
+        pdfNotesReady: existsSync(pdfDir),
+      }),
+    );
+    return;
+  }
+
   if (!sessionKey(req) && (file || endpoint === "session"))
     return error(res, 401, "Log in to access EduPath.");
 
@@ -186,8 +203,38 @@ export default async function handler(req, res) {
     await handleApi(request, res, () => error(res, 404, "Not found."), db);
   } catch (err) {
     if (err?.code === "ENOENT") return error(res, 404, "File not found.");
-    console.error("EduPath Vercel request failed:", err?.code || err?.message || err);
-    if (!res.headersSent)
-      error(res, 503, "EduPath is temporarily unavailable. Please try again.");
+    const code = String(err?.code || "");
+    console.error(
+      "EduPath Vercel request failed:",
+      code || err?.message || err,
+    );
+    if (!res.headersSent) {
+      if (
+        [
+          "ECONNREFUSED",
+          "ENOTFOUND",
+          "ETIMEDOUT",
+          "ECONNRESET",
+          "28P01",
+          "28000",
+          "3D000",
+          "SELF_SIGNED_CERT_IN_CHAIN",
+          "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+          "DEPTH_ZERO_SELF_SIGNED_CERT",
+        ].includes(code)
+      ) {
+        error(
+          res,
+          503,
+          `Could not connect to PostgreSQL (${code}). Verify DATABASE_URL in Vercel Environment Variables.`,
+        );
+      } else {
+        error(
+          res,
+          503,
+          "EduPath is temporarily unavailable. Please try again.",
+        );
+      }
+    }
   }
 }

@@ -9,7 +9,7 @@ import {
   updateProfile,
   fail,
 } from "./auth.mjs";
-import QRCode from "./vendor/QRCode/index.js";
+import QRCode from "./vendor/QRCode/index.mjs";
 import { exams, publicExam, grade } from "./assessments.mjs";
 
 const textValue = (s, max, title) => {
@@ -138,6 +138,9 @@ export async function handleApi(req, res, next, db) {
     )
       fail(403, "Please submit this form from EduPath.");
     const [, , resource, id, action] = path.split("/");
+    if (method === "GET" && path === "/api/health") {
+      return send(res, { ok: true, service: "edupath" });
+    }
     if (method === "POST" && path === "/api/logout") {
       await body(req);
       await logout(req, res, db);

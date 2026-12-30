@@ -16,11 +16,11 @@
 // Modified to work in node for this project (and some refactoring)
 //---------------------------------------------------------------------
 
-var QR8bitByte = require('./QR8bitByte');
-var QRUtil = require('./QRUtil');
-var QRPolynomial = require('./QRPolynomial');
-var QRRSBlock = require('./QRRSBlock');
-var QRBitBuffer = require('./QRBitBuffer');
+import QR8bitByte from "./QR8bitByte.mjs";
+import QRUtil from "./QRUtil.mjs";
+import QRPolynomial from "./QRPolynomial.mjs";
+import QRRSBlock from "./QRRSBlock.mjs";
+import QRBitBuffer from "./QRBitBuffer.mjs";
 
 function QRCode(typeNumber, errorCorrectLevel) {
 	this.typeNumber = typeNumber;
@@ -459,4 +459,4 @@ QRCode.createBytes = function(buffer, rsBlocks) {
 
 };
 
-module.exports = QRCode;
+export default  QRCode;

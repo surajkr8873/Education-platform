@@ -32,11 +32,52 @@ export async function request(path, method = "GET", data) {
       "Could not reach the server. Check your connection and try again.",
     );
   }
-  if (!res.headers.get("Content-Type")?.includes("application/json"))
-    throw Object.assign(
-      Error("Open the running EduPath server to use this feature."),
-      { staticHost: true },
-    );
+  const contentType = res.headers.get("Content-Type") || "";
+  if (!contentType.includes("application/json")) {
+    let snippet = "";
+    try {
+      snippet = (await res.text()).slice(0, 240);
+    } catch {
+      /* Ignore unreadable response body */
+    }
+    let message;
+    if (res.status === 404) {
+      message =
+        "EduPath API (/api/" +
+        path +
+        ") was not found (HTTP 404). On Vercel, set Project Settings → General → Root Directory to empty (./ repo root), clear Build/Output overrides, and redeploy.";
+    } else if (res.status >= 500) {
+      const fnFailed =
+        /FUNCTION_INVOCATION_FAILED|MIDDLEWARE_INVOCATION_FAILED/i.test(
+          snippet,
+        );
+      message =
+        "EduPath server error on /api/" +
+        path +
+        " (HTTP " +
+        res.status +
+        (fnFailed ? " — FUNCTION_INVOCATION_FAILED" : "") +
+        "). Check Vercel → Deployments → Logs/Functions for details.";
+    } else if (/<!doctype|<html/i.test(snippet)) {
+      message =
+        "EduPath API (/api/" +
+        path +
+        ") returned HTML instead of JSON (HTTP " +
+        res.status +
+        "). On Vercel, set Root Directory to empty (./ repo root) so api/edupath.mjs serves /api/* routes.";
+    } else {
+      message =
+        "Open the running EduPath server to use this feature (HTTP " +
+        res.status +
+        " from /api/" +
+        path +
+        ").";
+    }
+    throw Object.assign(Error(message), {
+      staticHost: true,
+      status: res.status,
+    });
+  }
   const result = await res.json();
   if (res.status === 401 && activeOwner && path !== "session")
     window.dispatchEvent(new Event(sessionEvent));
@@ -163,7 +204,7 @@ export function SessionProvider({ children }) {
     } catch (err) {
       if (current !== version.current) return;
       install(null);
-      if (err.status !== 401) {
+      if (err.staticHost || err.status !== 401) {
         setMode("error");
         setIssue(err.message);
       }
@@ -269,8 +310,23 @@ export function SessionProvider({ children }) {
     >
       {issue ? (
         <main className="entry-status" role="alert">
-          <p>{issue}</p>
-          <button onClick={refresh}>Try again</button>
+          <div className="entry-status-card">
+            <h1>EduPath server unavailable</h1>
+            <p>{issue}</p>
+            <div className="entry-status-actions">
+              <button type="button" onClick={refresh}>
+                Try again
+              </button>
+              <a
+                className="entry-status-link"
+                href="/api/health"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Check /api/health
+              </a>
+            </div>
+          </div>
         </main>
       ) : (
         children

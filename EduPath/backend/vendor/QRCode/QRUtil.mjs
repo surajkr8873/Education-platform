@@ -1,7 +1,7 @@
-var QRMode = require('./QRMode');
-var QRPolynomial = require('./QRPolynomial');
-var QRMath = require('./QRMath');
-var QRMaskPattern = require('./QRMaskPattern');
+import QRMode from "./QRMode.mjs";
+import QRPolynomial from "./QRPolynomial.mjs";
+import QRMath from "./QRMath.mjs";
+import QRMaskPattern from "./QRMaskPattern.mjs";
 
 var QRUtil = {
 
@@ -269,4 +269,4 @@ var QRUtil = {
 
 };
 
-module.exports = QRUtil;
+export default  QRUtil;
