@@ -1,6 +1,6 @@
 import { defineConfig } from "vite";
 import { createReadStream, existsSync, statSync } from "node:fs";
-import { copyFile, mkdir, readdir } from "node:fs/promises";
+import { copyFile, cp, mkdir, readdir, rm } from "node:fs/promises";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { manualChunks } from "./scripts/chunks.mjs";
@@ -79,17 +79,49 @@ function createNotesPdfMiddleware(baseDirs) {
 
 function studyNotePdfsPlugin() {
   let resolvedOutDir = resolve(frontendDir, "dist");
+  let buildMode = "production";
   return {
     name: "study-note-pdfs",
     apply: "build",
     configResolved(config) {
+      buildMode = config.mode || "production";
       resolvedOutDir = resolve(
         config.root || frontendDir,
         config.build?.outDir || "dist",
       );
     },
     async closeBundle() {
-      await copyPdfTree(rootAssetsDir, resolve(resolvedOutDir, "notes-pdf"));
+      const notesOut = resolve(resolvedOutDir, "notes-pdf");
+      await copyPdfTree(rootAssetsDir, notesOut);
+      if (buildMode === "cloudflare") return;
+      const repoRoot = resolve(frontendDir, "../..");
+      for (const publicOut of [
+        resolve(repoRoot, "dist-vercel"),
+        resolve(frontendDir, "dist-vercel"),
+      ]) {
+        await rm(publicOut, { force: true, recursive: true });
+        await mkdir(publicOut, { recursive: true });
+        for (const entry of ["index.html", "assets"]) {
+          const src = resolve(resolvedOutDir, entry);
+          if (existsSync(src)) {
+            await cp(src, resolve(publicOut, entry), { recursive: true });
+          }
+        }
+      }
+      const privateBundle = resolve(repoRoot, "_vercel_private");
+      await rm(privateBundle, { force: true, recursive: true });
+      await mkdir(privateBundle, { recursive: true });
+      const privSrc = resolve(resolvedOutDir, "private");
+      if (existsSync(privSrc)) {
+        await cp(privSrc, resolve(privateBundle, "private"), {
+          recursive: true,
+        });
+      }
+      if (existsSync(notesOut)) {
+        await cp(notesOut, resolve(privateBundle, "notes-pdf"), {
+          recursive: true,
+        });
+      }
     },
   };
 }
