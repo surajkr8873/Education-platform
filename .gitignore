@@ -12,4 +12,4 @@ EduPath/backend/data/
 
 dist-vercel/
 .vercel/
-api/_bundle/
+_vercel_private/

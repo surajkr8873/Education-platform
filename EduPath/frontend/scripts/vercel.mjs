@@ -4,11 +4,12 @@ import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 
 // Only the login shell and shared assets are public on Vercel.
-// Protected chunks and study PDFs are staged in api/_bundle/ for api/edupath.mjs.
+// Protected chunks and study PDFs are staged outside api/ in _vercel_private/
+// so Vercel bundles them via includeFiles without treating them as functions.
 const frontendRoot = fileURLToPath(new URL("../", import.meta.url));
 const repoRoot = fileURLToPath(new URL("../../../", import.meta.url));
 const publicOutput = join(frontendRoot, "dist-vercel");
-const privateBundle = join(repoRoot, "api", "_bundle");
+const privateBundle = join(repoRoot, "_vercel_private");
 
 await rm(publicOutput, { force: true, recursive: true });
 await mkdir(publicOutput, { recursive: true });

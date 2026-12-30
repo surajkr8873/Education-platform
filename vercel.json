@@ -5,7 +5,7 @@
   "outputDirectory": "EduPath/frontend/dist-vercel",
   "functions": {
     "api/edupath.mjs": {
-      "includeFiles": "api/_bundle/**"
+      "includeFiles": "_vercel_private/**"
     }
   },
   "headers": [
@@ -30,8 +30,8 @@
   ],
   "rewrites": [
     {
-      "source": "/api/((?!edupath(?:$|/)).*)",
-      "destination": "/api/edupath?endpoint=$1"
+      "source": "/api/:path((?!edupath).*)",
+      "destination": "/api/edupath?endpoint=:path"
     },
     {
       "source": "/notes-pdf/:path*",
@@ -42,7 +42,7 @@
       "destination": "/api/edupath?file=private/:path*"
     },
     {
-      "source": "/((?!api/|assets/|notes-pdf/|private/).*)",
+      "source": "/:path((?!api/|assets/|notes-pdf/|private/).*)",
       "destination": "/index.html"
     }
   ]

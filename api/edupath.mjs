@@ -7,7 +7,6 @@ import { handleApi } from "../EduPath/backend/api.mjs";
 import { currentUser, sessionKey } from "../EduPath/backend/auth.mjs";
 import { createPostgres } from "../EduPath/backend/postgres.mjs";
 
-const apiDir = fileURLToPath(new URL(".", import.meta.url));
 const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 
 let db;
@@ -28,15 +27,14 @@ function safeDecode(value) {
 function resolvePrivateRoot(isPdf) {
   const candidates = isPdf
     ? [
-        resolve(apiDir, "_bundle", "notes-pdf"),
-        resolve(process.cwd(), "api", "_bundle", "notes-pdf"),
+        resolve(process.cwd(), "_vercel_private", "notes-pdf"),
+        resolve(repoRoot, "_vercel_private", "notes-pdf"),
         resolve(process.cwd(), "assets"),
         resolve(repoRoot, "assets"),
-        resolve(process.cwd(), "EduPath", "frontend", "public", "notes-pdf"),
       ]
     : [
-        resolve(apiDir, "_bundle", "private"),
-        resolve(process.cwd(), "api", "_bundle", "private"),
+        resolve(process.cwd(), "_vercel_private", "private"),
+        resolve(repoRoot, "_vercel_private", "private"),
         resolve(process.cwd(), "EduPath", "frontend", "dist", "private"),
         resolve(repoRoot, "EduPath", "frontend", "dist", "private"),
       ];

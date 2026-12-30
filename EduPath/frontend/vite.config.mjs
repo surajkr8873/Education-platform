@@ -11,13 +11,6 @@ const nodeApiModuleUrl = new URL("../backend/node-api.mjs", import.meta.url)
 const rootAssetsDir = resolve(
   fileURLToPath(new URL("../../assets", import.meta.url)),
 );
-const localPublicNotesDir = resolve(frontendDir, "public/notes-pdf");
-
-function resolveNotesSourceDir() {
-  if (existsSync(rootAssetsDir)) return rootAssetsDir;
-  if (existsSync(localPublicNotesDir)) return localPublicNotesDir;
-  return rootAssetsDir;
-}
 
 async function copyPdfTree(srcDir, destDir) {
   if (!existsSync(srcDir)) return 0;
@@ -96,8 +89,7 @@ function studyNotePdfsPlugin() {
       );
     },
     async closeBundle() {
-      const srcDir = resolveNotesSourceDir();
-      await copyPdfTree(srcDir, resolve(resolvedOutDir, "notes-pdf"));
+      await copyPdfTree(rootAssetsDir, resolve(resolvedOutDir, "notes-pdf"));
     },
   };
 }
@@ -140,9 +132,7 @@ export default defineConfig({
         );
         server.middlewares.use(api);
         server.middlewares.use(guardAssets(sqlite, true));
-        server.middlewares.use(
-          createNotesPdfMiddleware([rootAssetsDir, localPublicNotesDir]),
-        );
+        server.middlewares.use(createNotesPdfMiddleware([rootAssetsDir]));
         server.watcher.add(
           fileURLToPath(new URL("../backend/", import.meta.url)),
         );
@@ -165,7 +155,6 @@ export default defineConfig({
           createNotesPdfMiddleware([
             resolve(frontendDir, "dist/notes-pdf"),
             rootAssetsDir,
-            localPublicNotesDir,
           ]),
         );
       },
