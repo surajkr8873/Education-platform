@@ -40,6 +40,7 @@ import {
   gradeExamAttempt,
 } from "./examCatalog";
 import CertificateArt from "./CertificateArt";
+import edupathLogo from "../assets/edupath-logo.png";
 import {
   loadEarnedCertificates,
   quizRouteForCertificate,
@@ -949,7 +950,7 @@ function Certificate({ record, verified = false }) {
   return (
     <article className="certificate">
       <div className="cert-brand">
-        <BookOpen size={23} /> EduPath{" "}
+        <img src={edupathLogo} alt="" className="cert-inline-logo" /> EduPath{" "}
         <span>
           <ShieldCheck size={16} />
           {verified ? "Verified record" : "Course credential"}

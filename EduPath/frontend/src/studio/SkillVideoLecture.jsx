@@ -583,6 +583,721 @@ export const DEFAULT_SKILL_VIDEOS = {
     "https://youtube.com/playlist?list=PLriuNQ2Ay5VWU_Y54CYivds7YUeZ6Q7lW&si=j5rTXKGw6sCI-d2Y",
     "Cyber Laws & Ethics — Full Video Playlist",
   ),
+
+  // === 08. ARTIFICIAL INTELLIGENCE & MACHINE LEARNING (Hindi) ===
+  "ai-fundamentals": ytPlaylist(
+    "PLxCzCOWd7aiHGhOHV-nwb0HR5US5GFKFI",
+    "https://www.youtube.com/playlist?list=PLxCzCOWd7aiHGhOHV-nwb0HR5US5GFKFI",
+    "AI Fundamentals — Complete Artificial Intelligence Playlist (Hindi)",
+  ),
+  "python-for-ai": ytPlaylist(
+    "PLKnIA16_Rmvb1RYR-iTA_hzckhdONtSW4",
+    "https://www.youtube.com/playlist?list=PLKnIA16_Rmvb1RYR-iTA_hzckhdONtSW4",
+    "Python for AI — 100 Days of Python Programming Playlist (Hindi)",
+  ),
+  "mathematics-for-ai": ytPlaylist(
+    "PLKnIA16_RmvbYFaaeLY28cWeqV-3vADST",
+    "https://www.youtube.com/playlist?list=PLKnIA16_RmvbYFaaeLY28cWeqV-3vADST",
+    "Mathematics for AI — Maths for Machine Learning Playlist (Hindi)",
+  ),
+  "numpy-and-pandas": {
+    type: "youtube-series",
+    title: "NumPy & Pandas — 2-Part Complete Course (Hindi)",
+    watchUrl: "https://youtu.be/x7ULDYs4X84",
+    videos: [
+      {
+        id: "x7ULDYs4X84",
+        dur: "2:24:04",
+        title: "Part 1: Complete NumPy Course in Hindi (Chai aur Code)",
+      },
+      {
+        id: "kQQaO5Cm5AI",
+        dur: "3:33:05",
+        title: "Part 2: Complete Python Pandas Course in Hindi (WsCube Tech)",
+      },
+    ],
+  },
+  "machine-learning": ytPlaylist(
+    "PLKnIA16_Rmvbr7zKYQuBfsVkjoLcJgxHH",
+    "https://www.youtube.com/playlist?list=PLKnIA16_Rmvbr7zKYQuBfsVkjoLcJgxHH",
+    "Machine Learning — 100 Days of Machine Learning Playlist (Hindi)",
+  ),
+  "deep-learning": ytPlaylist(
+    "PLKnIA16_RmvYuZauWaPlRTC54KxSNLtNn",
+    "https://www.youtube.com/playlist?list=PLKnIA16_RmvYuZauWaPlRTC54KxSNLtNn",
+    "Deep Learning — 100 Days of Deep Learning Playlist (Hindi)",
+  ),
+  "neural-networks": ytPlaylist(
+    "PLxCzCOWd7aiHQ9Qyo70JCTkTxczPnVC6s",
+    "https://www.youtube.com/playlist?list=PLxCzCOWd7aiHQ9Qyo70JCTkTxczPnVC6s",
+    "Neural Networks — ANN, CNN, RNN & Transformers Playlist (Hindi)",
+  ),
+  "computer-vision": ytPlaylist(
+    "PLfP3JxW-T70G5FB9vcmT6T3xnmvFvqV7w",
+    "https://www.youtube.com/playlist?list=PLfP3JxW-T70G5FB9vcmT6T3xnmvFvqV7w",
+    "Computer Vision — OpenCV with Python Full Playlist (Hindi)",
+  ),
+  "natural-language-processing": ytPlaylist(
+    "PLKnIA16_RmvZo7fp5kkIth6nRTeQQsjfX",
+    "https://www.youtube.com/playlist?list=PLKnIA16_RmvZo7fp5kkIth6nRTeQQsjfX",
+    "Natural Language Processing (NLP) — Full Video Playlist (Hindi)",
+  ),
+  "generative-ai": ytPlaylist(
+    "PLKnIA16_RmvaTbihpo4MtzVm4XOQa0ER0",
+    "https://www.youtube.com/playlist?list=PLKnIA16_RmvaTbihpo4MtzVm4XOQa0ER0",
+    "Generative AI — Complete GenAI using LangChain Playlist (Hindi)",
+  ),
+  "prompt-engineering": ytPlaylist(
+    "PLyz4Eb45WBQ02Md7BiIO1sUsKTs8GcWKS",
+    "https://www.youtube.com/playlist?list=PLyz4Eb45WBQ02Md7BiIO1sUsKTs8GcWKS",
+    "Prompt Engineering — Beginner to Master Full Playlist (Hindi)",
+  ),
+  "large-language-models": ytPlaylist(
+    "PLzjZaW71kMwS2MrPcY22-oZxHjrpi6yEZ",
+    "https://www.youtube.com/playlist?list=PLzjZaW71kMwS2MrPcY22-oZxHjrpi6yEZ",
+    "Large Language Models (LLMs) — Complete LLM Bootcamp Playlist (Hindi)",
+  ),
+  rag: ytPlaylist(
+    "PLKnIA16_Rmva0dRLWEHLznSHKbFD_RJfX",
+    "https://www.youtube.com/playlist?list=PLKnIA16_Rmva0dRLWEHLznSHKbFD_RJfX",
+    "RAG (Retrieval-Augmented Generation) — Full Video Playlist (Hindi)",
+  ),
+  "agentic-ai": ytPlaylist(
+    "PLKnIA16_RmvYsvB8qkUQuJmJNuiCUJFPL",
+    "https://www.youtube.com/playlist?list=PLKnIA16_RmvYsvB8qkUQuJmJNuiCUJFPL",
+    "Agentic AI — Agentic AI using LangGraph Playlist (Hindi)",
+  ),
+  "ai-automation": ytVideo(
+    "2BuGehPaSBY",
+    "https://youtu.be/2BuGehPaSBY",
+    "AI Automation — n8n & AI Automations Full Course (Hindi)",
+  ),
+  "ai-application-development": ytPlaylist(
+    "PLTDARY42LDV567lWN_5BtoVGjMFKbthGu",
+    "https://www.youtube.com/playlist?list=PLTDARY42LDV567lWN_5BtoVGjMFKbthGu",
+    "AI Application Development — End-to-End GenAI & AI Apps Playlist (Hindi)",
+  ),
+
+  // === 09. DATA SCIENCE & DATA ANALYTICS (Hindi) ===
+  "advanced-excel": ytPlaylist(
+    "PLHq_wPEVVWy0WMtrqkOENk-XeuKgu5A2q",
+    "https://www.youtube.com/playlist?list=PLHq_wPEVVWy0WMtrqkOENk-XeuKgu5A2q",
+    "Advanced Excel — Complete Course Playlist (UPCISS, Hindi)",
+  ),
+  "statistics-and-probability": ytPlaylist(
+    "PLTDARY42LDV6YHSRo669_uDDGmUEmQnDJ",
+    "https://www.youtube.com/playlist?list=PLTDARY42LDV6YHSRo669_uDDGmUEmQnDJ",
+    "Statistics & Probability — Stats for Data Science Playlist (Hindi)",
+  ),
+  "python-for-data-analysis": ytVideo(
+    "S-ThqsqjIb4",
+    "https://youtu.be/S-ThqsqjIb4",
+    "Python for Data Analysis — Complete 4-Hour Course with Project (Hindi)",
+  ),
+  sql: ytPlaylist(
+    "PLdOKnrf8EcP17p05q13WXbHO5Z_JfXNpw",
+    "https://www.youtube.com/playlist?list=PLdOKnrf8EcP17p05q13WXbHO5Z_JfXNpw",
+    "SQL — Complete SQL Tutorial Playlist (Rishabh Mishra, Hindi)",
+  ),
+  numpy: ytPlaylist(
+    "PLjVLYmrlmjGfgBKkIFBkMNGG7qyRfo00W",
+    "https://www.youtube.com/playlist?list=PLjVLYmrlmjGfgBKkIFBkMNGG7qyRfo00W",
+    "NumPy — Beginner to Advanced Complete Playlist (WsCube Tech, Hindi)",
+  ),
+  pandas: ytPlaylist(
+    "PLjVLYmrlmjGdEE2jFpL71LsVH5QjDP5s4",
+    "https://www.youtube.com/playlist?list=PLjVLYmrlmjGdEE2jFpL71LsVH5QjDP5s4",
+    "Pandas — Complete Python Pandas Playlist (WsCube Tech, Hindi)",
+  ),
+  matplotlib: ytPlaylist(
+    "PLjVLYmrlmjGcC0B_FP3bkJ-JIPkV5GuZR",
+    "https://www.youtube.com/playlist?list=PLjVLYmrlmjGcC0B_FP3bkJ-JIPkV5GuZR",
+    "Matplotlib — Beginner to Advanced Complete Playlist (WsCube Tech, Hindi)",
+  ),
+  "power-bi": ytVideo(
+    "bQ-HTp-tx40",
+    "https://youtu.be/bQ-HTp-tx40",
+    "Power BI — Full 6-Hour Course with Project (WsCube Tech, Hindi)",
+  ),
+  tableau: ytVideo(
+    "GbszEsOY3wo",
+    "https://youtu.be/GbszEsOY3wo",
+    "Tableau — Full 3-Hour Course with Project (WsCube Tech, Hindi)",
+  ),
+  "data-cleaning": ytPlaylist(
+    "PLfP3JxW-T70Gfc0dTOzV55Na6wX9sv3SK",
+    "https://www.youtube.com/playlist?list=PLfP3JxW-T70Gfc0dTOzV55Na6wX9sv3SK",
+    "Data Cleaning & Preprocessing — Complete Playlist (Hindi)",
+  ),
+  "data-visualization": ytPlaylist(
+    "PLjVLYmrlmjGfhqSO3rF4n02rrj9w2Ch2C",
+    "https://www.youtube.com/playlist?list=PLjVLYmrlmjGfhqSO3rF4n02rrj9w2Ch2C",
+    "Data Visualization — Seaborn & Python Visuals Playlist (WsCube Tech, Hindi)",
+  ),
+  "business-analytics": ytPlaylist(
+    "PLxgZQoSe9cg3pCpQaRr2q8crUcvIvwoNi",
+    "https://www.youtube.com/playlist?list=PLxgZQoSe9cg3pCpQaRr2q8crUcvIvwoNi",
+    "Business Analytics — Complete Course Playlist (College Wallah, Hindi)",
+  ),
+  "data-engineering": ytPlaylist(
+    "PLTsNSGeIpGnFiErPovNizG_2IP2RvrgnK",
+    "https://www.youtube.com/playlist?list=PLTsNSGeIpGnFiErPovNizG_2IP2RvrgnK",
+    "Data Engineering — Complete Apache Spark & PySpark Playlist (Hindi)",
+  ),
+
+  // === 10. DATABASE MANAGEMENT (Hindi) ===
+  // (sql is shared with Section 09 above: PLdOKnrf8EcP17p05q13WXbHO5Z_JfXNpw)
+  "dbms-fundamentals": ytPlaylist(
+    "PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y",
+    "https://www.youtube.com/playlist?list=PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y",
+    "DBMS Fundamentals — Complete DBMS Playlist (Gate Smashers, Hindi)",
+  ),
+  rdbms: ytPlaylist(
+    "PLmXKhU9FNesR1rSES7oLdJaNFgmuj0SYV",
+    "https://www.youtube.com/playlist?list=PLmXKhU9FNesR1rSES7oLdJaNFgmuj0SYV",
+    "RDBMS — Complete Relational DBMS Playlist (KnowledgeGATE, Hindi)",
+  ),
+  mysql: ytPlaylist(
+    "PLjVLYmrlmjGeyCPgdHL2vWmEGKxcpsC0E",
+    "https://www.youtube.com/playlist?list=PLjVLYmrlmjGeyCPgdHL2vWmEGKxcpsC0E",
+    "MySQL — Full Free Course Playlist (WsCube Tech, Hindi)",
+  ),
+  postgresql: ytPlaylist(
+    "PLEtkoO2np9sx8zFYSL74633wZORnpTWY0",
+    "https://www.youtube.com/playlist?list=PLEtkoO2np9sx8zFYSL74633wZORnpTWY0",
+    "PostgreSQL — Complete PostgreSQL Tutorial Playlist (Hindi)",
+  ),
+  mongodb: ytPlaylist(
+    "PLA3GkZPtsafZydhN4nP0h7hw7PQuLsBv1",
+    "https://www.youtube.com/playlist?list=PLA3GkZPtsafZydhN4nP0h7hw7PQuLsBv1",
+    "MongoDB — Complete MongoDB Course Playlist (Engineering Digest, Hindi)",
+  ),
+  sqlite: ytVideo(
+    "cfAadV5K1vE",
+    "https://youtu.be/cfAadV5K1vE",
+    "SQLite — Complete Command-Line SQLite Tutorial (90 Mins, Hindi)",
+  ),
+  redis: ytVideo(
+    "Vx2zPMPvmug",
+    "https://youtu.be/Vx2zPMPvmug",
+    "Redis — Complete Redis Crash Course (Piyush Garg, Hindi)",
+  ),
+  firebase: ytPlaylist(
+    "PLinedj3B30sCw8Qjrct1DRglx4hWQx83C",
+    "https://www.youtube.com/playlist?list=PLinedj3B30sCw8Qjrct1DRglx4hWQx83C",
+    "Firebase — Complete Firebase Course Playlist (Piyush Garg, Hindi)",
+  ),
+  supabase: ytVideo(
+    "reHur-sTl3Y",
+    "https://youtu.be/reHur-sTl3Y",
+    "Supabase — Beginner to Advanced Crash Course (3.5 Hours, Hindi)",
+  ),
+  "database-design": ytPlaylist(
+    "PL3R9-um41JsxPg4WAPeEZgH6oAk2oti0Q",
+    "https://www.youtube.com/playlist?list=PL3R9-um41JsxPg4WAPeEZgH6oAk2oti0Q",
+    "Database Design — Complete ER Model & Schema Design Playlist (Hindi)",
+  ),
+  "database-security": ytPlaylist(
+    "PL9BcbreDwbjGlZ-Dp4ggqeIop15RlPEQY",
+    "https://www.youtube.com/playlist?list=PL9BcbreDwbjGlZ-Dp4ggqeIop15RlPEQY",
+    "Database Security — SQL Injection & DB Protection Playlist (Hindi)",
+  ),
+
+  // === 11. CLOUD COMPUTING & DEVOPS (Hindi) ===
+  "cloud-computing-fundamentals": ytPlaylist(
+    "PLxCzCOWd7aiHRHVUtR-O52MsrdUSrzuy4",
+    "https://www.youtube.com/playlist?list=PLxCzCOWd7aiHRHVUtR-O52MsrdUSrzuy4",
+    "Cloud Computing Fundamentals — Complete Course Playlist (Gate Smashers, Hindi)",
+  ),
+  "linux-administration": ytPlaylist(
+    "PLlfy9GnSVerSpMjLEJKoFPTnDK8xPYtmb",
+    "https://www.youtube.com/playlist?list=PLlfy9GnSVerSpMjLEJKoFPTnDK8xPYtmb",
+    "Linux Administration — Linux for DevOps Full Playlist (TrainWithShubham, Hindi)",
+  ),
+  "git-and-github": ytVideo(
+    "q8EevlEpQ2A",
+    "https://youtu.be/q8EevlEpQ2A",
+    "Git & GitHub — Complete Course in Hindi (Chai aur Code)",
+  ),
+  aws: ytVideo(
+    "N4sJj-SxX00",
+    "https://youtu.be/N4sJj-SxX00",
+    "AWS — Complete 10-Hour AWS Course for Beginners (M Prashant, Hindi)",
+  ),
+  "microsoft-azure": ytVideo(
+    "M1erI5a2wxQ",
+    "https://youtu.be/M1erI5a2wxQ",
+    "Microsoft Azure — Complete 8-Hour Azure Course (M Prashant, Hindi)",
+  ),
+  "google-cloud-platform": ytPlaylist(
+    "PLwb-G1b2TkYHm-WTKs3WDREJU-IheGxMV",
+    "https://www.youtube.com/playlist?list=PLwb-G1b2TkYHm-WTKs3WDREJU-IheGxMV",
+    "Google Cloud Platform (GCP) — Complete Course Playlist (Hindi)",
+  ),
+  docker: ytVideo(
+    "exmSJpJvIPs",
+    "https://youtu.be/exmSJpJvIPs",
+    "Docker — Complete One-Shot Course (Apna College, Hindi)",
+  ),
+  kubernetes: ytVideo(
+    "W04brGNgxN4",
+    "https://youtu.be/W04brGNgxN4",
+    "Kubernetes — Complete 11-Hour Course with 3 Projects (TrainWithShubham, Hindi)",
+  ),
+  jenkins: ytPlaylist(
+    "PL5OhSdfH4uDufuTJsIfjCy6_Qxa86ubhW",
+    "https://www.youtube.com/playlist?list=PL5OhSdfH4uDufuTJsIfjCy6_Qxa86ubhW",
+    "Jenkins — Complete Jenkins CI/CD Course Playlist (The Techzeen, Hindi)",
+  ),
+  "ci-cd-pipelines": ytVideo(
+    "oQQNG9Vj3Q0",
+    "https://youtu.be/oQQNG9Vj3Q0",
+    "CI/CD Pipelines — GitHub Actions Full Course from Scratch (Hindi)",
+  ),
+  terraform: ytPlaylist(
+    "PLBGx66SQNZ8b9BSratoxD6F1d4llBn-0W",
+    "https://www.youtube.com/playlist?list=PLBGx66SQNZ8b9BSratoxD6F1d4llBn-0W",
+    "Terraform — Complete Infrastructure as Code Playlist (Technical Guftgu, Hindi)",
+  ),
+  "server-management": ytPlaylist(
+    "PL9LY4jTSNS20-4utxafRl3E7RTPNsc8sg",
+    "https://www.youtube.com/playlist?list=PL9LY4jTSNS20-4utxafRl3E7RTPNsc8sg",
+    "Server Management — Linux Servers Configuration Playlist (Nehra Classes, Hindi)",
+  ),
+  "cloud-deployment": ytVideo(
+    "wGjyuDvvRx4",
+    "https://youtu.be/wGjyuDvvRx4",
+    "Cloud Deployment — Complete Deployment with Docker & AWS EC2 (Sheryians, Hindi)",
+  ),
+
+  // === 12. UI/UX & GRAPHIC DESIGN (Hindi) ===
+  "design-fundamentals": ytPlaylist(
+    "PLW-zSkCnZ-gBA67ZtNUjIMfc_kwLo3MET",
+    "https://www.youtube.com/playlist?list=PLW-zSkCnZ-gBA67ZtNUjIMfc_kwLo3MET",
+    "Design Fundamentals — Graphic Design Theory Complete Playlist (GFXMentor, Hindi)",
+  ),
+  "color-theory": ytVideo(
+    "8N_TW6q5-Bw",
+    "https://youtu.be/8N_TW6q5-Bw",
+    "Color Theory — Complete Color Theory Masterclass for UI/UX & Graphic Design (Saurabh Saini, Hindi)",
+  ),
+  typography: ytPlaylist(
+    "PLW-zSkCnZ-gC2x7VFAcYbecdymbgPvjAo",
+    "https://www.youtube.com/playlist?list=PLW-zSkCnZ-gC2x7VFAcYbecdymbgPvjAo",
+    "Typography — Complete Typography Course Playlist (GFXMentor, Hindi)",
+  ),
+  figma: ytPlaylist(
+    "PLxgZQoSe9cg288dUrx6IA9EEEWZvDuNp8",
+    "https://www.youtube.com/playlist?list=PLxgZQoSe9cg288dUrx6IA9EEEWZvDuNp8",
+    "Figma — Complete UI/UX Design Course Playlist (College Wallah, Hindi)",
+  ),
+  wireframing: ytVideo(
+    "ozL-m_ZBzB0",
+    "https://youtu.be/ozL-m_ZBzB0",
+    "Wireframing — Wireframing Essentials in Figma Full Tutorial (Tutorials Town, Hindi)",
+  ),
+  prototyping: ytVideo(
+    "_1nlYk286ws",
+    "https://youtu.be/_1nlYk286ws",
+    "Prototyping — Animations and Prototyping in Figma Full Class (Graphics Guruji, Hindi)",
+  ),
+  "user-research": ytVideo(
+    "oz_6e1KNbls",
+    "https://youtu.be/oz_6e1KNbls",
+    "User Research — Complete UX Research Methods & Techniques (Graphics Guruji, Hindi)",
+  ),
+  "user-interface-design": ytPlaylist(
+    "PLdvOfoe7PXT0ouChAnR1nHlT8BJIo5hP_",
+    "https://www.youtube.com/playlist?list=PLdvOfoe7PXT0ouChAnR1nHlT8BJIo5hP_",
+    "User Interface Design — UI/UX Design Complete Course with Projects (Ali Hassan, Hindi)",
+  ),
+  "user-experience-design": ytPlaylist(
+    "PLt7HkDVHvsa6D92A5WV6pTD4ZT54j4su3",
+    "https://www.youtube.com/playlist?list=PLt7HkDVHvsa6D92A5WV6pTD4ZT54j4su3",
+    "User Experience Design — Complete UX Designing Course Playlist (Graphics Guruji, Hindi)",
+  ),
+  "adobe-photoshop": ytPlaylist(
+    "PLW-zSkCnZ-gA5Jn6gZtUa6-aG0OoRZyb6",
+    "https://www.youtube.com/playlist?list=PLW-zSkCnZ-gA5Jn6gZtUa6-aG0OoRZyb6",
+    "Adobe Photoshop — Complete Photoshop Course Playlist (GFXMentor, Hindi)",
+  ),
+  "adobe-illustrator": ytPlaylist(
+    "PLW-zSkCnZ-gCq0DjkzY-YapCBEk0lA6lR",
+    "https://www.youtube.com/playlist?list=PLW-zSkCnZ-gCq0DjkzY-YapCBEk0lA6lR",
+    "Adobe Illustrator — Complete Vector Design Course Playlist (GFXMentor, Hindi)",
+  ),
+  canva: ytPlaylist(
+    "PLjVLYmrlmjGcvBiUmkBQ5isfnBufjnAu3",
+    "https://www.youtube.com/playlist?list=PLjVLYmrlmjGcvBiUmkBQ5isfnBufjnAu3",
+    "Canva — Complete Graphic Design Course Playlist (WsCube Tech, Hindi)",
+  ),
+  "design-systems": ytVideo(
+    "OMnHyWefLhA",
+    "https://youtu.be/OMnHyWefLhA",
+    "Design Systems — How Design Systems Work in Figma Explained (Akshay Vinchurkar, Hindi)",
+  ),
+
+  // === 13. GAME DEVELOPMENT (Hindi) ===
+  "game-design-fundamentals": {
+    type: "youtube-series",
+    title: "Game Design Fundamentals — 4-Part Core Series (Nikhil Malankar & Kaphal Studio, Hindi)",
+    watchUrl: "https://youtu.be/aFuUPNxEQNA",
+    videos: [
+      {
+        id: "aFuUPNxEQNA",
+        dur: "09:01",
+        title: "What Is Game Design? Explained in Hindi (Nikhil Malankar)",
+      },
+      {
+        id: "hkhnMXIDXzI",
+        dur: "12:06",
+        title: "Complete Game Development Process Explained in Hindi (Nikhil Malankar)",
+      },
+      {
+        id: "AuhU4rANLG8",
+        dur: "08:50",
+        title: "How Are Games Made? Concept to Playable Game in Hindi (Nikhil Malankar)",
+      },
+      {
+        id: "HA7r3jZRcSo",
+        dur: "09:05",
+        title: "Understanding the Game Design Process in Hindi (Kaphal Studio)",
+      },
+    ],
+  },
+  unity: ytPlaylist(
+    "PLSYBX91r-B-QoFxBATZJyle3aXvPtCmLe",
+    "https://www.youtube.com/playlist?list=PLSYBX91r-B-QoFxBATZJyle3aXvPtCmLe",
+    "Unity — Complete Unity Tutorial for Beginners Playlist (Nikhil Malankar, Hindi)",
+  ),
+  "unreal-engine": ytPlaylist(
+    "PLtBpdSs88wsRLwJbuTJ6FBD-GgA4ZzLG3",
+    "https://www.youtube.com/playlist?list=PLtBpdSs88wsRLwJbuTJ6FBD-GgA4ZzLG3",
+    "Unreal Engine 5 — Beginner to Intermediate Tutorial Series (Vive Games, Hindi)",
+  ),
+  godot: ytPlaylist(
+    "PLdvQ6Wg5aND0",
+    "https://www.youtube.com/playlist?list=PLdvQ6Wg5aND0",
+    "Godot 4 — Full Course with GDScript & 4 Games Playlist (Coding Cush, Hindi)",
+  ),
+  "c-sharp-for-game-development": ytPlaylist(
+    "PLk6WcB4T35vgkLjJpgSQMeM2Bhhy5Fy9K",
+    "https://www.youtube.com/playlist?list=PLk6WcB4T35vgkLjJpgSQMeM2Bhhy5Fy9K",
+    "C# for Game Development — Unity C# Programming Complete Series (Vicky vs Games, Hindi)",
+  ),
+  "c-plus-plus-for-game-development": ytPlaylist(
+    "PLQmSMxq9jsRX7AFp-BMK0bNQLE8fgq0iG",
+    "https://www.youtube.com/playlist?list=PLQmSMxq9jsRX7AFp-BMK0bNQLE8fgq0iG",
+    "C++ for Game Development — SFML C++ Game Programming Playlist (Vishal Saini, Hindi)",
+  ),
+  "2d-game-development": ytPlaylist(
+    "PLYm-ezRxdN8-wrYfLL7Q1IH3QfDf60UVx",
+    "https://www.youtube.com/playlist?list=PLYm-ezRxdN8-wrYfLL7Q1IH3QfDf60UVx",
+    "2D Game Development — Build a Complete 2D Game in Unity Playlist (Zero Cool Games, Hindi)",
+  ),
+  "3d-game-development": ytPlaylist(
+    "PLGakn_4JftBAijVQBS_iTrYUi5W3ik7Eb",
+    "https://www.youtube.com/playlist?list=PLGakn_4JftBAijVQBS_iTrYUi5W3ik7Eb",
+    "3D Game Development — Complete Unity 3D Course Beginner to Advanced (Tecnezo, Hindi)",
+  ),
+  blender: ytPlaylist(
+    "PLkx1EocYo2J5cZ0weE6BUmzoP_LBB4FGO",
+    "https://www.youtube.com/playlist?list=PLkx1EocYo2J5cZ0weE6BUmzoP_LBB4FGO",
+    "Blender — Complete Blender 4.0 3D Modeling & Game Assets Playlist (Harsh Agrahari, Hindi)",
+  ),
+  "game-animation": ytPlaylist(
+    "PL6leRzZc7umsLqiU37plU0d7JYs9ir5wt",
+    "https://www.youtube.com/playlist?list=PL6leRzZc7umsLqiU37plU0d7JYs9ir5wt",
+    "Game Animation — Unity Animator, Blend Trees & Events Playlist (Dream Game Creations, Hindi)",
+  ),
+  "game-physics": {
+    type: "youtube-series",
+    title: "Game Physics — 3-Part Rigidbody, Colliders & Physics Series (Hindi)",
+    watchUrl: "https://youtu.be/IkM4Fu4BkJg",
+    videos: [
+      {
+        id: "IkM4Fu4BkJg",
+        dur: "15:12",
+        title: "Box Collider & Rigidbody Physics in Unity (Coding Sucks, Hindi)",
+      },
+      {
+        id: "t5QGQ2UGRws",
+        dur: "13:21",
+        title: "Unity Physics & RigidBody Fundamentals (Master Hadi, Hindi)",
+      },
+      {
+        id: "4KYAKzPSuUg",
+        dur: "08:53",
+        title: "Unity 6 Rigidbody, Gravity & Colliders in 3D (Game Haptics, Hindi)",
+      },
+    ],
+  },
+  "game-testing-and-publishing": {
+    type: "youtube-series",
+    title: "Game Testing & Publishing — 5-Part QA, Build & Store Release Series (Hindi)",
+    watchUrl: "https://youtu.be/59DaPFYW34Y",
+    videos: [
+      {
+        id: "59DaPFYW34Y",
+        dur: "16:22",
+        title: "Game QA Testing Complete Guide (Paramvir Singh, Hindi)",
+      },
+      {
+        id: "GFgelxmBps4",
+        dur: "04:31",
+        title: "Exporting Your Unity Game Build for Android (India Game Studios, Hindi)",
+      },
+      {
+        id: "IuKS6k5RYB0",
+        dur: "06:37",
+        title: "Optimize & Export Android App Bundle (AAB) in Unity (Nested Mango, Hindi)",
+      },
+      {
+        id: "YmEL6CWRl_Y",
+        dur: "05:36",
+        title: "Publish Your Unity Game on the Web (Nafay 3D, Hindi)",
+      },
+      {
+        id: "RuCDQxKq3W4",
+        dur: "20:24",
+        title: "Build & Publish Your Android Game with Unity Ads (Java Goat, Hindi)",
+      },
+    ],
+  },
+
+  // === 14. DIGITAL MARKETING (Hindi) ===
+  "digital-marketing-fundamentals": ytPlaylist(
+    "PLjVLYmrlmjGcCeELcp2VU66XHlmyoPRpM",
+    "https://www.youtube.com/playlist?list=PLjVLYmrlmjGcCeELcp2VU66XHlmyoPRpM",
+    "Digital Marketing Fundamentals — Complete Digital Marketing Course Playlist (WsCube Tech, Hindi)",
+  ),
+  "search-engine-optimization-seo": ytPlaylist(
+    "PLNfnAKZ4Zsar3Jwb59D0dJeQ-RnsaqpoT",
+    "https://www.youtube.com/playlist?list=PLNfnAKZ4Zsar3Jwb59D0dJeQ-RnsaqpoT",
+    "Search Engine Optimization (SEO) — Complete SEO Beginner to Advanced Playlist (Umar Tazkeer, Hindi)",
+  ),
+  "social-media-marketing": ytPlaylist(
+    "PLXwTOG3-tRwhVnx29CChrSgDJN_KlhJzv",
+    "https://www.youtube.com/playlist?list=PLXwTOG3-tRwhVnx29CChrSgDJN_KlhJzv",
+    "Social Media Marketing — Complete SMM Course Playlist (Marketing Fundas, Hindi)",
+  ),
+  "content-writing": ytPlaylist(
+    "PLjVLYmrlmjGdxy_kIIkOKNZrE3zf9V2lY",
+    "https://www.youtube.com/playlist?list=PLjVLYmrlmjGdxy_kIIkOKNZrE3zf9V2lY",
+    "Content Writing — Complete Content & SEO Writing Course Playlist (WsCube Tech, Hindi)",
+  ),
+  "content-marketing": ytPlaylist(
+    "PLjVLYmrlmjGeOQMkWhY0lNtSW4Cxp_atX",
+    "https://www.youtube.com/playlist?list=PLjVLYmrlmjGeOQMkWhY0lNtSW4Cxp_atX",
+    "Content Marketing — Complete Content Marketing Strategy Playlist (WsCube Tech, Hindi)",
+  ),
+  "email-marketing": ytPlaylist(
+    "PLjVLYmrlmjGeBVBbw052cZg57odk8WikC",
+    "https://www.youtube.com/playlist?list=PLjVLYmrlmjGeBVBbw052cZg57odk8WikC",
+    "Email Marketing — Complete Email Marketing Course Playlist (WsCube Tech, Hindi)",
+  ),
+  "google-ads": ytPlaylist(
+    "PLNfnAKZ4ZsarZyi5YjFkBH3CEB_8Xs0Do",
+    "https://www.youtube.com/playlist?list=PLNfnAKZ4ZsarZyi5YjFkBH3CEB_8Xs0Do",
+    "Google Ads — Practical Google Ads Beginner to Expert Playlist (Umar Tazkeer, Hindi)",
+  ),
+  "meta-ads": ytPlaylist(
+    "PLNfnAKZ4ZsapkYR9gPnQH1WZcXeiIlYsa",
+    "https://www.youtube.com/playlist?list=PLNfnAKZ4ZsapkYR9gPnQH1WZcXeiIlYsa",
+    "Meta Ads — Complete Facebook & Instagram Ads Course Playlist (Umar Tazkeer, Hindi)",
+  ),
+  "affiliate-marketing": ytPlaylist(
+    "PLjVLYmrlmjGfHz5EOdNzeIgIHUYlB7_Fq",
+    "https://www.youtube.com/playlist?list=PLjVLYmrlmjGfHz5EOdNzeIgIHUYlB7_Fq",
+    "Affiliate Marketing — Complete Affiliate Marketing Course Playlist (WsCube Tech, Hindi)",
+  ),
+  "google-analytics": ytPlaylist(
+    "PLNfnAKZ4ZsarHJnXSzehwa53MUHt1icGZ",
+    "https://www.youtube.com/playlist?list=PLNfnAKZ4ZsarHJnXSzehwa53MUHt1icGZ",
+    "Google Analytics — Complete GA4 Mastery Course Playlist (Umar Tazkeer, Hindi)",
+  ),
+  "brand-management": ytPlaylist(
+    "PLeUIXA68NobXFd9VSo1PimHz42NgA_bCW",
+    "https://www.youtube.com/playlist?list=PLeUIXA68NobXFd9VSo1PimHz42NgA_bCW",
+    "Brand Management — Complete Branding & Brand Strategy Playlist (Management Mantra, Hindi)",
+  ),
+
+  // === 15. SOFTWARE ENGINEERING (Hindi) ===
+  "software-engineering-fundamentals": ytPlaylist(
+    "PLxCzCOWd7aiEed7SKZBnC6ypFDWYLRvB2",
+    "https://www.youtube.com/playlist?list=PLxCzCOWd7aiEed7SKZBnC6ypFDWYLRvB2",
+    "Software Engineering Fundamentals — Complete Playlist (Gate Smashers, Hindi)",
+  ),
+  "software-development-life-cycle": ytPlaylist(
+    "PLPzfPcir5uPR8vKjOFitZZdEIT8-snomq",
+    "https://www.youtube.com/playlist?list=PLPzfPcir5uPR8vKjOFitZZdEIT8-snomq",
+    "Software Development Life Cycle (SDLC) — Complete SDLC Models Playlist (NG Tutorials, Hindi)",
+  ),
+  "object-oriented-programming": ytPlaylist(
+    "PLXZCnQTdmeaE",
+    "https://www.youtube.com/playlist?list=PLXZCnQTdmeaE",
+    "Object-Oriented Programming (OOP) — Complete OOPs Course Playlist (Coder Army, Hindi)",
+  ),
+  "system-design": ytPlaylist(
+    "PLinedj3B30sBlBWRox2V2tg9QJ2zr4M3o",
+    "https://www.youtube.com/playlist?list=PLinedj3B30sBlBWRox2V2tg9QJ2zr4M3o",
+    "System Design — Complete System Design Playlist (Piyush Garg, Hindi)",
+  ),
+  "software-architecture": ytPlaylist(
+    "PLA3GkZPtsafZdyC5iucNM_uhqGJ5yFNUM",
+    "https://www.youtube.com/playlist?list=PLA3GkZPtsafZdyC5iucNM_uhqGJ5yFNUM",
+    "Software Architecture — Monolith, Microservices & Architecture Playlist (Engineering Digest, Hindi)",
+  ),
+  "design-patterns": ytPlaylist(
+    "PL0zysOflRCek8kmc_jYl_6C7tpud7U2V_",
+    "https://www.youtube.com/playlist?list=PL0zysOflRCek8kmc_jYl_6C7tpud7U2V_",
+    "Design Patterns — Complete Design Patterns Playlist (Learn Code With Durgesh, Hindi)",
+  ),
+  "agile-and-scrum": ytPlaylist(
+    "PLz-zP8qAkT_2yJGisxALe1DRWsUEcRXxI",
+    "https://www.youtube.com/playlist?list=PLz-zP8qAkT_2yJGisxALe1DRWsUEcRXxI",
+    "Agile & Scrum — Complete Agile Methodology, Scrum & Jira Playlist (Amit Technologies, Hindi)",
+  ),
+  "software-testing": ytPlaylist(
+    "PLYwpaL_SFmcBRQ0dHyxY15f8YbSXSQmBR",
+    "https://www.youtube.com/playlist?list=PLYwpaL_SFmcBRQ0dHyxY15f8YbSXSQmBR",
+    "Software Testing — Complete Software Testing Course Playlist (5 Minutes Engineering, Hindi)",
+  ),
+  "api-testing-with-postman": ytPlaylist(
+    "PLwbMf8x0S9vDIvIHubBo-0BtG3YaQdqUy",
+    "https://www.youtube.com/playlist?list=PLwbMf8x0S9vDIvIHubBo-0BtG3YaQdqUy",
+    "API Testing with Postman — Complete Hands-On Postman Course Playlist (TheTestingAcademy Hindi)",
+  ),
+  "quality-assurance": ytPlaylist(
+    "PLnNg6KqJ3HGjgMCHoiGqHpGN0bMOBHuk1",
+    "https://www.youtube.com/playlist?list=PLnNg6KqJ3HGjgMCHoiGqHpGN0bMOBHuk1",
+    "Quality Assurance — Complete QA & Manual Testing Course Playlist (CodeStudio, Hindi)",
+  ),
+  "software-documentation": {
+    type: "youtube-series",
+    title: "Software Documentation — 2-Part Documentation & OpenAPI/Swagger Series (Hindi)",
+    watchUrl: "https://youtu.be/bfEQAdCb0jc",
+    videos: [
+      {
+        id: "bfEQAdCb0jc",
+        dur: "17:15",
+        title: "What Is Software Documentation? Types, Tools & Best Practices (Suresh Patel, Hindi)",
+      },
+      {
+        id: "A-lqrhhMEYY",
+        dur: "24:28",
+        title: "Documenting REST APIs Using Swagger / OpenAPI Step by Step (Learn Code With Durgesh, Hindi)",
+      },
+    ],
+  },
+  "software-maintenance": {
+    type: "youtube-series",
+    title: "Software Maintenance — 2-Part Maintenance Types & Complete Walkthrough (Hindi)",
+    watchUrl: "https://youtu.be/nulFv99VBGs",
+    videos: [
+      {
+        id: "nulFv99VBGs",
+        dur: "09:11",
+        title: "Corrective, Adaptive, Perfective & Preventive Maintenance (Gate Smashers, Hindi)",
+      },
+      {
+        id: "w7-aGooGzvM",
+        dur: "45:00",
+        title: "Complete Software Maintenance & Re-engineering One Shot (Khushi Sharma, Hindi)",
+      },
+    ],
+  },
+
+  // === 16. CAREER & PROFESSIONAL DEVELOPMENT (Hindi) ===
+  "spoken-english": ytPlaylist(
+    "PLAX41TUzaphC09B9HFfEqOkwBqCk1yE9v",
+    "https://www.youtube.com/playlist?list=PLAX41TUzaphC09B9HFfEqOkwBqCk1yE9v",
+    "Spoken English — 60 Days Complete Spoken English Course Playlist (Mass Study, Hindi)",
+  ),
+  "communication-skills": ytPlaylist(
+    "PLXkl5QY3nXAHQUsBaOXraJPjbHh9E0DpX",
+    "https://www.youtube.com/playlist?list=PLXkl5QY3nXAHQUsBaOXraJPjbHh9E0DpX",
+    "Communication Skills — Complete Communication Mastery Playlist (TeenEdge Academy, Hindi)",
+  ),
+  "soft-skills": ytPlaylist(
+    "PLWc1yfTYfqNFfeyUbhfUXY1LJrBGiPeGL",
+    "https://www.youtube.com/playlist?list=PLWc1yfTYfqNFfeyUbhfUXY1LJrBGiPeGL",
+    "Soft Skills — Personality Development & Confidence Training Playlist (Sandeep Maheshwari, Hindi)",
+  ),
+  "aptitude-and-reasoning": ytPlaylist(
+    "PLMufDeLh5x2DVLPcfJGUxd_Yd9LXJZ3NK",
+    "https://www.youtube.com/playlist?list=PLMufDeLh5x2DVLPcfJGUxd_Yd9LXJZ3NK",
+    "Aptitude & Reasoning — Complete Placement Aptitude Playlist (Yash Jain Sir, Hindi)",
+  ),
+  "resume-building": ytPlaylist(
+    "PL-20frNhpBJBPwzJsbyTawk4hw24Q4Y64",
+    "https://www.youtube.com/playlist?list=PL-20frNhpBJBPwzJsbyTawk4hw24Q4Y64",
+    "Resume Building — ATS Resume Master Series Step-by-Step Playlist (HR Insider Nasar, Hindi)",
+  ),
+  "portfolio-building": {
+    type: "youtube-series",
+    title: "Portfolio Building — Strategy & Live Portfolio Website 2-Part Series (Hindi)",
+    watchUrl: "https://youtu.be/7qBJmbsioCA",
+    videos: [
+      {
+        id: "7qBJmbsioCA",
+        dur: "26:18",
+        title: "Stop Copying Portfolios — Think Like a Pro Developer (Chai aur Code, Hindi)",
+      },
+      {
+        id: "oFnIe-RpkE4",
+        dur: "1:14:06",
+        title: "Build a Personal Portfolio Website from Scratch (CodeWithHarry, Hindi)",
+      },
+    ],
+  },
+  "linkedin-optimization": ytPlaylist(
+    "PLjVLYmrlmjGfa9HAI6K_wIYPHQRARrl6E",
+    "https://www.youtube.com/playlist?list=PLjVLYmrlmjGfa9HAI6K_wIYPHQRARrl6E",
+    "LinkedIn Optimization — Complete LinkedIn Profile & Job Growth Playlist (WsCube Tech, Hindi)",
+  ),
+  "interview-preparation": ytPlaylist(
+    "PLry0Rv5X75bQlR2mzv0L6BD1RU51n_j1s",
+    "https://www.youtube.com/playlist?list=PLry0Rv5X75bQlR2mzv0L6BD1RU51n_j1s",
+    "Interview Preparation — Complete Job Interview Q&A Playlist (Learnex Hindi)",
+  ),
+  "job-preparation": {
+    type: "youtube-series",
+    title: "Job Preparation — 3-Part Off-Campus Hiring & Placement Guide (Hindi)",
+    watchUrl: "https://youtu.be/rKvfa91xBrs",
+    videos: [
+      {
+        id: "rKvfa91xBrs",
+        dur: "21:12",
+        title: "Complete Off-Campus Hiring Process & Job Prep Guide (Apna College, Hindi)",
+      },
+      {
+        id: "glqvTQz3hO4",
+        dur: "11:30",
+        title: "How to Get an Off-Campus Job & Internship Roadmap (LifeWidAbi, Hindi)",
+      },
+      {
+        id: "C5ddEFlfVxA",
+        dur: "04:18",
+        title: "Off-Campus Placement Strategy — Crack Your First Tech Job (Mohit Chhabra, Hindi)",
+      },
+    ],
+  },
+  freelancing: ytPlaylist(
+    "PLjVLYmrlmjGd3WS1mOD_KrSWE_dnxl7kW",
+    "https://www.youtube.com/playlist?list=PLjVLYmrlmjGd3WS1mOD_KrSWE_dnxl7kW",
+    "Freelancing — Complete Freelancing & Client Acquisition Playlist (WsCube Tech, Hindi)",
+  ),
+  entrepreneurship: ytPlaylist(
+    "PLE64-bHFCcl3Enm1FrCtZorwgY6D9f-Pq",
+    "https://www.youtube.com/playlist?list=PLE64-bHFCcl3Enm1FrCtZorwgY6D9f-Pq",
+    "Entrepreneurship — Complete Entrepreneurship Full Course Playlist (Dr. Farooq Baloch, Hindi)",
+  ),
+  "professional-etiquette": ytPlaylist(
+    "PLximbScRxaFM-DE-hXB4xhOflKiw3w2cy",
+    "https://www.youtube.com/playlist?list=PLximbScRxaFM-DE-hXB4xhOflKiw3w2cy",
+    "Professional Etiquette — Corporate Communication & Email Etiquette Playlist (Focus Locus, Hindi)",
+  ),
 };
 
 function readJson(key, fallback) {

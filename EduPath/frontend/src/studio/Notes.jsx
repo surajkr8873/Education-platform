@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import {
   Download,
   File,
@@ -117,6 +118,7 @@ function Editor({
   onCopy,
   onRequestDelete,
   titleInputRef,
+  bodyInputRef,
   suppressFlushRef,
 }) {
   const key = "edupath:draft:" + owner + ":" + note.id;
@@ -271,6 +273,7 @@ function Editor({
       <label>
         My notes
         <textarea
+          ref={bodyInputRef}
           aria-label="My notes"
           placeholder="Write down an idea, example or question…"
           value={body}
@@ -337,6 +340,8 @@ function Editor({
 export default function Notes() {
   const { mode, user } = useSession(),
     online = mode === "online";
+  const [searchParams, setSearchParams] = useSearchParams();
+  const autoNewTitle = (searchParams.get("new") || "").trim().slice(0, 160);
   const [notes, setNotes] = useState([]),
     [selected, select] = useState(null),
     [ready, setReady] = useState(false),
@@ -348,7 +353,9 @@ export default function Notes() {
     [deleting, setDeleting] = useState(false);
 
   const titleInputRef = useRef(null);
+  const bodyInputRef = useRef(null);
   const suppressFlushRef = useRef(null);
+  const autoCreatedKeyRef = useRef("");
 
   useEffect(() => {
     if (mode === "loading") return;
@@ -369,6 +376,33 @@ export default function Notes() {
       active = false;
     };
   }, [user.owner, online, mode]);
+
+  // Auto-create a new note when arriving from any Skill page ("Create own notes")
+  useEffect(() => {
+    if (!ready || !autoNewTitle) return;
+    const key = `${user.owner}:${autoNewTitle}`;
+    if (autoCreatedKeyRef.current === key) return;
+    autoCreatedKeyRef.current = key;
+
+    (async () => {
+      setCreating(true);
+      try {
+        const created = await createNote(online, autoNewTitle, "");
+        setNotes((old) => [created, ...old]);
+        select(created.id);
+        Q("");
+        setError("");
+        setSearchParams({}, { replace: true });
+        setTimeout(() => {
+          bodyInputRef.current?.focus();
+        }, 60);
+      } catch (e) {
+        setError(e.message);
+      } finally {
+        setCreating(false);
+      }
+    })();
+  }, [ready, autoNewTitle, user.owner, online, setSearchParams]);
 
   const filteredNotes = notes.filter((n) =>
     (n.title + " " + n.body).toLowerCase().includes(q.toLowerCase()),
@@ -548,6 +582,7 @@ export default function Notes() {
             onCopy={add}
             onRequestDelete={(target) => setPendingDelete(target)}
             titleInputRef={titleInputRef}
+            bodyInputRef={bodyInputRef}
             suppressFlushRef={suppressFlushRef}
           />
         ) : (

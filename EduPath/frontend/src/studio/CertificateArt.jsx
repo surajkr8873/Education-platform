@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { BookOpen, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
+import edupathLogo from "../assets/edupath-logo.png";
 
 // Unified EduPath Certificate Visual Design (JavaScript Obsidian & Gold Foil Edition)
 // Every certificate shares this exact visual style; only the subject title, pill label,
@@ -10,8 +11,7 @@ const UNIFIED_CERT_STYLE = {
   foil: "#e8be5a",
   foilDeep: "#9b7421",
   accentSoft: "rgba(247, 223, 110, 0.14)",
-  surface:
-    "radial-gradient(ellipse 85% 70% at 50% 0%, #262213 0%, #15130b 60%, #0d0b07 100%)",
+  surface: "#000000",
   border: "#8c7435",
   borderInner: "rgba(247, 223, 110, 0.32)",
   ink: "#fbf9ef",
@@ -286,8 +286,13 @@ export default function CertificateArt({
 
         <div className="cert-art-head">
           <div className="cert-art-brand-wrap">
-            <span className="cert-brand-emblem">
-              <BookOpen size={compact ? 12 : 16} aria-hidden="true" />
+            <span className="cert-brand-emblem is-logo-emblem">
+              <img
+                src={edupathLogo}
+                alt=""
+                className="cert-logo-img"
+                aria-hidden="true"
+              />
             </span>
             <div>
               <span className="cert-art-brand">EduPath</span>

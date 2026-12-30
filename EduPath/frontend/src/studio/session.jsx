@@ -71,10 +71,23 @@ const Context = createContext(null);
 export const useSession = () => useContext(Context);
 
 export const DEFAULT_SETTINGS = {
+  accentTheme: "lime", // lime | sky | amber | emerald | violet | coral
   dailyGoalMinutes: 30,
   defaultQuizMode: "objective",
-  fontSize: "normal", // normal | large
+  defaultQuizDifficulty: "all", // all | easy | moderate | hard
+  showQuizExplanations: true,
+  defaultSkillOpen: "overview", // overview | notes | video
+  focusTrackId: "",
+  experienceLevel: "beginner", // beginner | intermediate | advanced
+  typingTargetWpm: 60,
+  pomodoroMinutes: 25,
+  breakMinutes: 5,
+  timerSound: true,
+  fontSize: "normal", // compact | normal | large
   density: "comfortable", // comfortable | compact
+  reducedMotion: false,
+  highContrast: true,
+  highContrastDefaultV2: true,
   keyboardShortcuts: true,
   examReminders: true,
   certificateAlerts: true,
@@ -84,9 +97,21 @@ export const DEFAULT_SETTINGS = {
 function readSettings() {
   try {
     const raw = accountStorage.getItem(SETTINGS_KEY);
-    return raw
-      ? { ...DEFAULT_SETTINGS, ...JSON.parse(raw) }
-      : { ...DEFAULT_SETTINGS };
+    if (!raw) return { ...DEFAULT_SETTINGS };
+    const parsed = JSON.parse(raw);
+    // Upgrade older stored prefs once so High Contrast Mode is ON by default
+    // unless the user explicitly turns it off after this update.
+    if (!parsed.highContrastDefaultV2) {
+      const upgraded = {
+        ...DEFAULT_SETTINGS,
+        ...parsed,
+        highContrast: true,
+        highContrastDefaultV2: true,
+      };
+      accountStorage.setItem(SETTINGS_KEY, JSON.stringify(upgraded));
+      return upgraded;
+    }
+    return { ...DEFAULT_SETTINGS, ...parsed };
   } catch {
     return { ...DEFAULT_SETTINGS };
   }
@@ -116,11 +141,37 @@ function mergeProgress(localProg, serverProg) {
   return merged;
 }
 
+const THEME_BG_COLORS = {
+  lime: "#07120a",
+  white: "#000000",
+  silver: "#0d0f12",
+  sky: "#05131d",
+  ice: "#071024",
+  cobalt: "#0c0d26",
+  violet: "#140b24",
+  magenta: "#1c0817",
+  coral: "#1c0c11",
+  crimson: "#1d070b",
+  orange: "#1b0e05",
+  amber: "#181306",
+  yellow: "#161505",
+  emerald: "#051711",
+  teal: "#051618",
+  copper: "#16110c",
+};
+
 function applySettingsToDocument(s) {
   if (typeof document === "undefined") return;
   const root = document.documentElement;
+  const themeId = s.accentTheme || "lime";
+  root.dataset.uiAccent = themeId;
+  root.classList.toggle("ep-font-compact", s.fontSize === "compact");
   root.classList.toggle("ep-font-large", s.fontSize === "large");
   root.classList.toggle("ep-density-compact", s.density === "compact");
+  root.classList.toggle("ep-reduce-motion", Boolean(s.reducedMotion));
+  root.classList.toggle("ep-high-contrast", Boolean(s.highContrast));
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", THEME_BG_COLORS[themeId] || "#07120a");
 }
 
 export function SessionProvider({ children }) {
@@ -182,9 +233,17 @@ export function SessionProvider({ children }) {
   }, [settings]);
 
   function updateSettings(patch) {
-    const next = { ...settings, ...patch };
-    accountStorage.setItem(SETTINGS_KEY, JSON.stringify(next));
-    setSettings(next);
+    setSettings((previous) => {
+      const next = { ...previous, ...patch };
+      accountStorage.setItem(SETTINGS_KEY, JSON.stringify(next));
+      return next;
+    });
+  }
+
+  function resetSettings() {
+    const fresh = { ...DEFAULT_SETTINGS };
+    accountStorage.setItem(SETTINGS_KEY, JSON.stringify(fresh));
+    setSettings(fresh);
   }
 
   async function updateDisplayName(rawName) {
@@ -244,6 +303,7 @@ export function SessionProvider({ children }) {
         mode,
         settings,
         updateSettings,
+        resetSettings,
         updateDisplayName,
         clearCourseProgress,
         refresh,

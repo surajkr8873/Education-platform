@@ -161,7 +161,7 @@ export function getSkillQuiz(sectionId, skillSlug) {
   const isPdfVideoCourse = Array.isArray(pdfChecks) && pdfChecks.length > 0;
 
   // =========================================================================
-  // EASY PDF + VIDEO ALIGNED QUIZ MODE (All 102 PDF & Video skills: Sec 01–07)
+  // EASY PDF + VIDEO ALIGNED QUIZ MODE (All 216 PDF & Video skills: Sec 01–16)
   // =========================================================================
   if (isPdfVideoCourse) {
     // --- 65 OBJECTIVE MCQs (22 Easy, 22 Moderate, 21 Hard — all simple & clear!) ---

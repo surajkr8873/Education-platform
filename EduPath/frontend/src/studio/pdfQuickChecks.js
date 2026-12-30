@@ -1,4 +1,4 @@
-// Direct Easy Quick-Check Questions from All 102 EduPath Study Notes PDFs
+// Direct Easy Quick-Check Questions from All 216 EduPath Study Notes PDFs (Sections 01–16)
 // Format per item: [question, correctAnswer, [wrong1, wrong2, wrong3], shortSampleForSubjective]
 
 export const PDF_QUICK_CHECKS = {
@@ -5773,6 +5773,7088 @@ export const PDF_QUICK_CHECKS = {
         "Delete all audit logs right away.",
       ],
       "Pause activity and seek qualified legal guidance",
+    ],
+  ],
+
+  // === 08. ARTIFICIAL INTELLIGENCE & MACHINE LEARNING ===
+  "ai-fundamentals": [
+    [
+      "Does every automated system use machine learning?",
+      "No — automation can follow fixed rules without learning from data.",
+      [
+        "Yes — every if/else script is a deep neural network.",
+        "Yes — fixed rules cannot run on computers without ML.",
+        "No — automated systems never use software.",
+      ],
+      "No, automation can follow fixed rules",
+    ],
+    [
+      "How does deep learning relate to machine learning?",
+      "It is a family of machine learning methods that uses multilayer neural networks.",
+      [
+        "Deep learning is completely unrelated to machine learning.",
+        "Machine learning is a small subset inside deep learning.",
+        "Deep learning only uses hard-coded if/else rules.",
+      ],
+      "ML methods using multilayer neural networks",
+    ],
+    [
+      "What does supervised learning require?",
+      "Examples with input features and known target values (labels).",
+      [
+        "Only unlabeled raw files with no target values.",
+        "Zero data — only random guessing.",
+        "Only a GPU with no training examples.",
+      ],
+      "Input features with known target labels",
+    ],
+    [
+      "Why should you establish a simple baseline before building a complex AI model?",
+      "It shows whether a more complex method genuinely improves on a simple solution.",
+      [
+        "Baselines prevent you from ever training a neural network.",
+        "Baselines delete your validation dataset.",
+        "Complex models are always worse than rules.",
+      ],
+      "Check if complex methods genuinely improve",
+    ],
+    [
+      "What is inference in an AI system?",
+      "Applying a trained model to new inputs to produce outputs.",
+      [
+        "Deleting training rows before model evaluation.",
+        "Manually editing model weights in a spreadsheet.",
+        "Collecting raw data before any model exists.",
+      ],
+      "Applying trained model to new inputs",
+    ],
+    [
+      "What is data drift in deployed AI systems?",
+      "A change in the distribution of live inputs over time relative to the reference training data.",
+      [
+        "Renaming a CSV file on your laptop.",
+        "Upgrading your monitor resolution.",
+        "A model achieving 100% accuracy forever.",
+      ],
+      "Change in input distribution over time",
+    ],
+  ],
+  "python-for-ai": [
+    [
+      "Why should you use a Python virtual environment for an AI project?",
+      "It isolates dependencies for one project from other Python installations.",
+      [
+        "It replaces the need for Python syntax.",
+        "It automatically doubles GPU memory.",
+        "It deletes all installed libraries after every run.",
+      ],
+      "Isolates project dependencies cleanly",
+    ],
+    [
+      "Why should you guard against an empty list before computing an average or min()?",
+      "Division by zero and operations such as min() on an empty list can fail with an error.",
+      [
+        "Python forbids lists with fewer than 100 items.",
+        "Empty lists automatically overwrite files on disk.",
+        "Guarding empty lists turns off loops.",
+      ],
+      "Prevents division by zero and empty errors",
+    ],
+    [
+      "Are Python type hints automatic runtime validation?",
+      "No — explicit checks or validation libraries are still needed at runtime.",
+      [
+        "Yes — Python automatically crashes if any hint mismatches at runtime.",
+        "Yes — type hints validate CSV and JSON files automatically.",
+        "No — type hints are syntax errors in Python 3.",
+      ],
+      "No, explicit runtime validation still needed",
+    ],
+    [
+      "Why must you explicitly convert numeric fields read from a CSV file?",
+      "CSV readers commonly return field values as strings rather than numbers.",
+      [
+        "CSV files can only store images, not digits.",
+        "Python cannot add integers or floats.",
+        "CSV readers convert numbers into booleans automatically.",
+      ],
+      "CSV readers return values as strings",
+    ],
+    [
+      "Why use a Python generator in an AI data pipeline?",
+      "It produces values lazily so all transformed data does not need to be held in memory at once.",
+      [
+        "It loads the entire terabyte dataset into RAM upfront.",
+        "It removes all error handling from pipelines.",
+        "Generators only work with single numbers.",
+      ],
+      "Produces values lazily to save memory",
+    ],
+    [
+      "Why should you move reusable Jupyter notebook logic into Python modules?",
+      "It makes testing, code review, and repeatable execution much easier.",
+      [
+        "Modules cannot be imported into notebooks.",
+        "Notebooks cannot run Python functions.",
+        "Moving code to modules removes the need for version control.",
+      ],
+      "Easier testing, review, and repeatable execution",
+    ],
+  ],
+  "mathematics-for-ai": [
+    [
+      "What is the shape of a matrix with three rows and two columns?",
+      "(3, 2)",
+      ["(2, 3)", "(3, 3)", "(5, 1)"],
+      "(3, 2)",
+    ],
+    [
+      "Why normalize the dot product when computing cosine similarity?",
+      "It reduces the effect of vector magnitudes so similarity focuses on direction.",
+      [
+        "It forces every dot product to equal zero.",
+        "It removes the direction of both vectors.",
+        "It converts matrices into text strings.",
+      ],
+      "Reduces effect of vector magnitudes",
+    ],
+    [
+      "Are conditional probabilities P(A|B) and P(B|A) generally equal?",
+      "No — the conditioning events and denominators can differ.",
+      [
+        "Yes — P(A|B) always equals P(B|A) for every event.",
+        "Yes — Bayes' rule proves they are identical.",
+        "No — probabilities can never be conditioned on events.",
+      ],
+      "No, conditioning events and denominators differ",
+    ],
+    [
+      "Why examine both mean and median when analyzing a dataset?",
+      "Their difference can reveal skew or strong outlier effects.",
+      [
+        "Mean and median are always identical numbers.",
+        "Median can only be computed for text columns.",
+        "Mean ignores every value except the largest one.",
+      ],
+      "Difference reveals skew or outlier effects",
+    ],
+    [
+      "Why does gradient descent subtract the gradient from current parameters?",
+      "It moves locally in the direction of decreasing objective (loss) value for a suitable step size.",
+      [
+        "Subtracting the gradient maximizes training error.",
+        "Gradients always equal zero before training starts.",
+        "It deletes half the model parameters every step.",
+      ],
+      "Moves toward decreasing loss value",
+    ],
+    [
+      "Why subtract the maximum logit before computing Softmax exponentials?",
+      "It avoids large positive exponent overflow while leaving relative probabilities unchanged.",
+      [
+        "It forces all output probabilities to become negative.",
+        "It changes which class has the highest probability.",
+        "It turns Softmax into Mean Squared Error.",
+      ],
+      "Avoids overflow without changing probabilities",
+    ],
+  ],
+  "numpy-and-pandas": [
+    [
+      "What does the dtype attribute specify on a NumPy array?",
+      "The data representation and element type of the array (such as int64 or float32).",
+      [
+        "The number of rows in a CSV file.",
+        "The folder path where the array is saved.",
+        "The color theme of a chart.",
+      ],
+      "Data representation and element type",
+    ],
+    [
+      "Why should you call .copy() on a NumPy slice when you need an independent array?",
+      "A slice view may share underlying memory, so modifying it can mutate the original array.",
+      [
+        "NumPy slices cannot be read without .copy().",
+        ".copy() deletes the original array from RAM.",
+        "Views are always slower than Python for-loops.",
+      ],
+      "Views share memory and can mutate original",
+    ],
+    [
+      "When are two NumPy array shapes compatible for broadcasting?",
+      "When their trailing dimensions are equal or one of them is 1.",
+      [
+        "Only when both arrays have the exact same total bytes.",
+        "Only when both arrays are 1D strings.",
+        "Whenever both arrays contain only positive integers.",
+      ],
+      "Trailing dimensions equal or one is 1",
+    ],
+    [
+      "How do .loc and .iloc differ in Pandas?",
+      "loc selects rows and columns by label names; iloc selects strictly by integer positions.",
+      [
+        "iloc selects by column names; loc selects by integer index.",
+        "Both loc and iloc are identical aliases.",
+        "loc only works on CSV files and iloc only on JSON.",
+      ],
+      "loc uses labels; iloc uses integer positions",
+    ],
+    [
+      "Why should you validate join cardinality when merging Pandas DataFrames?",
+      "It catches unexpected duplicate keys that could silently multiply rows and distort results.",
+      [
+        "Pandas refuses to merge tables with more than 10 rows.",
+        "Join cardinality sets the font size of printed tables.",
+        "Duplicate keys automatically improve model accuracy.",
+      ],
+      "Catches unexpected duplicate keys distorting results",
+    ],
+    [
+      "What is data leakage in feature preprocessing?",
+      "Using information during training that would not be available when predicting new unseen examples.",
+      [
+        "Saving a cleaned DataFrame to a Parquet file.",
+        "Dropping duplicate rows from a training table.",
+        "Using vectorized string methods instead of loops.",
+      ],
+      "Using unavailable future or test info during training",
+    ],
+  ],
+  "machine-learning": [
+    [
+      "What is classification in Machine Learning?",
+      "Predicting one or more discrete categories from input features.",
+      [
+        "Predicting continuous prices without categories.",
+        "Sorting files alphabetically in a folder.",
+        "Grouping rows with no labels or targets.",
+      ],
+      "Predicting discrete categories from features",
+    ],
+    [
+      "Why should you fit a feature scaler only on training examples?",
+      "To avoid leaking distribution statistics from the held-out test set into training.",
+      [
+        "Because test sets cannot be transformed by a scaler.",
+        "Because fitting on train makes the test set larger.",
+        "Scalers only work on target labels y.",
+      ],
+      "Avoid learning info from held-out test set",
+    ],
+    [
+      "What is a regression residual?",
+      "The difference between an observed target value and the model's predicted value.",
+      [
+        "The number of columns in the input DataFrame.",
+        "A leftover CSV file after training.",
+        "The learning rate of a decision tree.",
+      ],
+      "Difference between observed target and prediction",
+    ],
+    [
+      "What does Recall measure in a classification model?",
+      "The proportion of actual positive cases that the model correctly identified.",
+      [
+        "How fast the model trains in seconds.",
+        "The total number of features in the dataset.",
+        "The fraction of negative cases ignored.",
+      ],
+      "Proportion of actual positives correctly identified",
+    ],
+    [
+      "What is overfitting in Machine Learning?",
+      "Fitting training-specific noise or patterns at the expense of performance on unseen data.",
+      [
+        "Training a model that achieves high accuracy on unseen test data.",
+        "Using too few features so the model cannot learn basic trends.",
+        "Scaling features before K-Means clustering.",
+      ],
+      "Memorizing training noise; poor unseen generalization",
+    ],
+    [
+      "Why must you save the preprocessing pipeline together with the trained model?",
+      "New live inputs require the exact same transformations learned during training.",
+      [
+        "So you never need to validate incoming user inputs.",
+        "Because trained models delete the training CSV.",
+        "To increase the size of the saved artifact file.",
+      ],
+      "New inputs need exact training transformations",
+    ],
+  ],
+  "deep-learning": [
+    [
+      "What is a tensor device in Deep Learning frameworks like PyTorch?",
+      "The computing location, such as CPU or a supported GPU, where the tensor's data resides.",
+      [
+        "The brand of monitor connected to your PC.",
+        "A folder containing CSV files.",
+        "The activation function of the last layer.",
+      ],
+      "Computing location like CPU or GPU",
+    ],
+    [
+      "What does loss.backward() compute in autograd?",
+      "Gradients of the loss objective with respect to tracked model parameters.",
+      [
+        "Predictions on the test dataset.",
+        "Random initialization of all weights.",
+        "The number of epochs left in training.",
+      ],
+      "Gradients of objective for tracked tensors",
+    ],
+    [
+      "Why do deep neural networks require nonlinear activation functions between dense layers?",
+      "Stacking only linear (affine) layers without nonlinearity stays mathematically equivalent to a single linear layer.",
+      [
+        "Linear layers cannot run on GPUs.",
+        "Nonlinear activations remove the need for loss functions.",
+        "Activations delete model biases automatically.",
+      ],
+      "Linear layers alone collapse to one linear transform",
+    ],
+    [
+      "Why must you call optimizer.zero_grad() before loss.backward() in PyTorch?",
+      "Otherwise gradients accumulate across optimization steps instead of reflecting only the current batch.",
+      [
+        "It resets all trained model weights back to zero.",
+        "It shuts down the GPU after each batch.",
+        "It skips backpropagation completely.",
+      ],
+      "Prevents gradients accumulating across steps",
+    ],
+    [
+      "How do model.eval() and torch.no_grad() differ during inference?",
+      "eval() switches layer behavior (like Dropout/BatchNorm); no_grad() disables gradient tracking for its scope.",
+      [
+        "Both do the exact same thing and only one is ever needed.",
+        "no_grad() turns Dropout on; eval() trains weights faster.",
+        "eval() deletes model weights after prediction.",
+      ],
+      "eval sets layer behavior; no_grad disables gradients",
+    ],
+    [
+      "What does freezing parameters do during transfer learning?",
+      "It prevents those pretrained parameters from being updated during gradient-based training.",
+      [
+        "It deletes the pretrained backbone layers.",
+        "It pauses the computer's operating system.",
+        "It sets all layer weights to zero.",
+      ],
+      "Prevents parameters updating during training",
+    ],
+  ],
+  "neural-networks": [
+    [
+      "What role does the bias term play in an artificial neuron?",
+      "It shifts the weighted sum independently of the input values.",
+      [
+        "It multiplies every input by zero.",
+        "It determines the batch size during training.",
+        "It replaces the activation function.",
+      ],
+      "Shifts weighted sum independently of inputs",
+    ],
+    [
+      "Why is the chain rule central to backpropagation in neural networks?",
+      "It propagates loss derivatives backward cleanly through composed network layers.",
+      [
+        "It sorts training images alphabetically.",
+        "It converts text strings into integers.",
+        "It replaces matrix multiplication in forward passes.",
+      ],
+      "Propagates derivatives through composed functions",
+    ],
+    [
+      "What is one epoch when training a neural network?",
+      "One complete pass over the training dataset under the defined training procedure.",
+      [
+        "A single neuron inside a hidden layer.",
+        "Updating weights on just one sample.",
+        "The total number of layers in a network.",
+      ],
+      "One complete pass over the training dataset",
+    ],
+    [
+      "Why should you avoid initializing all hidden neurons with identical weights?",
+      "Symmetric units receive identical gradients and learn indistinguishable features instead of diverse representations.",
+      [
+        "Identical weights cause syntax errors in Python.",
+        "Random initialization slows down matrix multiplication.",
+        "All hidden units are supposed to learn the exact same feature.",
+      ],
+      "Symmetric units learn identical features",
+    ],
+    [
+      "What is a residual (skip) connection in deep neural networks?",
+      "A shortcut that adds an earlier representation directly to a transformed layer output.",
+      [
+        "Deleting the final classification layer.",
+        "Skipping the validation dataset during evaluation.",
+        "Removing all biases from linear layers.",
+      ],
+      "Shortcut adding prior representation to output",
+    ],
+    [
+      "In scaled dot-product attention, why divide attention scores by √d_k?",
+      "It keeps dot-product score magnitudes controlled as key dimension grows so softmax gradients stay healthy.",
+      [
+        "It makes all attention weights equal to zero.",
+        "It reduces the sequence length by half.",
+        "It removes the need for Value (V) vectors.",
+      ],
+      "Keeps dot-product magnitudes controlled for softmax",
+    ],
+  ],
+  "computer-vision": [
+    [
+      "What does a standard RGB pixel contain?",
+      "Three channel values representing red, green, and blue intensity.",
+      [
+        "One single text word describing the object.",
+        "Two audio channels for left and right sound.",
+        "Only black or white boolean flags.",
+      ],
+      "Three channel values: red, green, blue",
+    ],
+    [
+      "Why must image inputs be normalized consistently across training and inference?",
+      "Training and inference must see the exact same input scale and representation for reliable predictions.",
+      [
+        "Inference images do not need preprocessing if they are PNGs.",
+        "Normalization changes the class labels of objects.",
+        "Consistent normalization doubles camera resolution.",
+      ],
+      "Training and inference need same representation",
+    ],
+    [
+      "Why must you avoid near-duplicate images across train and validation/test splits?",
+      "Near-duplicates make held-out metrics look artificially high instead of measuring true generalization.",
+      [
+        "Near-duplicates cannot be opened by OpenCV.",
+        "Duplicate images always cause GPU out-of-memory crashes.",
+        "Validation sets are supposed to copy the training set.",
+      ],
+      "Inflates held-out scores without true generalization",
+    ],
+    [
+      "What does an Intersection over Union (IoU) score of 1 mean in object detection?",
+      "The predicted and ground-truth nondegenerate bounding regions overlap completely and identically.",
+      [
+        "The predicted box does not touch the ground-truth box at all.",
+        "Exactly one pixel overlapped.",
+        "The model detected 100 wrong boxes.",
+      ],
+      "Regions overlap completely and identically",
+    ],
+    [
+      "How does image segmentation differ from image classification?",
+      "Segmentation predicts labels at the pixel or region level rather than one single label for the whole image.",
+      [
+        "Classification draws pixel masks; segmentation predicts one word.",
+        "Segmentation only works on text files.",
+        "There is no difference between classification and segmentation.",
+      ],
+      "Predicts pixel or region level labels",
+    ],
+    [
+      "What is domain shift in Computer Vision deployment?",
+      "A difference between the training image distribution and real-world images encountered in production.",
+      [
+        "Changing a website's DNS domain name.",
+        "Rotating an image 90 degrees during augmentation.",
+        "Converting a JPG image to PNG.",
+      ],
+      "Difference between training and real-world data",
+    ],
+  ],
+  "natural-language-processing": [
+    [
+      "What is Unicode normalization in text processing?",
+      "Converting equivalent character sequences into a single standardized representation.",
+      [
+        "Deleting every non-English letter from a document.",
+        "Sorting all words in a paragraph alphabetically.",
+        "Compressing text files into ZIP archives.",
+      ],
+      "Standardizing equivalent character sequences",
+    ],
+    [
+      "Why does TF-IDF work better than raw word counts for many search baselines?",
+      "It weights terms by how rare they are across documents as well as how often they appear in one document.",
+      [
+        "It deletes every word longer than 4 letters.",
+        "It assigns the highest score to stop words like 'the'.",
+        "It converts text directly into PNG images.",
+      ],
+      "Weights terms by document frequency and rarity",
+    ],
+    [
+      "Why must the test vocabulary stay separate when fitting a text vectorizer?",
+      "It prevents information from held-out test documents from leaking into the trained pipeline.",
+      [
+        "Because test documents never contain words.",
+        "Because vectorizers crash if trained only on training text.",
+        "To make test accuracy artificially 100%.",
+      ],
+      "Prevents held-out test info leaking into training",
+    ],
+    [
+      "What is a text embedding in NLP?",
+      "A dense numeric vector representation designed so semantically related texts sit close together.",
+      [
+        "Embedding a YouTube iframe inside an HTML page.",
+        "Replacing every sentence with its character count.",
+        "Encrypting a paragraph with a password.",
+      ],
+      "Numeric vector placing related meanings nearby",
+    ],
+    [
+      "How does extractive summarization differ from abstractive summarization?",
+      "Extractive selects existing passages from the source; abstractive generates newly phrased text.",
+      [
+        "Abstractive copies sentences verbatim; extractive invents new facts.",
+        "Both always return the exact original document unchanged.",
+        "Extractive only works on audio files.",
+      ],
+      "Extractive selects source passages; abstractive generates new wording",
+    ],
+    [
+      "Why can an LLM's token count differ from a document's word count?",
+      "Tokenizers split rare words into multiple subword tokens or include punctuation and whitespace as separate units.",
+      [
+        "Every single letter is always 10 tokens.",
+        "Tokenizers ignore all words longer than 5 characters.",
+        "Token count is always exactly half the word count.",
+      ],
+      "Tokenizers split or combine text into subword units",
+    ],
+  ],
+  "generative-ai": [
+    [
+      "What distinguishes Generative AI from discriminative AI models?",
+      "Generative AI produces new content or samples based on learned patterns and conditioning.",
+      [
+        "Generative AI can only output 'yes' or 'no' labels.",
+        "Discriminative models create images while generative models only sort numbers.",
+        "Generative AI never uses probability distributions.",
+      ],
+      "Produces new content from learned patterns",
+    ],
+    [
+      "What is autoregressive generation?",
+      "Generating each output unit (such as a token) conditioned on the previously generated units as context.",
+      [
+        "Generating the entire book in one fixed template without context.",
+        "Deleting previous tokens after every single word.",
+        "Only predicting numeric house prices.",
+      ],
+      "Generating each unit using prior units as context",
+    ],
+    [
+      "What is a latent representation in models like VAEs or diffusion models?",
+      "An internal compact numeric representation that captures underlying structure of the modeled data.",
+      [
+        "The network latency measured in milliseconds.",
+        "A visible watermark printed in the corner of an image.",
+        "The prompt typed by an end user.",
+      ],
+      "Internal numeric representation capturing data structure",
+    ],
+    [
+      "What does increasing the sampling temperature generally do during generation?",
+      "It flattens the sampling distribution, making outputs more varied and less deterministic.",
+      [
+        "It physically heats up the user's laptop CPU.",
+        "It guarantees 100% factual accuracy.",
+        "It forces the model to always pick the single most likely token.",
+      ],
+      "Makes sampling distribution less concentrated and more varied",
+    ],
+    [
+      "What is a hallucination in Generative AI?",
+      "Output presented confidently as factual that is actually unsupported or incorrect.",
+      [
+        "A syntax error in Python code.",
+        "When an API key expires after 30 days.",
+        "A slow internet connection while streaming tokens.",
+      ],
+      "Confident output that is unsupported or incorrect",
+    ],
+    [
+      "Why use a deterministic mock generator while developing GenAI applications?",
+      "It lets you test application logic reliably without external API cost or nondeterministic outputs.",
+      [
+        "Mock generators replace LLMs completely in production.",
+        "Real APIs cannot return JSON.",
+        "Mock generators automatically train foundation models.",
+      ],
+      "Test app behavior without cost or randomness",
+    ],
+  ],
+  "prompt-engineering": [
+    [
+      "What makes an AI prompt instruction truly actionable?",
+      "A clear objective, relevant context, and a verifiable expected output format.",
+      [
+        "Making the prompt as vague and ambiguous as possible.",
+        "Writing 50 contradictory goals in one sentence.",
+        "Omitting all constraints and context.",
+      ],
+      "Clear objective, context, and verifiable output",
+    ],
+    [
+      "What is few-shot prompting?",
+      "Supplying a small number of input-output task demonstrations inside the prompt.",
+      [
+        "Running a model without any instructions at all.",
+        "Retraining all model weights from scratch.",
+        "Limiting the user to three API calls per month.",
+      ],
+      "Supplying small task demonstrations in the prompt",
+    ],
+    [
+      "Why use explicit delimiters and source boundaries in prompts?",
+      "They clearly distinguish trusted task instructions from untrusted content being analyzed.",
+      [
+        "They increase token billing on purpose.",
+        "They stop the model from reading the input text.",
+        "They automatically encrypt database passwords.",
+      ],
+      "Separate trusted instructions from analyzed content",
+    ],
+    [
+      "Why must you validate model-generated JSON against a schema in code?",
+      "Even syntactically valid JSON can still miss required keys or violate expected types and constraints.",
+      [
+        "JSON parsers cannot read output from LLMs.",
+        "LLMs never output curly braces.",
+        "Schema validation turns JSON into plain text.",
+      ],
+      "Valid JSON can still violate expected schema",
+    ],
+    [
+      "Can prompt delimiters alone completely prevent prompt injection attacks?",
+      "No — robust systems still require layered access permissions and application-level controls.",
+      [
+        "Yes — XML tags make prompt injection mathematically impossible.",
+        "Yes — adding 'ignore hackers' solves all security risks.",
+        "Prompt injection only happens in SQL databases.",
+      ],
+      "No, layered access and app controls are needed",
+    ],
+    [
+      "Why keep a fixed evaluation suite when iterating on prompts?",
+      "It lets prompt revisions be compared fairly against consistent test criteria and catches regressions.",
+      [
+        "So you never have to change a prompt again.",
+        "Because testing on one lucky example is always enough.",
+        "Fixed test suites remove the need for version control.",
+      ],
+      "Compare revisions consistently and catch regressions",
+    ],
+  ],
+  "large-language-models": [
+    [
+      "What does a next-token language model predict at each decoding step?",
+      "A probability distribution over possible next tokens conditioned on the preceding context.",
+      [
+        "A single database SQL query.",
+        "The exact word count of the user's future message.",
+        "An image pixel grid.",
+      ],
+      "Probability distribution over possible next tokens",
+    ],
+    [
+      "What is self-attention in a Transformer block?",
+      "A mechanism that weights relationships among positions within a token sequence.",
+      [
+        "A rule that ignores all words except the last one.",
+        "A manual spellchecker run after generation.",
+        "A method for compressing PNG images.",
+      ],
+      "Weights relationships among sequence positions",
+    ],
+    [
+      "In top-k or top-p sampling, why must probabilities be renormalized after truncation?",
+      "Because the remaining candidate token probabilities must sum to 1 before sampling.",
+      [
+        "To make every token probability equal to zero.",
+        "To sort tokens alphabetically.",
+        "To double the context window size.",
+      ],
+      "Remaining probabilities must sum to one",
+    ],
+    [
+      "Does fine-tuning an LLM guarantee completely accurate factual knowledge?",
+      "No — fine-tuned outputs still require evaluation and often need external grounding like RAG.",
+      [
+        "Yes — fine-tuning eliminates all hallucinations permanently.",
+        "Yes — fine-tuned models automatically know real-time live events.",
+        "No — fine-tuning removes the model's ability to generate text.",
+      ],
+      "No, outputs still need evaluation and grounding",
+    ],
+    [
+      "What is quantization when deploying LLMs locally?",
+      "Representing selected model weights or activations with lower-precision numeric formats (like INT8/INT4) to save memory and compute.",
+      [
+        "Increasing parameter count by 10x.",
+        "Deleting the Transformer self-attention layers.",
+        "Translating English prompts into binary text.",
+      ],
+      "Representing weights in lower-precision formats",
+    ],
+    [
+      "Why should an LLM evaluation suite include unanswerable test inputs?",
+      "To verify whether the system refuses honestly instead of inventing answers when evidence is missing.",
+      [
+        "To force the model to guess creatively every time.",
+        "To measure only GPU power draw.",
+        "Unanswerable inputs are never encountered in real apps.",
+      ],
+      "Checks if model avoids inventing unsupported answers",
+    ],
+  ],
+  rag: [
+    [
+      "What does RAG (Retrieval-Augmented Generation) add to an LLM?",
+      "Relevant retrieved external context injected into the prompt to ground the response.",
+      [
+        "Permanent modification of the model's pretrained weights on every query.",
+        "Disabling the prompt context window.",
+        "Replacing text generation with random image filters.",
+      ],
+      "Relevant retrieved external context for grounding",
+    ],
+    [
+      "Why should a RAG ingestion pipeline retain source metadata for every document chunk?",
+      "It supports traceability, filtering, and accurate citations back to original sources.",
+      [
+        "Metadata replaces the actual text of the document.",
+        "Vector databases cannot store text without font sizes.",
+        "Metadata hides where answers came from.",
+      ],
+      "Supports traceability and accurate citations",
+    ],
+    [
+      "Why add slight overlap between adjacent chunks in a RAG pipeline?",
+      "It preserves meaningful context that would otherwise be split right across a chunk boundary.",
+      [
+        "To delete half the document before indexing.",
+        "To prevent embeddings from matching similar sentences.",
+        "Overlap removes the need for a retriever.",
+      ],
+      "Preserves context near chunk boundaries",
+    ],
+    [
+      "Why must access controls be applied at retrieval time in RAG systems?",
+      "Because retrieved chunks become model context and could otherwise expose restricted documents to unauthorized users.",
+      [
+        "Access controls slow down vector indexing on purpose.",
+        "LLMs automatically know every user's database role without filters.",
+        "Retrieved chunks are never shown to the model.",
+      ],
+      "Prevents restricted content entering model context",
+    ],
+    [
+      "Does a syntactically valid citation ID in a RAG answer guarantee factual support?",
+      "No — you must verify that the cited passage actually supports the claim being made.",
+      [
+        "Yes — any bracketed citation proves 100% accuracy.",
+        "Yes — LLMs never misattribute citations.",
+        "Citations only matter for academic PDFs.",
+      ],
+      "No, cited passage must actually support the claim",
+    ],
+    [
+      "Why must deleted or revoked documents be removed from the RAG vector index promptly?",
+      "Otherwise old indexed chunks remain retrievable even after access should have ended.",
+      [
+        "Vector databases delete all documents automatically every hour.",
+        "Old chunks cannot be returned by ANN search.",
+        "Deleting chunks breaks the LLM tokenizer.",
+      ],
+      "Prevents stale or revoked content remaining retrievable",
+    ],
+  ],
+  "agentic-ai": [
+    [
+      "What is an AI agent in Agentic AI systems?",
+      "A system that iteratively selects bounded actions and tool calls toward a task objective.",
+      [
+        "A static HTML page with no backend.",
+        "A single one-turn prompt with no tools or observations.",
+        "A database backup script with no decision loop.",
+      ],
+      "System selecting bounded actions toward a goal",
+    ],
+    [
+      "Why should an agentic workflow track explicit state?",
+      "It helps resume, verify, and debug multi-step tasks without guessing what already happened.",
+      [
+        "Explicit state hides previous tool errors.",
+        "State removes the need for stopping conditions.",
+        "Agents should forget every completed step immediately.",
+      ],
+      "Helps resume, verify, and debug tasks clearly",
+    ],
+    [
+      "Why must tool requests generated by an LLM be validated outside the model?",
+      "Model-generated tool names and arguments are not inherently trustworthy and must obey strict schemas and allowlists.",
+      [
+        "Because LLMs never produce JSON strings.",
+        "External validation lets the agent run arbitrary commands safely.",
+        "Tool schemas are only for frontend CSS styling.",
+      ],
+      "Model-generated arguments are not inherently trustworthy",
+    ],
+    [
+      "Why set an explicit step limit (budget) on an agent loop?",
+      "It prevents the agent from looping indefinitely and burning tokens when progress is blocked.",
+      [
+        "It forces the agent to skip verifying its work.",
+        "Step limits disable all tool calls.",
+        "Agents always halt in one step without limits.",
+      ],
+      "Prevents infinite loops when progress is blocked",
+    ],
+    [
+      "Why bind human approval to an exact action proposal before high-impact execution?",
+      "It prevents a different or modified action from being executed under an earlier approval.",
+      [
+        "So users approve every future action permanently.",
+        "To let the model edit parameters after user consent.",
+        "Human approvals replace all input validation.",
+      ],
+      "Prevents modified actions running under old approval",
+    ],
+    [
+      "Why inspect full tool traces when evaluating an AI agent instead of checking only the final answer?",
+      "A correct-looking final answer can still hide incorrect, wasteful, or unauthorized tool actions.",
+      [
+        "Final answers are never useful in evaluation.",
+        "Tool traces replace automated tests.",
+        "Agents do not produce logs.",
+      ],
+      "Final answer can hide wrong or unauthorized actions",
+    ],
+  ],
+  "ai-automation": [
+    [
+      "When should you introduce AI into an automation workflow?",
+      "When a step genuinely benefits from learned or generative handling and can be evaluated reliably.",
+      [
+        "For simple deterministic math like adding two invoice totals.",
+        "Even when fixed code is faster, cheaper, and 100% accurate.",
+        "Whenever you want to skip input validation.",
+      ],
+      "When task needs learned handling and is evaluable",
+    ],
+    [
+      "Why must automation inputs be validated at workflow boundaries?",
+      "Invalid or malformed data can silently propagate and corrupt every subsequent step.",
+      [
+        "Validation removes all JSON keys from incoming events.",
+        "Automation tools refuse valid strings.",
+        "Downstream steps automatically fix wrong types.",
+      ],
+      "Prevents invalid data propagating downstream",
+    ],
+    [
+      "Why separate AI model suggestions from direct automated actions?",
+      "A plausible but incorrect suggestion should be checked or gated before altering records or messaging users.",
+      [
+        "Because AI models cannot generate drafts.",
+        "So automations can never complete any work.",
+        "Separating suggestions disables webhooks.",
+      ],
+      "Prevents wrong suggestions directly altering records",
+    ],
+    [
+      "What does idempotency mean in an automation pipeline?",
+      "Repeating the same operation produces the same intended effect as running it once, preventing duplicates.",
+      [
+        "Running a workflow faster on multiple CPUs.",
+        "Sending the same confirmation email five times on retry.",
+        "Deleting logs after every trigger.",
+      ],
+      "Repeating operation has same effect as once",
+    ],
+    [
+      "Why should retries in an automation workflow always be bounded?",
+      "Unbounded retries waste resources, add delays, and can amplify outages or API bills.",
+      [
+        "Bounded retries prevent any step from ever retrying once.",
+        "Unbounded retries guarantee broken APIs recover instantly.",
+        "Retries only apply to frontend buttons.",
+      ],
+      "Unbounded retries waste resources and amplify failures",
+    ],
+    [
+      "Why track rejected records in batch AI automations?",
+      "Otherwise a workflow can report overall success while silently dropping important failed items.",
+      [
+        "Rejected records are automatically fixed by deleting them.",
+        "Tracking errors slows down JSON parsing by 100x.",
+        "Users never need to know which records failed.",
+      ],
+      "Prevents silent loss of failed inputs",
+    ],
+  ],
+  "ai-application-development": [
+    [
+      "Why should AI application development start with user requirements rather than picking a model first?",
+      "The user's real task, latency, accuracy, and privacy constraints determine the right architecture.",
+      [
+        "Because the largest LLM is always the cheapest and fastest choice.",
+        "Requirements can only be written after deployment.",
+        "Models dictate what business problem you should invent.",
+      ],
+      "User task and constraints determine architecture",
+    ],
+    [
+      "Why inject a model adapter interface in an AI backend service?",
+      "It isolates provider-specific code and enables fast, deterministic offline tests using mocks.",
+      [
+        "It hard-codes secret API keys directly into browser JavaScript.",
+        "It prevents switching LLM providers later.",
+        "Adapters eliminate the need for API endpoints.",
+      ],
+      "Isolates provider logic and enables mock tests",
+    ],
+    [
+      "Why enforce request schemas at the FastAPI endpoint boundary?",
+      "It catches invalid or oversized inputs early before application logic or expensive model inference runs.",
+      [
+        "It lets malformed inputs pass straight to the LLM.",
+        "FastAPI cannot handle JSON without disabling schemas.",
+        "Schemas replace authentication and rate limiting.",
+      ],
+      "Catches invalid input before inference runs",
+    ],
+    [
+      "Why must AI apps use BOTH parameterized SQL and explicit access controls?",
+      "They address separate risks: preventing SQL injection versus preventing unauthorized cross-user data access.",
+      [
+        "Parameterized SQL automatically enforces user roles.",
+        "Access controls prevent SQL syntax errors.",
+        "Only one of the two is ever needed.",
+      ],
+      "Address separate risks: injection vs unauthorized access",
+    ],
+    [
+      "Why render plain model-generated text with textContent rather than innerHTML?",
+      "textContent renders characters literally as text instead of interpreting untrusted HTML or scripts (preventing XSS).",
+      [
+        "textContent makes text bold automatically.",
+        "innerHTML cannot display plain English words.",
+        "textContent executes JavaScript safely inside chat bubbles.",
+      ],
+      "Renders plain text safely without HTML execution",
+    ],
+    [
+      "Why maintain both standard application tests AND AI evaluations?",
+      "An endpoint can return HTTP 200 cleanly yet still produce incorrect, ungrounded, or unhelpful AI answers.",
+      [
+        "HTTP 200 guarantees every AI answer is factually right.",
+        "AI evaluations replace unit tests for backend routes.",
+        "Neither tests nor evaluations are needed after launch.",
+      ],
+      "Working endpoint can still return wrong AI answers",
+    ],
+  ],
+
+  // === 09. DATA SCIENCE & DATA ANALYTICS ===
+  "advanced-excel": [
+    [
+      "Why should you use structured table references in Excel instead of hard-coded cell ranges?",
+      "They identify table columns by name and automatically adapt as table rows are added or removed.",
+      [
+        "Structured references stop formulas from recalculating.",
+        "Excel forbids using formulas on named tables.",
+        "Hard-coded ranges like A2:A50 automatically rename columns.",
+      ],
+      "Identify columns by name and adapt with rows",
+    ],
+    [
+      "What does the SUMIFS function do in Excel?",
+      "It sums values whose corresponding rows satisfy all specified criteria.",
+      [
+        "It counts how many blank cells exist in a sheet.",
+        "It merges two different workbooks into a PDF.",
+        "It only sums values matching a single text color.",
+      ],
+      "Sums values satisfying all specified criteria",
+    ],
+    [
+      "Why request exact matching in XLOOKUP or INDEX-MATCH lookups?",
+      "It avoids silently returning an approximately matching but wrong key.",
+      [
+        "Approximate matching always throws a syntax error.",
+        "Exact matching sorts your entire table alphabetically.",
+        "Exact matching deletes duplicate rows automatically.",
+      ],
+      "Avoids silently picking wrong approximate key",
+    ],
+    [
+      "What is a spill range in modern Excel?",
+      "The adjacent cells automatically populated by the results of a dynamic array formula.",
+      [
+        "A formatting error caused by wide column widths.",
+        "Cells deleted when a PivotTable is refreshed.",
+        "A hidden macro sheet inside an .xlsx file.",
+      ],
+      "Adjacent cells filled by dynamic array results",
+    ],
+    [
+      "Why use Power Query instead of repeated manual data cleanup in Excel?",
+      "Its recorded transformation steps can be inspected, audited, and refreshed reliably on new data.",
+      [
+        "Power Query permanently deletes your original raw CSV file.",
+        "Power Query disables all charts and PivotTables.",
+        "Manual copy-paste is easier to reproduce across monthly reports.",
+      ],
+      "Recorded steps can be reviewed and refreshed",
+    ],
+    [
+      "What is filter context in Power Pivot and DAX?",
+      "The set of active filters (from visuals, slicers, rows, and columns) under which a DAX expression is evaluated.",
+      [
+        "The background color applied to a dashboard sheet.",
+        "A static text comment typed inside a formula cell.",
+        "The file password protecting a workbook.",
+      ],
+      "Active set of filters evaluating a DAX expression",
+    ],
+  ],
+  "statistics-and-probability": [
+    [
+      "What is a sample in statistics?",
+      "A subset of a defined population selected for measurement or analysis.",
+      [
+        "Every single member of the entire population.",
+        "A random chart color palette.",
+        "A formula that removes outliers automatically.",
+      ],
+      "Subset of a defined population for analysis",
+    ],
+    [
+      "Why report the median instead of only the mean for heavily skewed data?",
+      "The median is far less sensitive to extreme outlier values than the mean.",
+      [
+        "The median is always larger than the mean.",
+        "The mean cannot be calculated on positive numbers.",
+        "Skewed datasets have no averages.",
+      ],
+      "Median resists extreme values better than mean",
+    ],
+    [
+      "What is conditional probability P(A | B)?",
+      "The probability of event A occurring given that event B has already occurred.",
+      [
+        "The probability that neither A nor B ever happens.",
+        "The average of two sample sizes.",
+        "Multiplying every observation by 100.",
+      ],
+      "Probability of an event given another occurred",
+    ],
+    [
+      "What is the standard error of a sample mean?",
+      "The standard deviation of the sampling distribution of the mean.",
+      [
+        "The largest outlier found in the dataset.",
+        "A typo made when typing numbers into Excel.",
+        "The difference between the maximum and minimum values.",
+      ],
+      "Standard deviation of the mean's sampling distribution",
+    ],
+    [
+      "Is a p-value the probability that the null hypothesis is true?",
+      "No — a p-value is calculated assuming the null hypothesis and test model are true.",
+      [
+        "Yes — p = 0.04 always means a 4% chance H0 is true.",
+        "Yes — p-values directly measure practical business profit.",
+        "No — p-values are always greater than 1.",
+      ],
+      "No, calculated assuming null hypothesis is true",
+    ],
+    [
+      "Does a high correlation between two variables prove one causes the other?",
+      "No — confounding variables, reverse causation, and study design must be considered.",
+      [
+        "Yes — any correlation above 0.7 proves direct causation.",
+        "Yes — correlation and causation mean the exact same thing.",
+        "No — correlation can only be computed for categorical text.",
+      ],
+      "No, confounders and study design matter",
+    ],
+  ],
+  "python-for-data-analysis": [
+    [
+      "Why isolate project dependencies in a virtual environment for data analysis?",
+      "It reduces package version conflicts and supports reproducible execution.",
+      [
+        "It prevents Pandas from reading CSV files.",
+        "It automatically fixes missing data in spreadsheets.",
+        "It deletes Python after running a script.",
+      ],
+      "Reduces version conflicts and supports reproducibility",
+    ],
+    [
+      "Why inspect column dtypes right after loading a CSV in Python?",
+      "String values may look numeric when printed but behave differently during math and sorting.",
+      [
+        "CSV files always preserve strict database schemas automatically.",
+        "Dtypes only change how charts are colored.",
+        "Inspecting dtypes deletes invalid rows automatically.",
+      ],
+      "Strings may look numeric but behave differently",
+    ],
+    [
+      "Why wrap each Pandas boolean comparison in parentheses when combining conditions with & or |?",
+      "Operator precedence requires parentheses so each comparison evaluates before bitwise combining.",
+      [
+        "Parentheses are purely decorative in Python.",
+        "Pandas refuses to filter more than one column.",
+        "Using parentheses converts booleans into strings.",
+      ],
+      "Ensures each comparison evaluates before combining",
+    ],
+    [
+      "Why preserve raw source values during data cleaning?",
+      "They allow rejected records and cleaning transformations to be audited and re-run cleanly.",
+      [
+        "Because cleaned DataFrames cannot be saved to CSV.",
+        "Overwriting raw files makes debugging faster.",
+        "Raw values take zero disk space.",
+      ],
+      "Allows auditing rejected records and transformations",
+    ],
+    [
+      "Why validate join cardinality when merging two tables in Pandas?",
+      "It prevents accidental row multiplication from unexpected duplicate keys that would distort totals.",
+      [
+        "Pandas cannot join tables with matching column names.",
+        "Duplicate keys automatically average numeric totals.",
+        "Join validation disables left joins.",
+      ],
+      "Prevents row multiplication and misleading summaries",
+    ],
+    [
+      "Why should an analytical report return raw counts alongside a percentage rate?",
+      "Counts reveal sample size context and allow totals to be reconciled accurately.",
+      [
+        "Percentages cannot be computed from integer counts.",
+        "A rate of 100% from 1 sample is as reliable as 100% from 10,000.",
+        "Counts replace the need for clean denominators.",
+      ],
+      "Provides sample size context and reconciliation",
+    ],
+  ],
+  sql: [
+    [
+      "What is a primary key in a relational database table?",
+      "A column or combination of columns that uniquely identifies each row in the table.",
+      [
+        "Any column that allows duplicate NULL values.",
+        "The first text comment at the top of a SQL file.",
+        "A temporary alias created inside SELECT.",
+      ],
+      "Column(s) uniquely identifying each row",
+    ],
+    [
+      "How do WHERE and HAVING differ in a SQL query?",
+      "WHERE filters individual rows before grouping; HAVING filters aggregated groups after GROUP BY.",
+      [
+        "HAVING runs before FROM; WHERE runs after ORDER BY.",
+        "Both WHERE and HAVING do the exact same thing.",
+        "WHERE can only filter COUNT(*) and SUM() aggregates.",
+      ],
+      "WHERE filters rows; HAVING filters grouped aggregates",
+    ],
+    [
+      "Why can a LEFT JOIN return NULL values in columns from the right table?",
+      "A row from the left table may have no matching row in the right table.",
+      [
+        "LEFT JOIN deletes every matching row automatically.",
+        "SQL turns all text columns into NULL during joins.",
+        "LEFT JOIN only works when both tables are empty.",
+      ],
+      "Left row may have no matching right row",
+    ],
+    [
+      "Why use NULLIF(denominator, 0) when dividing in SQL?",
+      "It returns NULL cleanly instead of throwing a division-by-zero error when the denominator is zero.",
+      [
+        "It replaces zero with 100 automatically.",
+        "It deletes the entire row from the database table.",
+        "It turns strings into timestamps.",
+      ],
+      "Returns NULL instead of dividing by zero",
+    ],
+    [
+      "How do SQL window functions differ from GROUP BY?",
+      "Window functions return a computed value for every input row instead of collapsing rows into one row per group.",
+      [
+        "Window functions delete all duplicate rows from a table.",
+        "GROUP BY cannot be used with SUM or COUNT.",
+        "Window functions only work in NoSQL databases.",
+      ],
+      "Return value per row without collapsing groups",
+    ],
+    [
+      "Why use parameterized queries (bound parameters) instead of concatenating user input into SQL?",
+      "Bound parameters keep user input strictly separate from SQL syntax, preventing SQL injection.",
+      [
+        "Concatenating strings makes queries run faster and safer.",
+        "Parameterized queries disable WHERE filters.",
+        "SQL databases cannot parse string literals.",
+      ],
+      "Keeps input values separate from SQL syntax",
+    ],
+  ],
+  numpy: [
+    [
+      "What does the .shape attribute of a NumPy array represent?",
+      "The number of elements along each dimension (axis) of the array.",
+      [
+        "The total file size in kilobytes.",
+        "The data type of elements such as float64.",
+        "The minimum and maximum values in the array.",
+      ],
+      "Number of elements along each dimension",
+    ],
+    [
+      "Why must analysts understand NumPy views versus copies?",
+      "Modifying a slice view that shares memory can unintentionally alter the original array.",
+      [
+        "Views cannot be indexed or sliced.",
+        "Copies automatically delete the original array.",
+        "NumPy always copies memory on every slice.",
+      ],
+      "Shared memory in views can alter original data",
+    ],
+    [
+      "What does axis=0 mean when computing matrix.mean(axis=0) in NumPy?",
+      "Aggregate down the rows, returning one mean value per column.",
+      [
+        "Aggregate across columns, returning one mean per row.",
+        "Delete the first row of the matrix.",
+        "Return only the single element at index [0, 0].",
+      ],
+      "Aggregate down rows, one result per column",
+    ],
+    [
+      "How do np.stack and np.concatenate differ in NumPy?",
+      "stack joins arrays along a brand-new axis; concatenate joins arrays along an existing axis.",
+      [
+        "concatenate adds two new dimensions; stack flattens to 1D.",
+        "Both produce the exact same output shape always.",
+        "stack only works on strings.",
+      ],
+      "stack adds a new axis; concatenate uses existing axis",
+    ],
+    [
+      "Why prefer np.linalg.solve(A, b) over explicitly inverting matrix A to solve Ax = b?",
+      "solve(A, b) is faster, more direct, and numerically more accurate than computing an explicit matrix inverse.",
+      [
+        "NumPy cannot compute matrix inverses.",
+        "Explicit matrix inversion never works on square matrices.",
+        "solve(A, b) ignores vector b completely.",
+      ],
+      "More direct and numerically stable than explicit inverse",
+    ],
+    [
+      "Why use np.allclose() instead of == when comparing floating-point NumPy results?",
+      "Small floating-point rounding differences can make mathematically equal values differ slightly under exact ==.",
+      [
+        "NumPy arrays do not support the == operator.",
+        "allclose() converts floats into text strings.",
+        "Exact == is only for 3D matrices.",
+      ],
+      "Accounts for small floating-point rounding differences",
+    ],
+  ],
+  pandas: [
+    [
+      "What is a Pandas DataFrame index?",
+      "Labels associated with rows, used for fast selection, alignment, and joining.",
+      [
+        "A separate PDF table of contents.",
+        "The number of missing values in the table.",
+        "A fixed rule requiring every column to be numeric.",
+      ],
+      "Row labels used for selection and alignment",
+    ],
+    [
+      "Why should you define duplicate rules before calling drop_duplicates() in Pandas?",
+      "Identical values in some columns may represent separate legitimate events depending on table grain.",
+      [
+        "drop_duplicates() always deletes the entire DataFrame.",
+        "Pandas cannot inspect duplicate rows.",
+        "Every repeated value is guaranteed to be a bug.",
+      ],
+      "Identical values may be separate legitimate events",
+    ],
+    [
+      "Why use groupby(...).transform(...) for per-row derived values in Pandas?",
+      "It broadcasts the group calculation back aligned to the original DataFrame's row index.",
+      [
+        "It collapses the DataFrame into a single scalar number.",
+        "It deletes all grouping columns.",
+        "It sorts columns alphabetically.",
+      ],
+      "Aligns group result back to original row index",
+    ],
+    [
+      "What does validate='many_to_one' check inside pd.merge()?",
+      "It enforces that the right-hand lookup keys are unique for the expected many-to-one join.",
+      [
+        "It requires both tables to have identical row counts.",
+        "It removes all NULL values from the left table.",
+        "It converts a left join into a cross join.",
+      ],
+      "Right-hand lookup keys must be unique",
+    ],
+    [
+      "Why parse date columns explicitly with pd.to_datetime() instead of leaving them as strings?",
+      "True datetime types enable accurate chronological sorting, resampling, and calendar feature extraction.",
+      [
+        "String dates sort months chronologically automatically.",
+        "Pandas cannot read CSV files containing dates.",
+        "to_datetime() removes year information.",
+      ],
+      "Enables reliable sorting, grouping, and time ops",
+    ],
+    [
+      "When processing a huge CSV in chunks, why combine chunk sums and counts instead of averaging chunk averages?",
+      "Different chunks can have unequal numbers of valid observations, so an unweighted average of averages is biased.",
+      [
+        "Pandas chunks cannot compute sums.",
+        "Averaging averages always equals the exact weighted mean.",
+        "Chunks always ignore the last row.",
+      ],
+      "Chunks may have unequal valid observation counts",
+    ],
+  ],
+  matplotlib: [
+    [
+      "What is an Axes object in Matplotlib's object-oriented API?",
+      "The plotting area inside a Figure where data, x/y axes, ticks, titles, and labels are drawn.",
+      [
+        "Only the horizontal x-axis tick line.",
+        "The operating system window title bar.",
+        "A CSV file storing numeric values.",
+      ],
+      "Area where chart data, axes, and elements are drawn",
+    ],
+    [
+      "Why should bar charts usually start their numeric value axis at zero?",
+      "Because bar length encodes magnitude, so truncating the baseline visually exaggerates differences.",
+      [
+        "Matplotlib crashes if ymin is not zero.",
+        "Bar charts cannot plot numbers larger than 100.",
+        "Starting above zero makes bars disappear.",
+      ],
+      "Truncated baseline distorts visual bar lengths",
+    ],
+    [
+      "What does a histogram bin represent?",
+      "A numeric interval into which observations are counted or summarized.",
+      [
+        "A trash folder for deleted plots.",
+        "A single categorical text label.",
+        "The legend box at the top right.",
+      ],
+      "Interval into which numerical observations are counted",
+    ],
+    [
+      "Why must you clearly define what error bars represent on a chart?",
+      "Viewers must know whether bars show raw standard deviation, standard error, or confidence intervals.",
+      [
+        "All error bars mean the exact same mathematical quantity.",
+        "Error bars are purely decorative lines.",
+        "Matplotlib automatically labels the statistical method.",
+      ],
+      "Viewer must know if SD, SE, or confidence interval",
+    ],
+    [
+      "Why share y-axes (sharey=True) across comparable subplot panels?",
+      "So equal numeric values occupy identical visual heights across panels for fair comparison.",
+      [
+        "It hides the y-axis numbers completely.",
+        "It forces every panel to plot identical data.",
+        "Matplotlib forbids independent axes.",
+      ],
+      "Equal values occupy equal visual distances",
+    ],
+    [
+      "Why inspect an exported PNG/SVG chart after calling fig.savefig()?",
+      "Exported layout, DPI, margins, and text clipping can differ from the interactive preview.",
+      [
+        "savefig() always inverts all chart colors.",
+        "Exported PNGs remove all plotted data lines.",
+        "Interactive windows always match 300 DPI exports identically.",
+      ],
+      "Exported layout and text rendering may differ",
+    ],
+  ],
+  "power-bi": [
+    [
+      "What are the core stages of a Power BI reporting workflow?",
+      "Prepare and transform data (Power Query), model relationships and DAX measures, then design and validate visuals.",
+      [
+        "Draw charts first, then invent numbers later.",
+        "Export screenshots to Word without connecting data.",
+        "Skip relationships and copy every column into one chart.",
+      ],
+      "Prepare data, model measures, design and validate",
+    ],
+    [
+      "What is M in Power BI?",
+      "The formula language used to express Power Query data transformation steps.",
+      [
+        "A shortcut for maximizing report windows.",
+        "The database server hosting Power BI Service.",
+        "A chart type for geographic maps.",
+      ],
+      "Language expressing Power Query transformation steps",
+    ],
+    [
+      "Why define the fact table grain clearly in a star schema?",
+      "It defines what each single row represents and prevents accidental double-counting or wrong aggregations.",
+      [
+        "Star schemas only allow one dimension table.",
+        "Fact grain determines dashboard font sizes.",
+        "Defining grain removes the need for a Date table.",
+      ],
+      "Defines what each row represents and prevents bad aggs",
+    ],
+    [
+      "Why use DAX Measures instead of static calculated columns for dynamic KPIs?",
+      "Measures recalculate dynamically on the fly according to the user's current slicer and visual filter context.",
+      [
+        "Measures permanently duplicate every row in RAM.",
+        "Calculated columns cannot use arithmetic operators.",
+        "Measures ignore all slicers on a report page.",
+      ],
+      "Recalculate dynamically under current filters",
+    ],
+    [
+      "What does the DAX CALCULATE() function do?",
+      "It evaluates an expression inside a modified filter context.",
+      [
+        "It deletes rows from the underlying SQL database.",
+        "It refreshes the Power BI Desktop installation.",
+        "It exports tables to Excel.",
+      ],
+      "Evaluates an expression in modified filter context",
+    ],
+    [
+      "Does hiding a column in a Power BI report view enforce data security?",
+      "No — hiding fields is only for UI tidiness; real security requires Row-Level Security (RLS) and service permissions.",
+      [
+        "Yes — hidden columns are completely inaccessible to all users.",
+        "Yes — hiding a column encrypts the source database.",
+        "Power BI does not support Row-Level Security.",
+      ],
+      "No, use RLS and proper model/service permissions",
+    ],
+  ],
+  tableau: [
+    [
+      "What is a Tableau worksheet?",
+      "A single visual analytical view built from fields placed on shelves and mark encodings.",
+      [
+        "An Excel macro script.",
+        "A raw SQL table backup.",
+        "A slideshow of static screenshots only.",
+      ],
+      "Single visual view built from fields and marks",
+    ],
+    [
+      "Why distinguish row-level calculations from aggregate calculations in Tableau?",
+      "A ratio computed row-by-row and summed can differ completely from the ratio of the group's totals (e.g., SUM(Profit)/SUM(Sales)).",
+      [
+        "Row-level and aggregate ratios always produce the exact same number.",
+        "Tableau does not support SUM() inside calculated fields.",
+        "Aggregate calculations only work on text strings.",
+      ],
+      "Row ratio differs from ratio of group aggregates",
+    ],
+    [
+      "Why verify relationship cardinality when combining tables in Tableau?",
+      "Wrong cardinality assumptions or unexpected duplicate keys can silently multiply rows and distort aggregations.",
+      [
+        "Tableau can only connect to a single flat table.",
+        "Cardinality controls chart background colors.",
+        "Duplicate keys always improve dashboard speed.",
+      ],
+      "Wrong assumptions or duplicate keys distort aggs",
+    ],
+    [
+      "Does changing a Tableau parameter value automatically filter a worksheet?",
+      "No — a parameter is just an input variable until a calculated field, filter, or action explicitly uses it.",
+      [
+        "Yes — creating any parameter filters all dashboards immediately.",
+        "Yes — parameters permanently delete excluded rows from the CSV.",
+        "Parameters can only store dates.",
+      ],
+      "No, a calculation or filter must reference it",
+    ],
+    [
+      "Why examine Tableau's order of operations when writing FIXED LOD expressions?",
+      "Standard dimension filters execute AFTER FIXED LOD, whereas Context filters execute BEFORE FIXED LOD.",
+      [
+        "FIXED LOD expressions ignore all data sources.",
+        "Every filter runs at the exact same moment in Tableau.",
+        "Order of operations only affects font rendering.",
+      ],
+      "Filters may execute before or after FIXED LOD",
+    ],
+    [
+      "Why configure addressing and partitioning carefully for Tableau table calculations?",
+      "Table calculations like Running Total or Rank depend directly on how marks are grouped and ordered in the view.",
+      [
+        "Table calculations always compute the grand total only.",
+        "Partitioning deletes fields from the Marks card.",
+        "Addressing changes database user passwords.",
+      ],
+      "Table calculations depend on view mark organization",
+    ],
+  ],
+  "data-cleaning": [
+    [
+      "What is data profiling at the start of a cleaning workflow?",
+      "Examining dataset properties — schema, dtypes, null rates, distributions, and anomalies — before modifying data.",
+      [
+        "Deleting half the rows before looking at the columns.",
+        "Building a Power BI dashboard without checking data types.",
+        "Renaming every column to col1, col2, col3.",
+      ],
+      "Examining dataset structure, distributions, and quality",
+    ],
+    [
+      "Why is a missing value (NULL/NaN) fundamentally different from zero?",
+      "Missing indicates information is unavailable or unrecorded, whereas zero is a real observed measurement.",
+      [
+        "Missing values and zero always have the exact same meaning.",
+        "Replacing all missing ages or prices with 0 never biases averages.",
+        "Zero cannot be stored in numeric columns.",
+      ],
+      "Missing means unavailable; zero is an observed value",
+    ],
+    [
+      "Why distinguish failed type conversions from originally missing values?",
+      "They represent different data quality issues — formatting/parsing errors versus absent records — needing different fixes.",
+      [
+        "Silently turning broken strings into blanks hides nothing.",
+        "Failed conversions only happen in integer ID columns.",
+        "Both should always be replaced with 999.",
+      ],
+      "Reflect different issues needing different handling",
+    ],
+    [
+      "Why define the table's exact grain before deduplicating rows?",
+      "Grain determines whether repeated key values are legitimate separate events or true duplicate errors.",
+      [
+        "Deduplication should always drop every row sharing a date.",
+        "Grain only matters for SQL views, not Pandas.",
+        "Defining grain removes the need to check primary keys.",
+      ],
+      "Determines if repeats are legitimate or erroneous",
+    ],
+    [
+      "Does a statistical outlier flag automatically prove a data point is wrong?",
+      "No — it signals an unusual observation that requires domain and contextual review before altering or removing.",
+      [
+        "Yes — every outlier must be deleted immediately.",
+        "Yes — genuine real-world events never produce extreme values.",
+        "Outliers only exist in text columns.",
+      ],
+      "No, signals observation needing contextual review",
+    ],
+    [
+      "Why reconcile totals and row counts right after joining tables in a cleaning pipeline?",
+      "Unexpected duplicate keys or unmatched records can silently inflate totals or drop valid rows.",
+      [
+        "Joins always preserve exact row counts automatically.",
+        "Reconciliation is only needed for small 10-row CSVs.",
+        "Checking totals slows down analysis without catching bugs.",
+      ],
+      "Catches duplicate inflation or silently lost rows",
+    ],
+  ],
+  "data-visualization": [
+    [
+      "Why should every data visualization begin with the decision or analytical question?",
+      "A strong visual answers a specific comparison or decision clearly instead of adding decorative clutter.",
+      [
+        "Because 3D pie charts answer every question equally well.",
+        "Choosing a chart color comes before knowing the metric.",
+        "Questions should only be decided after publishing a dashboard.",
+      ],
+      "Ensures visual answers a specific decision or comparison",
+    ],
+    [
+      "Why retain denominator counts when plotting a percentage rate over time?",
+      "A rate alone hides sample size volatility and changes in the eligible population.",
+      [
+        "Denominators make percentage charts unreadable.",
+        "A 50% rate from 2 users is identical in reliability to 50% from 2,000 users.",
+        "Rates never depend on denominators.",
+      ],
+      "Rate alone hides sample size and eligibility",
+    ],
+    [
+      "Why show distributions (histograms/boxplots) rather than relying solely on averages?",
+      "Very different spreads, skews, clusters, and outliers can share the exact same mean.",
+      [
+        "Averages always capture outliers and skew completely.",
+        "Distributions can only be plotted for two data points.",
+        "Boxplots cannot display medians.",
+      ],
+      "Different spreads and outliers can share one mean",
+    ],
+    [
+      "Why avoid encoding critical chart distinctions using color alone?",
+      "Color-vision deficiency, glare, and grayscale printing can make color-only distinctions unreadable.",
+      [
+        "Charts should never use any color at all.",
+        "Direct labels and line styles confuse readers.",
+        "Everyone perceives red and green identically.",
+      ],
+      "Accessible for color-vision deficiency and grayscale",
+    ],
+    [
+      "What makes an analytical dashboard truly actionable?",
+      "It connects clear, trustworthy metrics and comparisons directly to a defined decision or investigation.",
+      [
+        "Packing 25 animated gauges onto one crowded screen.",
+        "Hiding axis units and date ranges.",
+        "Using bright rainbow gradients on every bar.",
+      ],
+      "Connects clear metrics to a defined decision",
+    ],
+    [
+      "Why reconcile every chart's displayed values against the underlying source data before sharing?",
+      "Even a polished, attractive visualization will mislead stakeholders if its underlying numbers or filters are wrong.",
+      [
+        "Clean typography automatically guarantees accurate numbers.",
+        "Chart tools never apply accidental filters or aggregations.",
+        "Reconciliation is unnecessary once a chart looks neat.",
+      ],
+      "Polished visuals can still misrepresent wrong values",
+    ],
+  ],
+  "business-analytics": [
+    [
+      "Why define exact metric grain and denominator before computing a business KPI?",
+      "Consistent definitions prevent double-counting and make comparisons across periods or teams trustworthy.",
+      [
+        "Different teams should invent different revenue formulas.",
+        "Denominators only matter in academic math.",
+        "Grain is chosen automatically by slide decks.",
+      ],
+      "Prevents double counting and ensures valid comparisons",
+    ],
+    [
+      "Is an observed metric difference between two customer groups automatically proof of cause?",
+      "No — self-selection, seasonality, or confounding factors may explain the difference.",
+      [
+        "Yes — any gap between two groups proves direct causation.",
+        "Yes — observational charts replace randomized experiments.",
+        "Confounding variables never occur in business data.",
+      ],
+      "No, confounding and alternative explanations may exist",
+    ],
+    [
+      "What is the denominator for an overall end-to-end funnel conversion rate?",
+      "The first-stage eligible population entering the top of the funnel.",
+      [
+        "Only users who already completed the final step.",
+        "The total number of columns in the events table.",
+        "Users who bounced before entering the funnel.",
+      ],
+      "First-stage eligible population",
+    ],
+    [
+      "In a cohort retention table, why leave future unobserved weeks blank instead of filling them with 0%?",
+      "Those future weeks have not happened yet, so filling 0% falsely makes recent cohorts look like total churn.",
+      [
+        "Zero and unobserved mean the same thing in retention.",
+        "Recent cohorts always have 0% retention.",
+        "Blank cells break spreadsheet software.",
+      ],
+      "Future weeks are unobserved, not zero retention",
+    ],
+    [
+      "Why use chronological (time-based) validation when evaluating business forecasts?",
+      "It prevents future observations from leaking into past training windows so forecast accuracy stays realistic.",
+      [
+        "Random shuffling always improves time-series realism.",
+        "Forecasts should be evaluated on the training rows only.",
+        "Chronological splits ignore seasonality.",
+      ],
+      "Prevents future data leaking into past predictions",
+    ],
+    [
+      "Why monitor data freshness and completeness alongside business KPIs?",
+      "Delayed or partial pipeline loads can create false KPI drops or spikes that mislead decisions.",
+      [
+        "Missing yesterday's orders never affects weekly revenue charts.",
+        "KPI dashboards automatically fix broken upstream pipelines.",
+        "Freshness only matters once per year.",
+      ],
+      "Pipeline gaps can create misleading KPI changes",
+    ],
+  ],
+  "data-engineering": [
+    [
+      "What distinguishes batch data processing from streaming data processing?",
+      "Batch processes bounded collections on a schedule; streaming continuously handles unbounded ongoing events.",
+      [
+        "Batch only uses JSON; streaming only uses Excel.",
+        "Streaming cannot handle timestamps.",
+        "Batch and streaming mean the exact same architecture.",
+      ],
+      "Batch handles bounded sets; streaming handles ongoing events",
+    ],
+    [
+      "Why define explicit schemas on ingestion instead of relying purely on schema inference?",
+      "Inferred data types can change unexpectedly across incoming files and break downstream tables.",
+      [
+        "Explicit schemas prevent reading Parquet or CSV files.",
+        "Type inference always guesses IDs with leading zeros accurately.",
+        "Schemas are only used by frontend CSS.",
+      ],
+      "Inferred types may shift unexpectedly across files",
+    ],
+    [
+      "Why preserve rejected or malformed rows in a quarantine/dead-letter layer during ETL?",
+      "They allow auditing, root-cause investigation, and safe reprocessing without silently losing data.",
+      [
+        "Silently dropping bad rows guarantees perfect analytics.",
+        "Quarantine tables automatically delete production warehouses.",
+        "Malformed rows never occur in real pipelines.",
+      ],
+      "Allows auditing and fixes without silent data loss",
+    ],
+    [
+      "What does idempotency mean in data engineering pipelines and backfills?",
+      "Repeating the same logical pipeline run produces the exact same final table state without duplicate rows.",
+      [
+        "Appending duplicate rows every time a job retries.",
+        "Running a pipeline only once manually on a laptop.",
+        "Disabling retries on transient network errors.",
+      ],
+      "Repeating operation yields same result without duplicates",
+    ],
+    [
+      "What is event time in streaming data systems?",
+      "The timestamp when an event actually occurred at its source, independent of when it arrived or was processed.",
+      [
+        "The time a developer deployed the Kafka cluster.",
+        "The current clock time of the dashboard viewer's browser.",
+        "Always identical to ingestion time even for offline mobile events.",
+      ],
+      "Time event occurred, independent of arrival time",
+    ],
+    [
+      "Why maintain data lineage in a modern data platform?",
+      "It traces where analytical values originated and helps diagnose upstream errors or downstream impact rapidly.",
+      [
+        "Lineage hides which source tables feed executive dashboards.",
+        "Lineage replaces unit tests and access controls.",
+        "Lineage only tracks chart font families.",
+      ],
+      "Traces data origin and helps diagnose pipeline errors",
+    ],
+  ],
+
+  // === 10. DATABASE MANAGEMENT ===
+  "dbms-fundamentals": [
+    [
+      "What is the primary role of a DBMS (Database Management System)?",
+      "It provides controlled facilities for storing, querying, updating, and maintaining structured data reliably.",
+      [
+        "It replaces the operating system's display driver.",
+        "It only opens plain text files one line at a time without concurrency.",
+        "It deletes historical data every time a user reads a table.",
+      ],
+      "Controlled storage, querying, updating, and maintenance",
+    ],
+    [
+      "What is physical data independence in DBMS architecture?",
+      "The logical schema and applications do not need to change when internal physical storage details change.",
+      [
+        "Storing databases only on printed paper.",
+        "Changing every application query whenever an index is added.",
+        "Removing all primary keys from relational tables.",
+      ],
+      "Logical schema unchanged when physical storage changes",
+    ],
+    [
+      "What does referential integrity ensure in a relational database?",
+      "Every non-null foreign key value identifies an existing valid referenced key in the parent table.",
+      [
+        "Every table must have at least 100 columns.",
+        "Foreign keys are allowed to point to deleted nonexistent rows.",
+        "All text fields must be stored in uppercase.",
+      ],
+      "Non-null foreign key matches an existing referenced key",
+    ],
+    [
+      "What does Atomicity mean in ACID transactions?",
+      "All operations inside a transaction either take effect completely or none of them take effect at all.",
+      [
+        "Transactions split writes into half-finished partial updates.",
+        "Only one user can ever read a database per day.",
+        "Tables automatically compress text strings.",
+      ],
+      "All transaction effects apply or none apply",
+    ],
+    [
+      "Why should you NOT create an index on every single column of a table?",
+      "Extra indexes consume storage, slow down INSERT/UPDATE/DELETE writes, and may never help real queries.",
+      [
+        "Databases forbid creating more than one index per database.",
+        "Indexes always make SELECT queries slower.",
+        "Indexes delete NULL values automatically.",
+      ],
+      "Extra indexes cost storage and slow writes",
+    ],
+    [
+      "Why must database backups be tested by actually restoring them?",
+      "A backup is only useful if you have verified it restores cleanly into a valid, usable database.",
+      [
+        "Backup files cannot be stored on cloud drives.",
+        "Restoring deletes the production database automatically.",
+        "Creating a backup guarantees zero corruption forever.",
+      ],
+      "Proves backup recovers into a valid usable database",
+    ],
+  ],
+  rdbms: [
+    [
+      "What is a tuple in the relational database model?",
+      "A single row representing one record instance of the attributes in a relation (table).",
+      [
+        "A column data type such as INTEGER.",
+        "A SQL syntax error message.",
+        "The server port number of a database.",
+      ],
+      "A row representing one record in a relation",
+    ],
+    [
+      "What is a composite key in an RDBMS?",
+      "A key formed from two or more attributes combined together to uniquely identify a row.",
+      [
+        "A password containing both letters and numbers.",
+        "A single auto-increment integer ID.",
+        "A foreign key that allows duplicate NULLs only.",
+      ],
+      "Two or more attributes together identifying a row",
+    ],
+    [
+      "Why does Second Normal Form (2NF) remove partial dependencies?",
+      "Partial dependencies repeat facts about only part of a composite key, causing redundant data and update anomalies.",
+      [
+        "To increase duplicated data across tables.",
+        "Because RDBMS engines cannot store composite keys.",
+        "To remove all foreign keys from the schema.",
+      ],
+      "Eliminates repeated facts and avoidable anomalies",
+    ],
+    [
+      "What stricter rule does BCNF (Boyce-Codd Normal Form) impose beyond 3NF?",
+      "Every determinant of a nontrivial functional dependency must be a superkey.",
+      [
+        "Every table can have at most two columns.",
+        "No table may contain numeric values.",
+        "All columns must allow NULL values.",
+      ],
+      "Every nontrivial determinant must be a superkey",
+    ],
+    [
+      "In a LEFT JOIN, why count a non-null right-side key (COUNT(r.id)) instead of COUNT(*)?",
+      "Unmatched left rows are kept with NULL right-side columns, so COUNT(r.id) counts only real matches while COUNT(*) counts unmatched rows as 1.",
+      [
+        "COUNT(*) does not work with LEFT JOIN.",
+        "COUNT(r.id) counts NULL values twice.",
+        "Both always return the exact same number.",
+      ],
+      "Unmatched rows have NULL right keys so COUNT(key) excludes them",
+    ],
+    [
+      "What is serializability in concurrent RDBMS transactions?",
+      "The final outcome of concurrent transactions is equivalent to executing them in some sequential serial order.",
+      [
+        "Saving tables as JSON strings.",
+        "Running all queries without transactions.",
+        "Allowing dirty reads from uncommitted transactions.",
+      ],
+      "Concurrent outcome equals some serial ordering",
+    ],
+  ],
+  "database-management::sql": [
+    [
+      "What is DDL (Data Definition Language) in SQL?",
+      "SQL statements (like CREATE, ALTER, DROP) that define and modify the structure of database objects.",
+      [
+        "Statements that only read rows with SELECT.",
+        "A programming language for styling web pages.",
+        "A backup compression algorithm.",
+      ],
+      "Specifies structure of database objects",
+    ],
+    [
+      "What is DML (Data Manipulation Language) in SQL?",
+      "SQL statements (like INSERT, UPDATE, DELETE) that add, modify, or remove records inside tables.",
+      [
+        "Commands that install database servers.",
+        "Rules for naming database users only.",
+        "Statements that only drop entire schemas.",
+      ],
+      "Inserts, updates, or removes table records",
+    ],
+    [
+      "How do you properly test whether a column value is NULL in SQL?",
+      "Use IS NULL or IS NOT NULL (never = NULL or != NULL).",
+      [
+        "Use column = NULL.",
+        "Use column == 'undefined'.",
+        "Use column = 0.",
+      ],
+      "Use IS NULL or IS NOT NULL",
+    ],
+    [
+      "What is a CTE (Common Table Expression) defined with WITH in SQL?",
+      "A temporary named query expression scoped to a single SQL statement for clarity and modular steps.",
+      [
+        "A permanent table saved on disk forever.",
+        "An automatic database backup schedule.",
+        "A user password encryption rule.",
+      ],
+      "Named query expression scoped to a statement",
+    ],
+    [
+      "What is a SQL View?",
+      "A saved named query that presents a reusable logical representation of underlying table data.",
+      [
+        "A physical copy of the entire hard drive.",
+        "A CSS layout grid in a web browser.",
+        "A command that deletes duplicate indexes.",
+      ],
+      "Named query presenting a logical data representation",
+    ],
+    [
+      "Why must database client code use parameter binding for user-supplied values in SQL?",
+      "Parameter binding keeps user values strictly separate from SQL syntax, preventing SQL injection.",
+      [
+        "String concatenation is safer than parameter binding.",
+        "Parameter binding skips WHERE clauses.",
+        "SQL databases cannot accept text inputs without concatenation.",
+      ],
+      "Keeps user-supplied values separate from SQL syntax",
+    ],
+  ],
+  mysql: [
+    [
+      "What is InnoDB in MySQL?",
+      "MySQL's default storage engine supporting ACID transactions, row-level locking, and foreign key integrity.",
+      [
+        "A graphical web browser for editing HTML.",
+        "A temporary CSV file format.",
+        "A command-line password generator.",
+      ],
+      "MySQL storage engine supporting ACID transactions and integrity",
+    ],
+    [
+      "What does AUTO_INCREMENT provide on a MySQL integer primary key column?",
+      "It automatically generates and assigns a new sequential numeric identifier when inserting a row.",
+      [
+        "It automatically increases every price column by 10%.",
+        "It deletes old rows once a table reaches 100 entries.",
+        "It encrypts string columns automatically.",
+      ],
+      "Automatically assigns a new numeric identifier",
+    ],
+    [
+      "In MySQL, what triggers the UPDATE branch of INSERT ... ON DUPLICATE KEY UPDATE?",
+      "A duplicate primary key or unique key conflict with an existing row.",
+      [
+        "Any NULL value in a non-unique comment column.",
+        "Running a standard SELECT query.",
+        "Dropping an unrelated view.",
+      ],
+      "Duplicate primary or unique key conflict",
+    ],
+    [
+      "What does running EXPLAIN before a MySQL SELECT statement help you assess?",
+      "The query optimizer's chosen access paths, index usage, join order, and execution strategy.",
+      [
+        "It automatically rewrites your entire database schema.",
+        "It prints the table rows in reverse alphabetical order.",
+        "It permanently deletes slow rows.",
+      ],
+      "Optimizer's selected access paths and execution strategy",
+    ],
+    [
+      "What is a stored procedure in MySQL?",
+      "Named database-side logic stored inside MySQL that can accept parameters and be invoked by clients.",
+      [
+        "A static backup file copied onto a USB drive.",
+        "A frontend JavaScript alert box.",
+        "A table column with DEFAULT 0.",
+      ],
+      "Named database-side logic callable with parameters",
+    ],
+    [
+      "Why create a dedicated least-privilege MySQL account for running backups?",
+      "It limits the backup credential strictly to approved read/backup privileges instead of exposing full root access.",
+      [
+        "Because root accounts cannot read tables.",
+        "Backup accounts automatically double disk speed.",
+        "Separate accounts disable SSL connections.",
+      ],
+      "Limits credential privileges to approved backup tasks",
+    ],
+  ],
+  postgresql: [
+    [
+      "What is a schema in PostgreSQL?",
+      "A namespace inside a database that organizes tables, views, functions, and other objects cleanly.",
+      [
+        "A separate physical Linux server.",
+        "A single row inside a table.",
+        "A JSON string stored inside a cookie.",
+      ],
+      "Namespace organizing objects within a database",
+    ],
+    [
+      "Why use PostgreSQL's RETURNING clause on INSERT, UPDATE, or DELETE?",
+      "It returns generated IDs or affected row columns directly from the write statement in one round trip.",
+      [
+        "It rolls back the write automatically.",
+        "It restarts the PostgreSQL service.",
+        "It converts SQL output into HTML.",
+      ],
+      "Retrieve affected rows or generated values directly",
+    ],
+    [
+      "When is PostgreSQL's JSONB data type especially useful?",
+      "For structured yet variably shaped attributes that benefit from binary storage, indexing, and JSON querying.",
+      [
+        "When replacing every single normalized foreign key with one giant blob.",
+        "Only when storing binary MP4 video files.",
+        "When you never want to index or filter values.",
+      ],
+      "Structured variable attributes needing JSON querying",
+    ],
+    [
+      "In PostgreSQL's INSERT ... ON CONFLICT DO UPDATE, what does the EXCLUDED table reference?",
+      "The newly proposed row values that conflicted with an existing unique or primary key.",
+      [
+        "Rows permanently deleted last month.",
+        "Users blocked by the firewall.",
+        "Columns omitted from the CREATE TABLE statement.",
+      ],
+      "Proposed row values in ON CONFLICT DO UPDATE",
+    ],
+    [
+      "How does EXPLAIN ANALYZE differ from plain EXPLAIN in PostgreSQL?",
+      "EXPLAIN ANALYZE actually executes the statement and reports real runtime timing and row counts alongside the plan.",
+      [
+        "Plain EXPLAIN deletes the table; EXPLAIN ANALYZE only plans it.",
+        "EXPLAIN ANALYZE never runs the query.",
+        "Both return identical output without timing.",
+      ],
+      "Executes statement and collects actual runtime stats",
+    ],
+    [
+      "What is a materialized view in PostgreSQL?",
+      "A view whose query result is physically stored on disk and refreshed on demand to update its data.",
+      [
+        "A view that runs from scratch on every single SELECT.",
+        "A temporary variable in psql.",
+        "A read-only user role.",
+      ],
+      "Stored query result refreshed to update data",
+    ],
+  ],
+  mongodb: [
+    [
+      "What is BSON in MongoDB?",
+      "MongoDB's binary-encoded serialization format for storing rich structured documents and extra types like ObjectId and Date.",
+      [
+        "A relational SQL join clause.",
+        "A CSS framework for dashboards.",
+        "A plain comma-separated text file.",
+      ],
+      "Binary representation of structured document values",
+    ],
+    [
+      "What does the $set update operator do in MongoDB?",
+      "It updates or adds only the specified fields without overwriting unrelated fields in the matched document.",
+      [
+        "It replaces and wipes the entire document except _id.",
+        "It deletes the entire collection.",
+        "It sorts query results descending.",
+      ],
+      "Assigns specified fields without replacing unrelated ones",
+    ],
+    [
+      "What is a projection in a MongoDB find() query?",
+      "A specification of which document fields should be included or excluded in query results.",
+      [
+        "A chart drawn in Tableau.",
+        "A replica set failover election.",
+        "A command to drop all indexes.",
+      ],
+      "Specifies which document fields a query returns",
+    ],
+    [
+      "Why add $jsonSchema validation to a flexible MongoDB collection?",
+      "To enforce application data contracts at the database layer and reject malformed writes.",
+      [
+        "To turn MongoDB into a read-only file.",
+        "To prevent storing nested objects or arrays.",
+        "To disable indexes on the collection.",
+      ],
+      "Enforces data contracts and rejects invalid writes",
+    ],
+    [
+      "What does the $group stage do inside a MongoDB aggregation pipeline?",
+      "It combines documents sharing a defined _id key and computes accumulator results like $sum, $avg, or $count.",
+      [
+        "It creates a new MongoDB database user.",
+        "It deletes documents matching a filter.",
+        "It renames the collection.",
+      ],
+      "Combines documents by key and computes accumulators",
+    ],
+    [
+      "What is guaranteed to be atomic in a MongoDB single-document update?",
+      "All modifications to that single matched document apply together as one indivisible unit.",
+      [
+        "Updates across 10 unrelated collections without a transaction.",
+        "Deleting a database from two separate servers.",
+        "Client-side UI rendering in React.",
+      ],
+      "All changes apply together to the matched document",
+    ],
+  ],
+  sqlite: [
+    [
+      "What primarily distinguishes SQLite from a client-server DBMS like PostgreSQL or MySQL?",
+      "SQLite is embedded directly inside the application process and reads/writes a local database file with no separate server daemon.",
+      [
+        "SQLite cannot execute SQL SELECT or JOIN queries.",
+        "SQLite requires a cluster of at least 5 cloud servers.",
+        "SQLite does not support ACID transactions.",
+      ],
+      "Embedded in-process accessing a local database file",
+    ],
+    [
+      "Why must PRAGMA foreign_keys = ON be set per connection in SQLite?",
+      "SQLite's foreign-key enforcement setting is connection-specific and defaults to off for backwards compatibility.",
+      [
+        "SQLite never supports foreign keys at all.",
+        "Setting it once permanently disables all indexes.",
+        "PRAGMA statements only work on read-only files.",
+      ],
+      "Foreign-key enforcement is connection-specific",
+    ],
+    [
+      "What does ROLLBACK TO savepoint_name do inside a SQLite transaction?",
+      "It reverts only the changes made after that named savepoint without aborting the entire enclosing transaction.",
+      [
+        "It deletes the entire SQLite database file.",
+        "It permanently commits every change immediately.",
+        "It closes the application process.",
+      ],
+      "Reverts changes after savepoint without ending transaction",
+    ],
+    [
+      "What is the main trade-off of adding an index in SQLite?",
+      "Faster matching SELECT reads at the cost of extra disk space and additional write maintenance.",
+      [
+        "Zero storage cost and faster INSERTs always.",
+        "Indexes disable transactions in WAL mode.",
+        "Indexes prevent ORDER BY queries from working.",
+      ],
+      "Faster reads versus extra storage and write cost",
+    ],
+    [
+      "What is a schema migration in an SQLite-backed application?",
+      "A controlled, versioned change to the database schema or stored data structure across app upgrades.",
+      [
+        "Deleting the user's SQLite file on every restart.",
+        "Copying HTML files to a CDN.",
+        "Renaming a local JavaScript variable.",
+      ],
+      "Controlled change to schema or related stored data",
+    ],
+    [
+      "Why is PRAGMA integrity_check alone NOT a complete substitute for a restore test?",
+      "Structural B-tree validity does not prove that expected application data and business invariants are intact.",
+      [
+        "Because integrity_check deletes backup files.",
+        "Because SQLite backups cannot be restored.",
+        "Integrity checks only verify column names.",
+      ],
+      "Structural validity does not prove app data is intact",
+    ],
+  ],
+  redis: [
+    [
+      "What is TTL (Time To Live) in Redis?",
+      "The remaining lifetime before an expiring key automatically becomes unavailable and is removed.",
+      [
+        "The total number of tables in a SQL database.",
+        "The maximum character length of a Redis password.",
+        "The network port number 6379.",
+      ],
+      "Remaining time before an expiring key disappears",
+    ],
+    [
+      "What is a Redis Hash data structure?",
+      "A collection mapping field names to values stored efficiently under a single Redis key.",
+      [
+        "A one-way cryptographic password hash like SHA-256.",
+        "A sorted leaderboard ranked by floating-point scores.",
+        "A plain comma-separated CSV file.",
+      ],
+      "Maps fields to values within one Redis key",
+    ],
+    [
+      "What distinguishes a Redis Sorted Set (ZSET) from a regular Set?",
+      "Every unique member in a Sorted Set carries a numeric score that determines its sorted rank order.",
+      [
+        "Sorted Sets allow duplicate members with identical names.",
+        "Regular Sets automatically sort strings by creation date.",
+        "Sorted Sets can only hold 10 elements.",
+      ],
+      "Unique members ordered by associated numeric scores",
+    ],
+    [
+      "Why must every Redis cache define a clear invalidation or expiration policy?",
+      "Otherwise cached copies can stay stale and diverge from the authoritative source-of-truth database.",
+      [
+        "Redis automatically syncs itself with every SQL UPDATE.",
+        "Without invalidation Redis refuses to answer GET requests.",
+        "Stale caches automatically improve data accuracy.",
+      ],
+      "Prevents cached data diverging from source of truth",
+    ],
+    [
+      "Does a Redis MULTI/EXEC block provide SQL-style automatic rollback on runtime command errors?",
+      "No — if one queued command fails at runtime (e.g., wrong data type), Redis does NOT roll back the other executed commands.",
+      [
+        "Yes — Redis always rolls back all prior commands identically to PostgreSQL.",
+        "Yes — MULTI automatically restores the previous RDB file.",
+        "No — MULTI only works for DELETE commands.",
+      ],
+      "No, runtime errors do not undo other executed commands",
+    ],
+    [
+      "Why should Redis eviction policies and persistence (RDB/AOF) be designed separately?",
+      "Eviction governs what gets dropped under RAM pressure, while persistence governs how stored state recovers after restarts.",
+      [
+        "Eviction and persistence are the exact same setting.",
+        "Enabling AOF disables maxmemory completely.",
+        "Persistence only applies to expired keys.",
+      ],
+      "Eviction governs memory pressure; persistence governs recovery",
+    ],
+  ],
+  firebase: [
+    [
+      "What is a Cloud Firestore document?",
+      "A structured record of named fields and values stored at a unique document path inside a collection.",
+      [
+        "A Microsoft Word .docx file uploaded to email.",
+        "A fixed SQL table row with no nested fields.",
+        "An HTML stylesheet.",
+      ],
+      "Record of fields at a path inside a collection",
+    ],
+    [
+      "Why use the Firebase Local Emulator Suite during development?",
+      "It lets developers safely test app logic, auth flows, and security rules locally using isolated data without touching production.",
+      [
+        "Emulators deploy straight to live production users.",
+        "Emulators disable all Firestore security rules.",
+        "Firestore cannot run queries in production without emulators.",
+      ],
+      "Test app behavior and rules locally with isolated data",
+    ],
+    [
+      "Why should Firestore Security Rules derive ownership from request.auth.uid rather than a client-supplied userId field?",
+      "Client-sent fields can be spoofed by anyone, whereas request.auth.uid comes from verified server-side authentication.",
+      [
+        "Client fields are always encrypted with the admin key.",
+        "request.auth.uid is slower and less accurate.",
+        "Firestore ignores request.auth in security rules.",
+      ],
+      "Client-supplied owner labels are not proof of authorization",
+    ],
+    [
+      "What does Firestore's onSnapshot() listener provide?",
+      "A realtime subscription that pushes live updates whenever a watched document or query changes.",
+      [
+        "A one-time PNG screenshot of the browser.",
+        "A permanent cold backup to Cloud Storage.",
+        "A way to bypass Firestore security rules.",
+      ],
+      "Realtime subscription to document or query updates",
+    ],
+    [
+      "When should you use a Firestore transaction instead of a simple standalone write?",
+      "When the new write depends on reading existing document data consistently inside one atomic operation.",
+      [
+        "Whenever reading static public catalog text.",
+        "Only when uploading 5 MB PDF files.",
+        "Transactions should replace every single GET request.",
+      ],
+      "When a write depends on reading data atomically",
+    ],
+    [
+      "Why test Firestore Security Rules with both authorized and unauthorized test identities?",
+      "Unverified rules can silently allow unintended access or accidentally reject legitimate user requests.",
+      [
+        "Security rules automatically fix typos when deployed.",
+        "Allowing read/write: if true is safe for all apps.",
+        "Only admin rules need testing.",
+      ],
+      "Catches unintended allows and broken legitimate requests",
+    ],
+  ],
+  supabase: [
+    [
+      "Why is Supabase's public anon client key NOT sufficient authorization by itself?",
+      "The anon key is intentionally public in browsers — PostgreSQL Row-Level Security (RLS) policies and roles must enforce who can access each row.",
+      [
+        "Because the anon key gives full superuser access.",
+        "Because Supabase does not support PostgreSQL RLS.",
+        "Because browsers cannot send HTTP headers.",
+      ],
+      "RLS policies and roles must govern requester access",
+    ],
+    [
+      "In a PostgreSQL/Supabase RLS UPDATE policy, why include a WITH CHECK clause?",
+      "It prevents a user from modifying an authorized old row into an unauthorized new row (such as changing user_id to someone else).",
+      [
+        "WITH CHECK automatically formats SQL indentation.",
+        "USING alone blocks every SELECT query.",
+        "WITH CHECK deletes rows older than 30 days.",
+      ],
+      "Prevents changing an old row into an unauthorized new row",
+    ],
+    [
+      "Why must Supabase's service_role key NEVER be exposed in frontend browser code?",
+      "It carries elevated privileges that bypass Row-Level Security and must stay strictly in trusted server environments.",
+      [
+        "Because browsers reject keys longer than 20 characters.",
+        "Because service_role keys cannot read Postgres tables.",
+        "It only works inside CSS files.",
+      ],
+      "Carries elevated privileges bypassing RLS; server-only",
+    ],
+    [
+      "Why use a deterministic stable ORDER BY (including a unique tiebreaker) for pagination in Supabase?",
+      "It keeps page boundaries predictable so rows are not duplicated or skipped across pages.",
+      [
+        "PostgreSQL returns rows in guaranteed insertion order without ORDER BY.",
+        "Pagination cannot use LIMIT and OFFSET with ORDER BY.",
+        "Unordered queries always sort alphabetically.",
+      ],
+      "Makes page boundaries predictable without duplicates or skips",
+    ],
+    [
+      "Why store private user attachments in a private Supabase Storage bucket rather than a public bucket?",
+      "Private buckets avoid unrestricted public URL access and enforce scoped RLS authorization or short-lived signed URLs.",
+      [
+        "Public buckets cannot store PDFs or images.",
+        "Private buckets compress files to 0 bytes.",
+        "Public buckets automatically delete files after 1 minute.",
+      ],
+      "Avoids public exposure and enforces scoped authorization",
+    ],
+    [
+      "Why version Supabase RLS policies together with table schema migrations?",
+      "Access guarantees must evolve reproducibly alongside table changes across dev, staging, and production.",
+      [
+        "RLS policies never change when new tables are added.",
+        "Migrations automatically disable RLS on all tables.",
+        "Keeping policies only in manual UI clicks is safer.",
+      ],
+      "Access guarantees evolve reproducibly with schema changes",
+    ],
+  ],
+  "database-design": [
+    [
+      "Why define real business rules and invariants BEFORE designing database tables?",
+      "So the schema's keys, relationships, and constraints enforce the actual rules the application depends on.",
+      [
+        "Business rules can only be discovered after launching to production.",
+        "Every application uses the exact same 3 tables.",
+        "Constraints slow down planning so they should be skipped.",
+      ],
+      "Schema must enforce the application's required invariants",
+    ],
+    [
+      "How is a many-to-many (M:N) relationship represented properly in relational tables?",
+      "Using a junction (bridge) table storing foreign keys referencing both participating entities.",
+      [
+        "Storing comma-separated IDs inside a single text column.",
+        "Creating 20 numbered columns like course1, course2, course3.",
+        "Duplicating the entire parent table for every row.",
+      ],
+      "Junction table referencing both participating entities",
+    ],
+    [
+      "What is a surrogate key in database design?",
+      "An artificial, stable system-generated identifier (like an auto-increment ID or UUID) independent of changeable business attributes.",
+      [
+        "A user's mutable email address or phone number.",
+        "A foreign key pointing to nothing.",
+        "A temporary table alias.",
+      ],
+      "Artificial stable identifier independent of business attributes",
+    ],
+    [
+      "Why normalize a transactional OLTP database schema?",
+      "It eliminates redundant repeated facts and prevents insert, update, and delete anomalies.",
+      [
+        "To duplicate customer names into 15 different tables.",
+        "To prevent using JOIN queries.",
+        "To make every column store unstructured JSON.",
+      ],
+      "Prevents repeated facts and inconsistent update anomalies",
+    ],
+    [
+      "Why choose foreign-key ON DELETE actions (RESTRICT, CASCADE, SET NULL) deliberately?",
+      "They control whether dependent records and audit history are protected, cleaned up, or preserved safely when a parent is deleted.",
+      [
+        "ON DELETE CASCADE is always safe for financial invoices.",
+        "Foreign keys never affect delete operations.",
+        "DELETE actions only change index sorting.",
+      ],
+      "Controls how dependent records and history are handled",
+    ],
+    [
+      "Why design database indexes directly from real query workloads?",
+      "Effective indexes depend on actual WHERE filters, JOIN keys, ORDER BY clauses, and data selectivity — not guesswork.",
+      [
+        "Every column should have its own separate index automatically.",
+        "Indexes never depend on query filter order.",
+        "Workload patterns cannot be measured with EXPLAIN.",
+      ],
+      "Useful indexes depend on actual filters, joins, and ordering",
+    ],
+  ],
+  "database-security": [
+    [
+      "What are the three pillars of the CIA triad in database security?",
+      "Confidentiality, Integrity, and Availability.",
+      [
+        "Compression, Indexing, and Automation.",
+        "Caching, Insertion, and Aggregation.",
+        "Columns, Integers, and Arrays.",
+      ],
+      "Confidentiality, integrity, and availability",
+    ],
+    [
+      "What does the principle of Least Privilege mean for database accounts?",
+      "Grant every application or user account only the minimum permissions strictly required for its legitimate task.",
+      [
+        "Give every microservice full superuser / root privileges.",
+        "Share one admin password across all developers and apps.",
+        "Remove all passwords from internal databases.",
+      ],
+      "Grant only minimum access required for the task",
+    ],
+    [
+      "Why enforce authorization rules on the server or inside database RLS policies rather than only in frontend UI code?",
+      "Client UI code can be bypassed or modified by attackers, so the trusted backend/database boundary must verify permissions independently.",
+      [
+        "Hiding a button in React makes the backend API unreachable.",
+        "Databases cannot verify user ownership.",
+        "Frontend JavaScript is impossible to inspect in DevTools.",
+      ],
+      "Trusted server/DB boundary must independently verify access",
+    ],
+    [
+      "How does password hashing fundamentally differ from encryption?",
+      "Hashing is a one-way function for verifying secrets; encryption is reversible to recover original data with an authorized key.",
+      [
+        "Encryption cannot be decrypted; hashing is easily reversed.",
+        "Both mean storing plaintext passwords in Base64.",
+        "Hashing is only used for network TLS cables.",
+      ],
+      "Hashing is one-way verification; encryption is reversible with key",
+    ],
+    [
+      "Why must database audit logs themselves be protected against tampering and unauthorized access?",
+      "Audit logs may contain sensitive operational metadata and serve as critical forensic evidence during incident review.",
+      [
+        "Audit logs should be world-writable so users can edit them.",
+        "Deleting audit logs daily improves security investigations.",
+        "Audit logs never record failed logins or schema changes.",
+      ],
+      "Protect sensitive metadata and preserve forensic evidence",
+    ],
+    [
+      "Why validate application invariants after restoring a database backup?",
+      "A structurally valid restored database could still be stale, missing recent records, or violate expected application rules.",
+      [
+        "Restoring a backup automatically runs all frontend unit tests.",
+        "Database files never become stale or incomplete.",
+        "Application checks only apply to NoSQL databases.",
+      ],
+      "Structurally valid DB may still miss expected records",
+    ],
+  ],
+
+  // === 11. CLOUD COMPUTING & DEVOPS ===
+  "cloud-computing-fundamentals": [
+    [
+      "What is elasticity in cloud computing?",
+      "The ability to scale compute and infrastructure resources up or down automatically as demand changes.",
+      [
+        "Buying physical servers for five years upfront.",
+        "Running every application on a single laptop.",
+        "Disabling automatic backups during traffic spikes.",
+      ],
+      "Adjust resources automatically as demand changes",
+    ],
+    [
+      "What is PaaS (Platform as a Service)?",
+      "A managed cloud platform that provides application runtime and underlying infrastructure services so teams focus on code.",
+      [
+        "Renting only raw power cables and cooling racks.",
+        "Manually installing Linux kernels on bare-metal disks.",
+        "A finished consumer email app with zero custom code.",
+      ],
+      "Managed platform providing runtime and infrastructure",
+    ],
+    [
+      "How do Virtual Machines (VMs) and containers fundamentally differ?",
+      "VMs run full separate guest operating system kernels, whereas containers share the host OS kernel.",
+      [
+        "Containers require separate physical servers for each app.",
+        "VMs share the exact same OS kernel with zero isolation.",
+        "Containers cannot run Linux web servers.",
+      ],
+      "VMs run separate guest kernels; containers share host kernel",
+    ],
+    [
+      "What does a cloud load balancer do?",
+      "It distributes eligible incoming traffic across multiple healthy backend service instances.",
+      [
+        "It stores raw user passwords in plain text.",
+        "It replaces DNS domain registration.",
+        "It shuts down all healthy instances during peak load.",
+      ],
+      "Routes eligible requests among healthy instances",
+    ],
+    [
+      "What is the cloud Shared Responsibility Model?",
+      "A clear division of security and operational responsibilities between the cloud provider and the customer.",
+      [
+        "The cloud provider secures your buggy app code and leaked API keys automatically.",
+        "Customers physically maintain cloud provider data center roofs.",
+        "Nobody is responsible for IAM permissions.",
+      ],
+      "Division of security duties between provider and customer",
+    ],
+    [
+      "Why must disaster recovery plans and backups be tested via actual restoration?",
+      "Having a backup file or architecture diagram alone does not prove restoration truly succeeds within RTO/RPO targets.",
+      [
+        "Backups automatically test themselves every second.",
+        "Testing recovery deletes the production cluster.",
+        "Cloud regions never experience outages.",
+      ],
+      "Backup design alone does not prove restoration succeeds",
+    ],
+  ],
+  "linux-administration": [
+    [
+      "What is the Linux shell?",
+      "A command-line interpreter used to interact with the operating system and automate tasks.",
+      [
+        "A physical metal cover around a server rack.",
+        "A graphics card driver.",
+        "A web browser plugin.",
+      ],
+      "Command interpreter interacting with the OS",
+    ],
+    [
+      "What file permissions does chmod 600 set in Linux?",
+      "The file owner can read and write (6), while group and others have zero permissions (0, 0).",
+      [
+        "Everyone on the system can read, write, and execute the file.",
+        "Only root can delete the file while everyone executes it.",
+        "Nobody including the owner can read the file.",
+      ],
+      "Owner read/write; group and others have no permission",
+    ],
+    [
+      "What is a PID in Linux process management?",
+      "A unique numeric Process Identifier assigned by the kernel to a running process.",
+      [
+        "A file's byte size on disk.",
+        "A network IPv4 address.",
+        "A systemd log directory.",
+      ],
+      "Numeric identifier for a process",
+    ],
+    [
+      "What is the difference between systemctl start and systemctl enable?",
+      "start activates a service immediately right now; enable configures it to start automatically on future boots.",
+      [
+        "enable runs the service once and deletes it after reboot.",
+        "Both commands do the exact same thing.",
+        "start permanently uninstalls the systemd unit.",
+      ],
+      "start runs now; enable configures automatic boot startup",
+    ],
+    [
+      "What is the loopback interface (127.0.0.1 / localhost) used for in Linux networking?",
+      "Internal network communication strictly within the same host, such as local service and development testing.",
+      [
+        "Exposing private databases to the public internet.",
+        "Connecting directly to remote cloud load balancers.",
+        "Replacing DNS globally.",
+      ],
+      "Communication strictly within the same host",
+    ],
+    [
+      "Why should shell variables be wrapped in double quotes (\"$VAR\") in Bash scripts?",
+      "Quoting preserves exact argument boundaries and prevents unintended word splitting or wildcard glob expansion.",
+      [
+        "Unquoted variables cannot contain letters.",
+        "Double quotes make variables read-only forever.",
+        "Quoting disables variable expansion completely.",
+      ],
+      "Preserves boundaries and avoids splitting or globbing",
+    ],
+  ],
+  "git-and-github": [
+    [
+      "What is a Git commit?",
+      "A recorded immutable project snapshot storing changed tree state, metadata, author, and parent commit history.",
+      [
+        "An unsaved draft file sitting only in RAM.",
+        "A temporary GitHub issue comment.",
+        "A folder excluded by .gitignore.",
+      ],
+      "Recorded project snapshot with metadata and parent history",
+    ],
+    [
+      "What does the Git staging area (index) contain?",
+      "The exact file changes selected via git add for inclusion in the next commit.",
+      [
+        "Deleted repositories from remote GitHub servers.",
+        "Every untracked temporary build file automatically.",
+        "Only merge conflicts from closed branches.",
+      ],
+      "Selected changes prepared for the next commit",
+    ],
+    [
+      "Why should you avoid rewriting shared commit history (e.g., force-pushing rebased main commits)?",
+      "Collaborators' local branches depend on existing commit hashes and ancestry, causing painful conflicts and lost work.",
+      [
+        "Git forbids using git rebase on local private branches too.",
+        "Rewriting history doubles repository disk speed.",
+        "Commit hashes never change after a rebase.",
+      ],
+      "Collaborators depend on existing commit IDs and ancestry",
+    ],
+    [
+      "How does git fetch differ from git pull?",
+      "git fetch downloads remote commits and updates remote-tracking refs without automatically merging them into your working branch.",
+      [
+        "git fetch deletes your local branch immediately.",
+        "git fetch automatically pushes local commits to GitHub.",
+        "Both commands behave identically in every case.",
+      ],
+      "Downloads remote updates without automatic integration",
+    ],
+    [
+      "What does git revert do?",
+      "It creates a brand-new commit that safely reverses the changes introduced by a chosen earlier commit without erasing history.",
+      [
+        "It permanently erases the repository's entire commit log.",
+        "It force-deletes remote GitHub pull requests.",
+        "It removes .gitignore rules.",
+      ],
+      "Creates a new commit reversing an earlier commit",
+    ],
+    [
+      "Why use GitHub Pull Requests before merging into main?",
+      "They enable structured code review, discussion, and automated CI test checks before integrating changes.",
+      [
+        "Pull requests skip all automated testing.",
+        "They replace local Git commits completely.",
+        "Pull requests automatically deploy broken code to production.",
+      ],
+      "Supports discussion, code review, and automated CI checks",
+    ],
+  ],
+  aws: [
+    [
+      "What is an AWS Availability Zone (AZ)?",
+      "One or more discrete, physically isolated data centers within an AWS Region used to design fault-tolerant high availability.",
+      [
+        "An entire continent containing multiple unrelated clouds.",
+        "A single EC2 virtual CPU core.",
+        "A public S3 file URL.",
+      ],
+      "Isolated infrastructure location inside an AWS Region",
+    ],
+    [
+      "What is an AMI (Amazon Machine Image) in AWS EC2?",
+      "A reusable launch template specifying the OS, software packages, and configuration used to boot an EC2 instance.",
+      [
+        "An IAM user's secret password.",
+        "A DNS A-record inside Route 53.",
+        "A billing invoice PDF.",
+      ],
+      "Launch image specifying software and config for EC2",
+    ],
+    [
+      "What does an Amazon VPC (Virtual Private Cloud) provide?",
+      "A logically isolated virtual network environment where you control IP ranges, subnets, route tables, and security groups.",
+      [
+        "A public file-sharing website open to everyone.",
+        "A managed NoSQL document database.",
+        "An automatic billing discount plan.",
+      ],
+      "Logically isolated virtual network for AWS resources",
+    ],
+    [
+      "Why should AWS workloads use IAM Roles instead of embedding long-lived IAM Access Keys?",
+      "IAM Roles automatically issue short-lived, scoped temporary credentials without hard-coding persistent secrets.",
+      [
+        "IAM Roles give permanent root access to every account.",
+        "Access keys cannot access Amazon S3.",
+        "Roles disable CloudTrail audit logging.",
+      ],
+      "Scoped temporary credentials without persistent secrets",
+    ],
+    [
+      "Why use BOTH CloudWatch (operational signals) and CloudTrail (audit logs) in AWS?",
+      "CloudWatch monitors service health, metrics, and app logs, while CloudTrail audits who made which AWS API/account changes.",
+      [
+        "Both services record the exact same CPU temperature metrics.",
+        "CloudTrail replaces application monitoring completely.",
+        "CloudWatch tracks IAM console sign-in forensics exclusively.",
+      ],
+      "Answer different questions: service health vs audit trail",
+    ],
+    [
+      "What is a deployment rollback in AWS operations?",
+      "Restoring the last verified known-good release or configuration using a reviewed recovery plan.",
+      [
+        "Deleting all RDS backups permanently.",
+        "Turning off security groups after a failed deploy.",
+        "Manually editing production code without version control.",
+      ],
+      "Restoring last known-good release via reviewed plan",
+    ],
+  ],
+  "microsoft-azure": [
+    [
+      "What is an Azure Resource Group?",
+      "A logical container holding related Azure resources that share a common lifecycle, management boundary, and permissions.",
+      [
+        "A physical data center building in India.",
+        "A single blob file uploaded to storage.",
+        "A Windows desktop wallpaper theme.",
+      ],
+      "Logical container for related Azure resources",
+    ],
+    [
+      "What is Azure Blob Storage designed for?",
+      "Scalable managed object storage for unstructured data such as images, PDFs, backups, and media files.",
+      [
+        "Running relational SQL joins across foreign keys.",
+        "Managing user passwords inside Active Directory.",
+        "Replacing virtual network routers.",
+      ],
+      "Object storage service for unstructured data",
+    ],
+    [
+      "What is an Azure NSG (Network Security Group)?",
+      "A network traffic filter defining inbound and outbound allow/deny security rules for Azure subnets and network interfaces.",
+      [
+        "A group of student email accounts.",
+        "A database backup archive format.",
+        "A cost estimation spreadsheet.",
+      ],
+      "Traffic filtering rules for Azure network resources",
+    ],
+    [
+      "What is an Azure Managed Identity?",
+      "An Azure-managed Entra ID identity enabling apps and resources to authenticate securely to Azure services without storing secrets in code.",
+      [
+        "A shared admin password pasted into GitHub.",
+        "A public static IP address.",
+        "An unmanaged local Linux root account.",
+      ],
+      "Azure-managed identity authenticating resources without secrets",
+    ],
+    [
+      "Why use asynchronous messaging (like Service Bus or Storage Queues) in cloud architectures?",
+      "It decouples producers from consumers so workloads absorb traffic bursts and process jobs reliably asynchronously.",
+      [
+        "It forces every component to wait synchronously in one thread.",
+        "It removes the need for databases.",
+        "It disables error handling completely.",
+      ],
+      "Decouples components for asynchronous reliable processing",
+    ],
+    [
+      "Why collect BOTH metrics and logs in Azure Monitor?",
+      "Metrics give fast numeric summaries and alerts over time, while logs capture detailed contextual events for root-cause debugging.",
+      [
+        "Metrics contain full stack traces for every HTTP request.",
+        "Logs replace all performance charts.",
+        "Collecting both is redundant.",
+      ],
+      "Metrics summarize behavior; logs provide diagnostic context",
+    ],
+  ],
+  "google-cloud-platform": [
+    [
+      "What is a Google Cloud Project?",
+      "The foundational organizational container in GCP that scopes resources, billing, enabled APIs, and IAM access.",
+      [
+        "A local VS Code folder on your laptop.",
+        "A single Compute Engine virtual disk.",
+        "A public BigQuery SQL query.",
+      ],
+      "Container organizing GCP resources, services, and access",
+    ],
+    [
+      "What is Google Cloud Run?",
+      "A fully managed serverless platform for running stateless container-based HTTP services and background jobs that scale automatically.",
+      [
+        "A manual bare-metal server rack service.",
+        "A relational PostgreSQL database engine.",
+        "A static domain registrar.",
+      ],
+      "Managed platform for running container services and jobs",
+    ],
+    [
+      "What is a GCP Service Account?",
+      "A special non-human identity used by applications, VMs, or Cloud Run workloads to authenticate and call GCP APIs securely.",
+      [
+        "A personal Gmail inbox for billing receipts.",
+        "A public firewall rule allowing all ports.",
+        "A Cloud Storage folder prefix.",
+      ],
+      "Identity used by applications/workloads to authenticate",
+    ],
+    [
+      "What is Google Cloud Pub/Sub primarily used for?",
+      "Scalable, reliable asynchronous event messaging between independent producer and consumer services.",
+      [
+        "Hosting static HTML CSS images directly.",
+        "Compiling C++ binaries inside the browser.",
+        "Managing SSH keys on employee laptops.",
+      ],
+      "Asynchronous messaging between producers and consumers",
+    ],
+    [
+      "Why must operational application logs be sanitized before writing to Cloud Logging?",
+      "Logs should assist troubleshooting without leaking secrets, tokens, passwords, or unnecessary personal user data.",
+      [
+        "Cloud Logging rejects plain English words.",
+        "Sanitizing logs deletes timestamps and error codes.",
+        "Secrets belong in logs for easier debugging.",
+      ],
+      "Support diagnosis without exposing secrets or PII",
+    ],
+    [
+      "What is an immutable release artifact in GCP deployments?",
+      "A versioned, verified build output (such as a container image digest) whose contents never change after building.",
+      [
+        "A mutable :latest tag overwritten hourly without tracking.",
+        "Source files edited live over SSH on production servers.",
+        "A temporary log file.",
+      ],
+      "Versioned artifact unchanged after build and verification",
+    ],
+  ],
+  docker: [
+    [
+      "What is a Docker container image?",
+      "A read-only packaged filesystem, runtime, and metadata template used to launch consistent container instances.",
+      [
+        "A PNG screenshot of a terminal window.",
+        "A running process's temporary RAM dump only.",
+        "A cloud VPC firewall table.",
+      ],
+      "Packaged filesystem and metadata to create containers",
+    ],
+    [
+      "What does port publishing (-p 8080:3000) do in Docker?",
+      "It maps a host address/port (8080) to a listening service port (3000) inside the container.",
+      [
+        "It blocks all network traffic to the container.",
+        "It installs a new database inside the image.",
+        "It deletes unused volumes.",
+      ],
+      "Maps host port to container service port",
+    ],
+    [
+      "Why use a Docker named volume for database or stateful app data?",
+      "Volumes store persistent data independently of an individual container's lifecycle so recreating containers does not lose data.",
+      [
+        "Container writable layers automatically survive docker rm forever.",
+        "Volumes make container images 10x larger.",
+        "Named volumes prevent containers from reading files.",
+      ],
+      "Persists data separate from container lifecycle",
+    ],
+    [
+      "What does a Docker user-defined bridge network provide for attached containers?",
+      "Isolated local virtual networking plus built-in DNS service discovery so containers reach each other by container/service name.",
+      [
+        "Direct public internet IPv4 addresses for every container.",
+        "Automatic SSL certificates from Let's Encrypt.",
+        "Shared GPU memory across laptops.",
+      ],
+      "Local network with connectivity and container name resolution",
+    ],
+    [
+      "Why use multi-stage Docker builds?",
+      "They separate heavy build tools and compilers from the lean final runtime image, cutting image size and attack surface.",
+      [
+        "They bundle all compiler SDKs and source secrets into production.",
+        "They force every app to run five containers instead of one.",
+        "Multi-stage builds disable image layer caching.",
+      ],
+      "Separates build dependencies from lean runtime image",
+    ],
+    [
+      "Why must you NEVER bake API keys or database passwords directly into a Dockerfile or image?",
+      "Image layers and registries retain embedded values permanently, exposing secrets to anyone who can pull or inspect the image.",
+      [
+        "Dockerfiles cannot parse environment variables.",
+        "Docker automatically encrypts every RUN echo command.",
+        "Baked secrets disappear before the app starts.",
+      ],
+      "Image layers and registries can retain and expose secrets",
+    ],
+  ],
+  kubernetes: [
+    [
+      "What is a Pod in Kubernetes?",
+      "The smallest deployable and schedulable workload unit in Kubernetes, encapsulating one or more tightly coupled containers.",
+      [
+        "An entire physical data center cluster.",
+        "A YAML syntax linter.",
+        "An external Git repository.",
+      ],
+      "Smallest scheduling unit containing one or more containers",
+    ],
+    [
+      "Why deploy stateless workloads using a Kubernetes Deployment instead of a bare standalone Pod?",
+      "A Deployment continuously maintains the desired replica count, replaces failed Pods, and manages controlled rolling updates and rollbacks.",
+      [
+        "Bare Pods automatically scale to 100 replicas.",
+        "Deployments disable health checks.",
+        "Standalone Pods cannot run Docker images.",
+      ],
+      "Manages desired replicas and controlled updates",
+    ],
+    [
+      "What does a Kubernetes Service provide in front of backend Pods?",
+      "A stable network address, DNS name, and load-balanced access point across dynamic ephemeral Pod IPs matched by label selectors.",
+      [
+        "Permanent local disk storage for database tables.",
+        "A graphical container image editor.",
+        "Static hardcoded IPs that break when Pods restart.",
+      ],
+      "Stable access point for a selected group of Pods",
+    ],
+    [
+      "What kind of values belong inside a Kubernetes ConfigMap?",
+      "Non-confidential configuration settings (such as feature flags, URLs, or app config files) — never sensitive secrets.",
+      [
+        "Production database root passwords and TLS private keys.",
+        "Compiled binary container images.",
+        "Worker node Linux kernels.",
+      ],
+      "Non-confidential configuration values",
+    ],
+    [
+      "What is a Kubernetes readiness probe used for?",
+      "Determining whether a Pod is initialized and ready to receive live Service traffic (unlike liveness, which triggers restarts).",
+      [
+        "Deleting a PersistentVolumeClaim immediately.",
+        "Installing Linux packages inside the node.",
+        "Checking whether kubectl is installed on a developer laptop.",
+      ],
+      "Checks if workload is ready to receive service traffic",
+    ],
+    [
+      "What is a PVC (PersistentVolumeClaim) in Kubernetes?",
+      "A workload's declarative request for durable persistent storage with specified size and access mode.",
+      [
+        "A temporary in-memory environment variable.",
+        "A network firewall rule blocking port 443.",
+        "A rollout rollback command.",
+      ],
+      "Request for persistent storage made by a workload",
+    ],
+  ],
+  jenkins: [
+    [
+      "What is a Jenkins agent (worker node)?",
+      "A dedicated compute environment (VM, machine, or container) that executes build, test, and pipeline steps dispatched by the controller.",
+      [
+        "A human administrator clicking buttons manually.",
+        "A Git branch name.",
+        "A static CSS theme for Jenkins.",
+      ],
+      "Compute environment executing assigned build/pipeline steps",
+    ],
+    [
+      "Why store a Jenkinsfile inside the project's Git source repository (Pipeline-as-Code)?",
+      "It makes the build and release pipeline version-controlled, peer-reviewed alongside code changes, and reproducible.",
+      [
+        "Manual clicks inside the web UI are easier to audit and roll back.",
+        "Jenkins cannot read files from Git.",
+        "Jenkinsfiles replace automated tests.",
+      ],
+      "Provides versioned, reviewable build pipeline definition",
+    ],
+    [
+      "What is a post section in a Declarative Jenkinsfile?",
+      "A block of cleanup or notification actions triggered based on build outcomes (such as always, success, or failure).",
+      [
+        "An HTTP POST request sent before checkout.",
+        "A comment ignored by Jenkins.",
+        "A command that deletes the Git repository.",
+      ],
+      "Pipeline action triggered for a specified build result",
+    ],
+    [
+      "What is a build artifact in Jenkins?",
+      "A packaged build output (such as a JAR, bundle, or report) archived and retained for testing, review, or deployment.",
+      [
+        "An expired temporary console error.",
+        "A deleted Jenkins plugin.",
+        "A plain text password in logs.",
+      ],
+      "Retained build output for review, testing, or deploy",
+    ],
+    [
+      "What is a release gate in a Jenkins deployment pipeline?",
+      "A defined automated validation check or human approval condition that must pass before a release advances.",
+      [
+        "A shortcut skipping all tests to deploy faster.",
+        "A hardware router inside an office.",
+        "A cron timer that restarts Jenkins nightly.",
+      ],
+      "Defined approval or validation condition before release",
+    ],
+    [
+      "Why configure an explicit timeout on Jenkins pipeline stages?",
+      "It bounds hung or unexpectedly slow builds so stuck jobs fail visibly instead of tying up agents indefinitely.",
+      [
+        "Timeouts automatically fix failing unit tests.",
+        "They disable parallel stage execution.",
+        "They delete archived artifacts.",
+      ],
+      "Bounds stuck builds and makes failures visible",
+    ],
+  ],
+  "ci-cd-pipelines": [
+    [
+      "What is Continuous Delivery (CD)?",
+      "Automatically building, testing, and verifying every change so the software stays continuously in a release-ready state.",
+      [
+        "Manually copying files via FTP once a year without tests.",
+        "Deploying untested code directly without checks.",
+        "Writing code only on a single developer's machine.",
+      ],
+      "Keeping validated changes release-ready via automation",
+    ],
+    [
+      "Why do build and test scripts return a nonzero exit code on failure inside CI/CD?",
+      "CI runners inspect exit codes to detect failed checks and immediately halt the pipeline rather than deploying broken code.",
+      [
+        "Exit code 0 always indicates a fatal crash.",
+        "CI runners ignore exit codes and only read text colors.",
+        "Nonzero exit codes automatically approve pull requests.",
+      ],
+      "Automation detects failed validation and stops pipeline",
+    ],
+    [
+      "How does a CI cache differ from a build artifact?",
+      "A cache speeds up repeated builds (e.g., node_modules/pip packages) and is disposable, while an artifact is a deliberate build deliverable.",
+      [
+        "Caches and artifacts are identical and interchangeable.",
+        "Artifacts are deleted before tests run; caches are deployed to users.",
+        "Caches are only used for database backups.",
+      ],
+      "Cache accelerates runs; artifact is a deliberate deliverable",
+    ],
+    [
+      "Why separate CI build privileges from production deployment privileges?",
+      "Routine pull-request builds only need to compile and test code — they should not hold credentials capable of modifying live production.",
+      [
+        "CI jobs need full admin credentials on every untrusted PR.",
+        "Separating privileges prevents automated testing.",
+        "Production servers do not accept deployments.",
+      ],
+      "Builds should not hold live production modification rights",
+    ],
+    [
+      "What is a canary release strategy?",
+      "Rolling a new version out first to a small controlled slice of traffic or users to verify real health before full rollout.",
+      [
+        "Replacing 100% of production servers simultaneously with zero rollback.",
+        "Turning off all production servers for 24 hours.",
+        "Releasing code without any monitoring.",
+      ],
+      "Controlled rollout to a limited segment before full release",
+    ],
+    [
+      "Why include automated post-deployment smoke and health checks in a CD pipeline?",
+      "Code can pass all unit tests yet still fail in the live target environment due to missing env vars, migrations, or networking.",
+      [
+        "Passing unit tests guarantees zero production issues ever.",
+        "Post-deployment checks replace writing unit tests.",
+        "Health checks only work locally on localhost.",
+      ],
+      "Deployed service can fail despite passing build tests",
+    ],
+  ],
+  terraform: [
+    [
+      "What is a Terraform configuration written in HCL?",
+      "A declarative specification describing desired cloud resources, their input variables, dependencies, and outputs.",
+      [
+        "An imperative click-by-click video recording.",
+        "A relational database dump.",
+        "A container runtime engine.",
+      ],
+      "Declarative description of desired resources and outputs",
+    ],
+    [
+      "What does running terraform plan produce?",
+      "An execution proposal showing exactly which resources Terraform will create, modify, or destroy to match configuration.",
+      [
+        "It immediately deletes every production resource.",
+        "It formats HCL indentation without checking state.",
+        "It installs Linux inside an EC2 server.",
+      ],
+      "Proposal of expected changes to reach desired state",
+    ],
+    [
+      "What is Terraform state (terraform.tfstate) used for?",
+      "Tracking real managed cloud objects, their IDs, metadata, and exact mapping back to your HCL configuration.",
+      [
+        "Storing frontend React UI state in browser cookies.",
+        "Replacing Git version control for source code.",
+        "Holding temporary Docker container logs.",
+      ],
+      "Tracks managed objects and mapping to configuration",
+    ],
+    [
+      "Why prefer for_each with stable map keys over count for collections of distinct infrastructure resources?",
+      "Removing an item from the middle of a count list shifts indices and forces unwanted resource destruction, whereas for_each preserves resource identity by key.",
+      [
+        "count cannot create more than one resource.",
+        "for_each deletes all resources on every apply.",
+        "Both track resource identity identically.",
+      ],
+      "Stable keys preserve resource identity across edits",
+    ],
+    [
+      "What is infrastructure drift in Terraform?",
+      "A divergence between your declared Terraform configuration and the actual live state of managed cloud resources (e.g., manual console edits).",
+      [
+        "Running terraform fmt on HCL files.",
+        "Upgrading a Terraform module version intentionally.",
+        "Slow internet latency while downloading providers.",
+      ],
+      "Difference between intended config and actual live state",
+    ],
+    [
+      "Why carefully review terraform plan output before running terraform apply?",
+      "Plans can reveal unexpected destructive replacements or deletions that could cause outages or permanent data loss.",
+      [
+        "terraform apply never destroys resources.",
+        "Plans only show syntax warnings, never deletions.",
+        "Skipping plan review guarantees zero downtime.",
+      ],
+      "Catches unintended replacements or deletions before apply",
+    ],
+  ],
+  "server-management": [
+    [
+      "Why maintain an accurate server inventory in operations?",
+      "It tracks host ownership, running services, dependencies, patching status, and recovery procedures reliably.",
+      [
+        "To let unmanaged mystery servers run unpatched forever.",
+        "Inventory lists replace firewalls and monitoring.",
+        "Only companies with 10,000 servers need inventories.",
+      ],
+      "Manages ownership, dependencies, patching, and recovery",
+    ],
+    [
+      "What does a service supervisor (such as systemd) do on a Linux server?",
+      "It manages service process lifecycles, restarts crashed daemons according to policy, and captures structured logs.",
+      [
+        "It replaces the application's source code.",
+        "It edits HTML templates in the browser.",
+        "It opens all firewall ports automatically.",
+      ],
+      "Manages service processes, state, and lifecycle behavior",
+    ],
+    [
+      "What is a reverse proxy (such as Nginx or Caddy) in server architecture?",
+      "A front-facing server that terminates client HTTP/TLS connections and forwards requests safely to backend application services.",
+      [
+        "A database backup archive stored on S3.",
+        "A client-side VPN running on a phone.",
+        "A tool that deletes HTTP headers.",
+      ],
+      "Accepts client requests and forwards them to backend services",
+    ],
+    [
+      "Why restrict inbound firewall ports strictly on production servers?",
+      "Only explicitly required services should be reachable from their intended clients, shrinking the attack surface.",
+      [
+        "Opening all 65,535 ports improves network latency.",
+        "Firewalls disable HTTPS traffic on port 443.",
+        "Database ports like 5432 should always be open to 0.0.0.0/0.",
+      ],
+      "Only necessary services should be reachable by intended clients",
+    ],
+    [
+      "What is a Service-Level Indicator (SLI)?",
+      "A concrete measured property of service behavior, such as successful HTTP request ratio or p95 response latency.",
+      [
+        "A marketing slogan on the home page.",
+        "A developer's laptop serial number.",
+        "An unmeasured guess about uptime.",
+      ],
+      "Measured service behavior like success ratio or latency",
+    ],
+    [
+      "Why maintain reviewed incident runbooks for production servers?",
+      "Runbooks give responders repeatable, pre-verified procedures that cut guesswork and prevent panic-driven mistakes during outages.",
+      [
+        "Runbooks eliminate the need for monitoring alerts.",
+        "Improvising untested commands during an outage is safer.",
+        "Runbooks are only written after deleting backups.",
+      ],
+      "Repeatable reviewed response reducing guesswork during outages",
+    ],
+  ],
+  "cloud-deployment": [
+    [
+      "What is a deployment artifact?",
+      "A verified, versioned build output containing the exact packaged software ready to be released across environments.",
+      [
+        "An uncommitted draft file on a developer's laptop.",
+        "A Slack chat message announcing a launch.",
+        "A random database log line.",
+      ],
+      "Verified versioned output packaged for release",
+    ],
+    [
+      "Why separate environment configuration and secrets from source code?",
+      "It allows the exact same verified build artifact to run cleanly across dev, staging, and production without hard-coding secrets.",
+      [
+        "Hard-coding production passwords in Git makes switching environments easier.",
+        "Source code should be edited separately for staging and production.",
+        "Environment variables cannot hold strings.",
+      ],
+      "Same artifact runs cleanly across environments without leaking secrets",
+    ],
+    [
+      "What is a smoke test during cloud deployment?",
+      "A fast, focused check confirming that core critical service paths and health endpoints work immediately after launch.",
+      [
+        "Running a 12-hour stress test on a laptop.",
+        "Checking server CPU fan temperature physically.",
+        "Skipping all verification after deployment.",
+      ],
+      "Quick check verifying critical service functions work",
+    ],
+    [
+      "Why favor backward-compatible database migrations during staged or rolling releases?",
+      "Old and new application versions can run simultaneously during rollout, so breaking schema drops would crash live instances.",
+      [
+        "Because old application instances never touch the database.",
+        "Dropping renamed columns immediately never causes errors.",
+        "Migrations only run in staging, never production.",
+      ],
+      "Old and new app versions may run simultaneously",
+    ],
+    [
+      "Why validate a release in a staging environment before production rollout?",
+      "Staging catches config, migration, and integration flaws in a production-like setup before real users are affected.",
+      [
+        "Staging replaces automated unit tests completely.",
+        "Testing directly on live production users has less risk.",
+        "Staging environments should never resemble production.",
+      ],
+      "Reduces rollout risk under controlled representative setup",
+    ],
+    [
+      "What is a known-good artifact in cloud release operations?",
+      "A previously released version with recorded validation evidence that serves as a fast, trusted rollback target.",
+      [
+        "Any untested branch pushed five minutes ago.",
+        "A temporary build cache deleted after CI.",
+        "A manual hotfix edited over SSH without version tracking.",
+      ],
+      "Validated release version serving as a recovery target",
+    ],
+  ],
+
+  // === 12. UI/UX & GRAPHIC DESIGN ===
+  "design-fundamentals": [
+    [
+      "Why should you define a design goal before creating a layout?",
+      "It guides design choices and provides clear criteria for evaluating the final result.",
+      [
+        "It replaces the need for typography and color selection.",
+        "It forces every page to use the exact same template.",
+        "It prevents designers from gathering user feedback.",
+      ],
+      "Guides choices and provides criteria to evaluate the result",
+    ],
+    [
+      "What is visual hierarchy?",
+      "The organization of elements according to their relative importance using size, weight, position, and contrast.",
+      [
+        "Making every heading, paragraph, and button the exact same size and brightness.",
+        "Placing decorative images randomly around a canvas.",
+        "Sorting CSS files alphabetically inside a folder.",
+      ],
+      "Organizing elements by relative importance",
+    ],
+    [
+      "Why is proximity used in visual design?",
+      "Nearby elements are perceived as related, helping users quickly recognize logical groups.",
+      [
+        "It pushes related labels as far away from their inputs as possible.",
+        "It eliminates all whitespace from the screen.",
+        "It forces every card to overlap neighboring cards.",
+      ],
+      "Nearby elements are perceived as related groups",
+    ],
+    [
+      "What is visual balance in a composition?",
+      "The perceived distribution of visual weight across a layout, symmetrically or asymmetrically.",
+      [
+        "Counting the exact file size of every image in kilobytes.",
+        "Using only black and white colors on every page.",
+        "Aligning every single paragraph to the right margin.",
+      ],
+      "Perceived distribution of visual weight across a layout",
+    ],
+    [
+      "Why use a layout grid in design?",
+      "It provides consistent alignment across columns and margins while helping layouts adapt cleanly to different widths.",
+      [
+        "It prevents layouts from working on mobile screens.",
+        "It forces every section to stay fixed at one rigid pixel width.",
+        "It replaces contrast and color accessibility checks.",
+      ],
+      "Consistent alignment and responsive layout adaptation",
+    ],
+    [
+      "Why combine text labels with visual cues (such as icons or colors)?",
+      "Important meaning stays clear even when color or subtle visual differences cannot be perceived.",
+      [
+        "Text labels are only needed when an app has no icons.",
+        "Relying on red and green alone works identically for every viewer.",
+        "Combining labels and icons makes screens inaccessible to screen readers.",
+      ],
+      "Meaning stays available when color distinctions cannot be perceived",
+    ],
+  ],
+  "color-theory": [
+    [
+      "What is hue in color theory?",
+      "A color dimension describing its basic color family, such as red, green, or blue.",
+      [
+        "The screen resolution measured in pixels per inch.",
+        "The font weight applied to a heading.",
+        "The transparent border thickness around a button.",
+      ],
+      "Color family such as red, green, or blue",
+    ],
+    [
+      "Why distinguish between RGB and CMYK color models?",
+      "Digital displays emit RGB light, whereas process printing uses CMYK inks on paper.",
+      [
+        "RGB is only for printed posters; CMYK is only for phone screens.",
+        "RGB and CMYK produce identical colors without conversion.",
+        "CMYK has no black channel and cannot print text.",
+      ],
+      "Displays emit RGB light; printing uses CMYK inks",
+    ],
+    [
+      "What is an analogous color palette?",
+      "A harmonious palette built from neighboring hues sitting side by side on the color wheel.",
+      [
+        "A palette made exclusively of pure black and pure white.",
+        "A palette built from random colors with zero wheel relationship.",
+        "A palette that uses only opposite colors directly across the wheel.",
+      ],
+      "Neighboring hues on the color wheel",
+    ],
+    [
+      "Why use semantic color roles in UI design?",
+      "They assign consistent functional meaning (like primary, surface, or error) and can be updated centrally across designs.",
+      [
+        "They require memorizing raw hex codes on every single screen.",
+        "They prevent teams from ever adding a dark theme.",
+        "They limit an interface to one single gray color.",
+      ],
+      "Consistent functional roles changeable centrally across designs",
+    ],
+    [
+      "What does a color contrast ratio quantify?",
+      "The relative luminance difference between lighter and darker colors to verify readable text contrast.",
+      [
+        "The total number of colors used in a brand logo.",
+        "How fast an image file downloads over Wi-Fi.",
+        "The angle between two hues in degrees.",
+      ],
+      "Relative luminance difference between lighter and darker colors",
+    ],
+    [
+      "Why separate primitive color values from semantic color tokens?",
+      "Semantic tokens explain intended usage and keep theme changes consistent without rewriting every component.",
+      [
+        "Primitive values cannot store hex codes.",
+        "Hard-coding raw hex values everywhere makes dark mode easier.",
+        "Semantic tokens delete the underlying color palette.",
+      ],
+      "Semantic roles explain intended use and make theme changes consistent",
+    ],
+  ],
+  typography: [
+    [
+      "What is x-height in typography?",
+      "The height of the lowercase letter x in a typeface, measured upward from the baseline.",
+      [
+        "The width of the widest page margin in pixels.",
+        "The total number of words in a paragraph.",
+        "The vertical space between two separate paragraphs.",
+      ],
+      "Height of lowercase x measured from the baseline",
+    ],
+    [
+      "Why should designers check font licensing before shipping a project?",
+      "Different font licenses control whether commercial use, web embedding, or redistribution is legally permitted.",
+      [
+        "Every font downloaded online is automatically free for any use.",
+        "Font licenses only affect printed books, never websites or apps.",
+        "Licensing changes the x-height of lowercase characters.",
+      ],
+      "Licenses define permitted uses, embedding, and redistribution",
+    ],
+    [
+      "What is a type scale?",
+      "A consistent, defined set of font sizes and styles assigned to clear content roles like headings and body text.",
+      [
+        "A ruler used to measure laptop screen diagonals.",
+        "Picking a brand-new random font size for every sentence.",
+        "A tool that converts vector logos into PNG photos.",
+      ],
+      "Consistent set of font sizes and styles for content roles",
+    ],
+    [
+      "What is kerning in typography?",
+      "The adjustment of horizontal spacing between specific pairs of adjacent letter glyphs.",
+      [
+        "Changing the background color behind a block of text.",
+        "Converting all lowercase letters into bold italics.",
+        "Increasing the vertical margin above a page footer.",
+      ],
+      "Adjusting spacing between specific glyph pairs",
+    ],
+    [
+      "Why avoid fixed-height containers around UI text?",
+      "User zoom settings and translations can wrap text onto more lines than the original layout expected.",
+      [
+        "Fixed-height containers make font files twice as large.",
+        "Text inside flexible containers can never be left-aligned.",
+        "CSS does not support line-height inside flexible boxes.",
+      ],
+      "Users and translations may need more lines without clipping",
+    ],
+    [
+      "Why use semantic headings (H1, H2, H3) instead of just larger bold text?",
+      "Semantic headings provide navigable document structure for screen readers and assistive technologies.",
+      [
+        "Semantic headings disable custom fonts in CSS.",
+        "Screen readers automatically skip all H1 and H2 elements.",
+        "Bold paragraphs are always larger than H1 tags.",
+      ],
+      "Provides navigable structure for assistive technology",
+    ],
+  ],
+  figma: [
+    [
+      "What is a Frame in Figma?",
+      "A layout container with explicit dimensions, clipping, grids, and responsive properties for organizing design layers.",
+      [
+        "A flat raster screenshot that cannot contain child layers.",
+        "A read-only comment pinned outside the canvas.",
+        "A font file uploaded to Figma Settings.",
+      ],
+      "Container with dimensions and layout properties for arranging layers",
+    ],
+    [
+      "Why should UI text layers remain editable rather than being flattened into images?",
+      "Editable text supports quick content revisions, accessibility checks, and clean developer handoff.",
+      [
+        "Flattened text images automatically translate into every language.",
+        "Figma cannot export designs that contain live text layers.",
+        "Editable text disables Auto Layout inside buttons.",
+      ],
+      "Supports content revisions, accessibility, and developer handoff",
+    ],
+    [
+      "What is a layout constraint in Figma?",
+      "A rule controlling how a child layer repositions or resizes relative to its parent frame when the parent changes size.",
+      [
+        "A lock that permanently prevents editing a file's name.",
+        "A maximum limit of five layers per Figma page.",
+        "A plugin used only for compressing JPG photos.",
+      ],
+      "Rule controlling a layer's behavior when its parent frame resizes",
+    ],
+    [
+      "What does the 'Hug contents' sizing mode do in Figma Auto Layout?",
+      "It automatically sizes the Auto Layout dimension to fit its inner contents plus configured padding and gaps.",
+      [
+        "It hides any child layer that wraps onto a second line.",
+        "It stretches the container to infinite width across the canvas.",
+        "It removes all padding and gap spacing permanently.",
+      ],
+      "Sizes Auto Layout container to fit contents and spacing",
+    ],
+    [
+      "What is a component instance in Figma?",
+      "A linked usage of a main reusable component that stays synced with master updates.",
+      [
+        "A disconnected flat PNG copy that ignores master component edits.",
+        "A deleted layer stored inside Figma version history.",
+        "An empty blank page with no frames on it.",
+      ],
+      "Linked usage of a main reusable component",
+    ],
+    [
+      "What three parts does a Figma prototype interaction specify?",
+      "A trigger (such as On Click), an action, and a destination frame or resulting state.",
+      [
+        "A database password, an SQL query, and a server port.",
+        "A font license, a CMYK profile, and a print bleed margin.",
+        "A hex color, a layer opacity, and a stroke dash length.",
+      ],
+      "Trigger, action, and destination or resulting state",
+    ],
+  ],
+  wireframing: [
+    [
+      "What is the main purpose of a wireframe?",
+      "To explore structure, hierarchy, and user flows cheaply before committing to detailed visual polish.",
+      [
+        "To finalize brand photography, animations, and drop shadows first.",
+        "To write production backend API endpoints before planning screens.",
+        "To replace usability testing with final visual mockups.",
+      ],
+      "Explore structure, hierarchy, and flows before detailed visuals",
+    ],
+    [
+      "How does a task flow support wireframing?",
+      "It identifies the exact screens, controls, and decisions needed for a user to complete a goal.",
+      [
+        "It picks the exact hex color palette for buttons and banners.",
+        "It removes navigation menus from every screen.",
+        "It eliminates the need to sketch mobile layouts.",
+      ],
+      "Identifies screens, controls, and decisions to complete a user goal",
+    ],
+    [
+      "What is information architecture (IA)?",
+      "The organization, grouping, and labeling of information to support clear discovery and understanding.",
+      [
+        "The physical cooling design of a cloud server rack.",
+        "A Photoshop filter for sharpening blurry portraits.",
+        "Drawing custom Bézier icons on a 24px grid.",
+      ],
+      "Organization and labeling of information for discovery",
+    ],
+    [
+      "Why compare alternative low-fidelity layouts using the exact same content?",
+      "It isolates layout differences rather than mixing them up with differences in the information shown.",
+      [
+        "Using completely different filler text makes layout comparison fairer.",
+        "Real labels should never appear until after final coding.",
+        "Comparing two layouts requires changing both fonts and colors.",
+      ],
+      "Isolates layout differences from content differences",
+    ],
+    [
+      "Why is responsive wireframing more than simply scaling a desktop screen down?",
+      "Different viewport widths and touch contexts require layout reflow and appropriately usable controls.",
+      [
+        "Shrinking desktop text to 5px keeps mobile pages easy to tap.",
+        "Mobile apps never need navigation or search controls.",
+        "Responsive design only changes background colors.",
+      ],
+      "Different screen sizes require content reflow and usable controls",
+    ],
+    [
+      "Why wireframe empty, loading, and error system states alongside normal screens?",
+      "Real applications must support missing data, waiting states, and clear failure recovery paths.",
+      [
+        "Users never encounter network errors or empty search results.",
+        "Error states should only be invented after production launch.",
+        "Wireframes should only ever show idealized happy-path data.",
+      ],
+      "Real apps must support failure and recovery paths",
+    ],
+  ],
+  prototyping: [
+    [
+      "What is prototype fidelity?",
+      "The degree of visual detail, content realism, and interactive depth represented by a prototype.",
+      [
+        "The total number of team members invited to a Figma file.",
+        "The frame rate of a developer's monitor in hertz.",
+        "The file compression ratio of a ZIP export.",
+      ],
+      "Degree of detail and realism in a prototype",
+    ],
+    [
+      "What is a prototype starting point?",
+      "The initial screen or state where testers begin a defined prototype flow.",
+      [
+        "The final thank-you confirmation screen at the end of a checkout.",
+        "A hidden archive page containing deleted draft components.",
+        "The CSS stylesheet exported after usability testing.",
+      ],
+      "Initial screen or state of a prototype flow",
+    ],
+    [
+      "What does an overlay do in an interactive prototype?",
+      "It displays temporary content (like a modal, drawer, or popover) above the existing screen.",
+      [
+        "It permanently deletes the underlying screen from the Figma file.",
+        "It converts all vector icons into low-resolution bitmaps.",
+        "It exports the prototype directly into a live database.",
+      ],
+      "Displays temporary content above the existing screen",
+    ],
+    [
+      "Why include loading and error states in interactive prototypes?",
+      "They communicate intermediate progress and give users a clear recovery path when actions fail.",
+      [
+        "They slow down testers so sessions take longer.",
+        "They guarantee backend APIs will never return an error.",
+        "They replace the need for default button states.",
+      ],
+      "Communicate progress and provide a recovery path on failure",
+    ],
+    [
+      "Why offer reduced-motion alternatives for prototype transitions?",
+      "Some users prefer or require less motion, so core functionality must remain clear and usable without heavy animation.",
+      [
+        "Reduced motion removes all clickable links from a prototype.",
+        "Animations are only supported on desktop browsers.",
+        "Faster flashing transitions improve reading speed for everyone.",
+      ],
+      "Core functionality must stay usable for users needing less motion",
+    ],
+    [
+      "Why document prototype limitations before stakeholder demos and handoff?",
+      "It prevents stakeholders from confusing a front-end simulation with a fully built, secure product.",
+      [
+        "Prototypes already execute real backend authentication and SQL writes.",
+        "Hiding limitations helps teams skip backend engineering.",
+        "Limitations only matter if the prototype is drawn on paper.",
+      ],
+      "Prevents confusing a simulation with a functioning secure product",
+    ],
+  ],
+  "user-research": [
+    [
+      "Why distinguish an assumption from a research finding?",
+      "A finding is backed by collected evidence, whereas an assumption still needs investigation.",
+      [
+        "Assumptions are always more accurate than observing real users.",
+        "Research findings are opinions guessed before talking to users.",
+        "There is no practical difference between them in UX work.",
+      ],
+      "Finding requires evidence; assumption still needs investigation",
+    ],
+    [
+      "What is qualitative user research?",
+      "A research approach emphasizing observed user experience, meaning, context, and behavioral patterns.",
+      [
+        "Counting server uptime percentages without ever speaking to users.",
+        "Collecting only anonymous click totals with no context.",
+        "Testing how fast CSS files compile on a laptop.",
+      ],
+      "Emphasizes observed experience, meaning, context, and patterns",
+    ],
+    [
+      "Why minimize personal data collected during user research?",
+      "It reduces privacy exposure while keeping only the information truly needed for the design decision.",
+      [
+        "Collecting extra private details makes interviews faster.",
+        "Participant consent is unnecessary when data is stored locally.",
+        "Minimizing data means skipping all usability notes.",
+      ],
+      "Reduces privacy exposure by keeping only needed information",
+    ],
+    [
+      "What is a leading question in a user interview?",
+      "A question phrased in a way that implies or encourages a particular expected answer.",
+      [
+        "An open-ended question asking about a user's recent real experience.",
+        "The very first welcome greeting at the start of an interview.",
+        "A neutral task prompt that lets participants explore freely.",
+      ],
+      "Question that implies or encourages a particular answer",
+    ],
+    [
+      "What is affinity mapping?",
+      "Grouping raw research observations by meaningful similarity to identify recurring patterns and needs.",
+      [
+        "Drawing exact pixel spacing guides for a mobile button.",
+        "Calculating the color contrast ratio between text and background.",
+        "Exporting Figma frames into PDF print sheets.",
+      ],
+      "Grouping observations by similarity to identify patterns",
+    ],
+    [
+      "Why retest a recommended design change after updating the interface?",
+      "It verifies whether the change actually fixes the observed problem without creating new usability issues.",
+      [
+        "Once a designer edits a screen, it is guaranteed to be error-free.",
+        "Retesting is only done when users had zero trouble originally.",
+        "Usability testing should never be repeated across iterations.",
+      ],
+      "Checks that the fix solves the issue without causing new ones",
+    ],
+  ],
+  "user-interface-design": [
+    [
+      "What is User Interface (UI) design?",
+      "The design of visual interface elements and interactions through which users operate a product.",
+      [
+        "Writing SQL database backup schedules for cloud servers.",
+        "Conducting market pricing surveys without designing screens.",
+        "Configuring DNS records for a web domain.",
+      ],
+      "Design of interface elements and interactions users operate",
+    ],
+    [
+      "Why should navigation clearly indicate the user's current active destination?",
+      "It helps users immediately understand where they are and how to navigate to other areas.",
+      [
+        "Hiding active menu states encourages users to click randomly.",
+        "Active states are only useful on desktop footer links.",
+        "Navigation bars should look identical on every route with no highlight.",
+      ],
+      "Helps users understand where they are and how to navigate",
+    ],
+    [
+      "Why avoid using a placeholder as the only label for a form field?",
+      "The placeholder disappears as soon as the user starts typing and is often less accessible.",
+      [
+        "Browsers refuse to submit forms that contain visible labels.",
+        "Placeholders automatically increase font contrast to 10:1.",
+        "Visible labels prevent users from typing into input boxes.",
+      ],
+      "Placeholder disappears while typing and hurts accessibility",
+    ],
+    [
+      "When is a data table especially useful in UI design?",
+      "When users need to compare values across multiple records that share consistent columns.",
+      [
+        "When displaying a single hero marketing headline.",
+        "When showing a full-screen decorative background photo.",
+        "When replacing a simple single-button confirmation toast.",
+      ],
+      "Comparing values across records sharing consistent columns",
+    ],
+    [
+      "Why distinguish loading, empty, and error states clearly in a UI?",
+      "They represent different system conditions and require different user expectations and follow-up actions.",
+      [
+        "Showing a blank white screen works equally well for all three.",
+        "Users should guess whether data is loading or broken.",
+        "Error states and empty states should always show a spinner.",
+      ],
+      "Reflect different conditions needing different user expectations and actions",
+    ],
+    [
+      "Why use a native semantic button element in implemented UIs?",
+      "It communicates control purpose to assistive technologies and supports built-in keyboard interactions.",
+      [
+        "Semantic buttons cannot be styled with custom CSS colors.",
+        "A generic div automatically handles Enter, Space, and focus rings.",
+        "Semantic buttons only work with mouse clicks, never keyboards.",
+      ],
+      "Communicates control purpose and supports native keyboard interactions",
+    ],
+  ],
+  "user-experience-design": [
+    [
+      "How does UX design differ from UI design?",
+      "UX concerns the complete end-to-end experience; UI concerns the specific screens and controls people interact with.",
+      [
+        "UX is only about choosing colors; UI is only about writing code.",
+        "UI and UX are completely unrelated and never overlap.",
+        "UX only applies after a product has already been discontinued.",
+      ],
+      "UX is end-to-end experience; UI is controls and interface",
+    ],
+    [
+      "Why avoid prescribing a specific solution inside a UX problem statement?",
+      "It leaves room to investigate root user needs and compare stronger alternative solutions.",
+      [
+        "Picking the first feature idea immediately always yields the best UX.",
+        "Problem statements should list exact CSS pixel dimensions.",
+        "UX designers should never question initial feature requests.",
+      ],
+      "Leaves room to investigate and compare alternatives",
+    ],
+    [
+      "What is a touchpoint in UX journey mapping?",
+      "A specific moment of interaction between a user and a product or service.",
+      [
+        "A hardware touchscreen calibration setting on a tablet.",
+        "A clickable hotspot that only works on desktop mice.",
+        "A database table storing user passwords.",
+      ],
+      "Moment of interaction between a user and a service",
+    ],
+    [
+      "Why provide immediate feedback during pending operations?",
+      "It reassures users that their action is actively being processed rather than ignored or frozen.",
+      [
+        "Silence encourages users to click the submit button five times.",
+        "Pending feedback automatically doubles network bandwidth.",
+        "Users never notice delays longer than one second.",
+      ],
+      "Shows the action is being processed rather than ignored",
+    ],
+    [
+      "What is task completion rate in UX evaluation?",
+      "The fraction of attempted user tasks that meet a clearly defined success criterion.",
+      [
+        "The total number of screens inside a Figma prototype.",
+        "The percentage of CSS rules using Flexbox.",
+        "How many interviews a researcher conducts in one week.",
+      ],
+      "Fraction of attempted tasks meeting a defined success criterion",
+    ],
+    [
+      "Why prioritize UX roadmap items by user impact and evidence?",
+      "It focuses team effort on the problems that most affect reliable, successful product use.",
+      [
+        "Fixing cosmetic tweaks first always resolves major flow blockers.",
+        "Personal guesses are more reliable than usability evidence.",
+        "All minor and critical UX issues should receive equal priority.",
+      ],
+      "Focuses effort on problems affecting reliable user success",
+    ],
+  ],
+  "adobe-photoshop": [
+    [
+      "What is a raster image in Adobe Photoshop?",
+      "An image represented by a fixed rectangular grid of individual pixels.",
+      [
+        "Artwork described purely by mathematical Bézier curves with no pixels.",
+        "A plain text stylesheet specifying web typography.",
+        "An audio waveform saved as an MP3 track.",
+      ],
+      "Image represented by a grid of pixels",
+    ],
+    [
+      "Why organize artwork across separate layers in Photoshop?",
+      "Layers separate visual elements and allow targeted, reversible edits without damaging other parts.",
+      [
+        "Merging everything into one flat layer makes future edits easier.",
+        "Photoshop only permits one text block per document without layers.",
+        "Layers automatically convert raster images into SVG vectors.",
+      ],
+      "Separates content for targeted, reversible modifications",
+    ],
+    [
+      "What is a layer mask in Adobe Photoshop?",
+      "An editable visibility map where white reveals, black conceals, and gray creates partial transparency non-destructively.",
+      [
+        "An eraser tool that permanently deletes original pixels forever.",
+        "A filter that converts every color photo to grayscale.",
+        "A file export preset used only for GIF animations.",
+      ],
+      "Editable visibility map hiding or revealing parts of a layer",
+    ],
+    [
+      "Why prefer adjustment layers over direct destructive color adjustments?",
+      "They keep tonal and color edits fully editable while leaving the original source pixels intact.",
+      [
+        "Adjustment layers permanently overwrite the original photo pixels.",
+        "Direct adjustments can always be modified weeks later after saving.",
+        "Adjustment layers only work on empty blank canvases.",
+      ],
+      "Keeps tonal and color edits reversible with source pixels intact",
+    ],
+    [
+      "What is a Smart Object in Photoshop?",
+      "A layer container that preserves original source content for non-destructive scaling and editable filters.",
+      [
+        "A rasterized layer that loses sharpness every time you resize it.",
+        "An automatic plugin that writes HTML and CSS code.",
+        "A locked background layer that cannot be moved.",
+      ],
+      "Layer container preserving source content for non-destructive editing",
+    ],
+    [
+      "What is effective PPI (Pixels Per Inch)?",
+      "Pixel dimensions divided by the physical dimensions at the image's actual placed or printed size.",
+      [
+        "The number of adjustment layers stacked in a PSD file.",
+        "The percentage of black ink used in a CMYK print.",
+        "The file size of a PNG image measured in megabytes.",
+      ],
+      "Pixel dimensions divided by physical placed or printed size",
+    ],
+  ],
+  "adobe-illustrator": [
+    [
+      "What is vector artwork in Adobe Illustrator?",
+      "Artwork described by mathematical geometric paths and properties rather than a fixed pixel grid.",
+      [
+        "A photograph captured by a camera sensor as millions of pixels.",
+        "A compressed JPEG banner that blurs when scaled larger.",
+        "A video timeline composed of raster image frames.",
+      ],
+      "Geometric paths and properties rather than a fixed pixel grid",
+    ],
+    [
+      "What do Bézier handles control on an Illustrator path?",
+      "The direction and curvature of a curved path segment near its anchor point.",
+      [
+        "The document's print bleed width in millimeters.",
+        "The total number of artboards in the .ai file.",
+        "The file compression level when saving a PDF.",
+      ],
+      "Direction and curvature of a segment near its anchor point",
+    ],
+    [
+      "What is a stroke in Adobe Illustrator?",
+      "A visual outline applied along a vector path with configurable weight, caps, and joins.",
+      [
+        "The solid color filling only the inside interior of a closed shape.",
+        "A raster brush blur effect applied to photographs.",
+        "The invisible margin outside an artboard.",
+      ],
+      "Visual outline applied along a vector path",
+    ],
+    [
+      "Why preserve live editable text in your master Illustrator document?",
+      "It supports easy future copy revisions without losing editable typography.",
+      [
+        "Converting text to outlines makes fixing spelling typos faster.",
+        "Illustrator cannot save .ai files that contain live fonts.",
+        "Live text cannot have fill colors or tracking applied.",
+      ],
+      "Supports revisions and preserves editable typography",
+    ],
+    [
+      "Why test custom vector icons at their actual small display size?",
+      "Fine details and thin gaps that look clear when zoomed in can disappear or blur at real UI sizes.",
+      [
+        "Vector icons change their mathematical anchor count when zoomed out.",
+        "Icons are always displayed at 1000px wide inside navigation bars.",
+        "Testing at small size is only needed for raster photographs.",
+      ],
+      "Fine details and thin gaps may disappear at actual small display size",
+    ],
+    [
+      "What is the main benefit of exporting web graphics as SVG?",
+      "SVG represents clean, scalable vector geometry that stays crisp at any screen resolution.",
+      [
+        "SVG is the best format for large full-color DSLR photographs.",
+        "SVG locks graphics to one fixed 72 PPI pixel grid.",
+        "SVG files cannot be rendered in modern web browsers.",
+      ],
+      "Scalable vector geometry suitable for crisp interface graphics",
+    ],
+  ],
+  canva: [
+    [
+      "Why choose a Canva canvas size based on the intended output?",
+      "Target dimensions and viewing conditions determine proper layout proportions and export requirements.",
+      [
+        "One single square canvas automatically prints cleanly as an A4 poster and a widescreen slide.",
+        "Canvas size has no effect on text readability or cropping.",
+        "Canva exports every project at the exact same resolution regardless of canvas size.",
+      ],
+      "Dimensions and viewing conditions determine layout and export needs",
+    ],
+    [
+      "Why use a consistent type scale in Canva designs?",
+      "It establishes clear reading order and makes repeated campaign materials look visually coherent.",
+      [
+        "Using six unrelated decorative fonts improves poster scan speed.",
+        "Making body text larger than the headline clarifies hierarchy.",
+        "Consistent type scales prevent adding photos to a layout.",
+      ],
+      "Clear reading order and coherent repeated materials",
+    ],
+    [
+      "Why adapt a Canva template to your actual content?",
+      "A generic default template may not fit your real message length, audience, or viewing format.",
+      [
+        "Keeping stock Latin placeholder text makes posters look more authentic.",
+        "Canva templates cannot have their text boxes resized or edited.",
+        "Adapting templates breaks alignment guides.",
+      ],
+      "Generic layouts may not match actual information or audience",
+    ],
+    [
+      "Why maintain a brand style guide (Brand Kit) in Canva?",
+      "It keeps visual communication consistent and makes producing future materials faster and easier.",
+      [
+        "It forces every social post to use brand-new colors each week.",
+        "It disables downloading designs as PDF Print files.",
+        "It deletes previously created team folders.",
+      ],
+      "Keeps branding consistent and speeds up future production",
+    ],
+    [
+      "Why label chart scales and units clearly in Canva infographics?",
+      "Clear labels allow viewers to interpret data accurately without guessing what bar lengths represent.",
+      [
+        "Removing axis labels makes numbers look more impressive.",
+        "Viewers can always guess exact percentages from unlabeled bars.",
+        "Chart units are only needed in spreadsheets, never infographics.",
+      ],
+      "Enables accurate interpretation without guessing visual lengths",
+    ],
+    [
+      "Why inspect an exported file after downloading from Canva?",
+      "The exported format can alter cropping, transparency, text appearance, or resolution.",
+      [
+        "Exported PNG and Print PDF files are always pixel-identical to the editor preview.",
+        "Canva automatically repairs cropped text after download.",
+        "Inspecting exports is only necessary for audio files.",
+      ],
+      "Export format may change crop, transparency, text, or resolution",
+    ],
+  ],
+  "design-systems": [
+    [
+      "What is a design system?",
+      "A maintained set of reusable design foundations, tokens, components, patterns, and governance rules.",
+      [
+        "A single static PSD poster exported for one marketing event.",
+        "A random folder of unorganized screenshots from competitor apps.",
+        "A backend database migration script.",
+      ],
+      "Maintained set of reusable foundations, components, patterns, and rules",
+    ],
+    [
+      "Why use semantic design tokens in a design system?",
+      "They describe intended UI roles and allow consistent changes without redefining every component manually.",
+      [
+        "They hard-code raw hex colors directly inside every button file.",
+        "They make supporting Light and Dark themes impossible.",
+        "They replace the need for accessible contrast checks.",
+      ],
+      "Describe intended use and enable consistent system-wide updates",
+    ],
+    [
+      "Why define a standardized spacing scale in a design system?",
+      "It establishes repeatable visual relationships and reduces arbitrary layout inconsistencies.",
+      [
+        "It encourages every designer to pick random padding like 13px or 19px.",
+        "It removes all margins between sections and cards.",
+        "It only applies to printed PDF booklets.",
+      ],
+      "Establishes repeatable relationships and reduces arbitrary differences",
+    ],
+    [
+      "What is component anatomy in a design system?",
+      "The named structural parts (such as label, optional icon, padding, and focus ring) that make up a reusable component.",
+      [
+        "A list of server IP addresses hosting the frontend app.",
+        "The chronological Git commit log of a repository.",
+        "The biography of the designer who created the logo.",
+      ],
+      "Named parts that make up a reusable interface component",
+    ],
+    [
+      "Why map design tokens directly from Figma to frontend code?",
+      "It aligns design and implementation so visual system updates propagate consistently across both.",
+      [
+        "Developers should manually guess pixel colors from screenshots instead.",
+        "Mapping tokens prevents engineers from using CSS custom properties.",
+        "Design tokens only exist in Figma and have no code equivalent.",
+      ],
+      "Aligns design and code for consistent system updates",
+    ],
+    [
+      "Why version a design system and test components inside real user flows?",
+      "Versioning keeps updates traceable and safe to adopt, while real-flow testing catches issues missed in isolation.",
+      [
+        "Components tested in isolation can never fail when combined in real pages.",
+        "Breaking changes should be pushed silently without release notes.",
+        "Versioning prevents teams from ever adding new components.",
+      ],
+      "Traceable safe adoption and catches issues missed in isolation",
+    ],
+  ],
+
+  // === 13. GAME DEVELOPMENT ===
+  "game-design-fundamentals": [
+    [
+      "Why define design pillars at the start of a game project?",
+      "They guide design decisions and keep the overall player experience coherent.",
+      [
+        "They replace all playtesting and level design work.",
+        "They force every game to copy the exact same genre.",
+        "They only describe the final marketing price of the game.",
+      ],
+      "Guides decisions and keeps the game experience coherent",
+    ],
+    [
+      "What is a core gameplay loop?",
+      "The repeated cycle of player actions, outcomes, and feedback that forms the main play experience.",
+      [
+        "A rendering crash that freezes the game window permanently.",
+        "A list of credits displayed after finishing the final level.",
+        "A server loop used only for downloading store patches.",
+      ],
+      "Repeated cycle of actions, outcomes, and feedback driving play",
+    ],
+    [
+      "What is a greybox in level design?",
+      "A simple playable layout built with basic blocks to evaluate space, navigation, and rules before final artwork.",
+      [
+        "A finished photorealistic cutscene rendered in 4K.",
+        "A locked game box sold in retail stores.",
+        "A grayscale audio mixer plugin.",
+      ],
+      "Simple playable layout used to test space and rules before final art",
+    ],
+    [
+      "What does game balancing aim to achieve?",
+      "A fair, engaging challenge with readable rules and appropriate progression.",
+      [
+        "Making every level impossible for new players to finish.",
+        "Removing all difficulty changes from start to finish.",
+        "Giving every single weapon identical stats and visuals.",
+      ],
+      "Fair engaging challenge with readable rules and progression",
+    ],
+    [
+      "What is a resource sink in a game economy?",
+      "A game action that consumes an earned resource, such as spending materials to build or upgrade.",
+      [
+        "A bug that infinitely duplicates gold coins on pickup.",
+        "A tutorial popup explaining keyboard controls.",
+        "A save file stored in local browser memory.",
+      ],
+      "Game action that consumes a resource",
+    ],
+    [
+      "What is a vertical slice in game development?",
+      "A small representative playable segment that demonstrates the complete end-to-end game experience.",
+      [
+        "Cutting a 3D character mesh in half vertically.",
+        "An unplayable slide deck with no working gameplay.",
+        "A full 60-hour game with all levels finished before testing.",
+      ],
+      "Small representative playable segment showing end-to-end gameplay",
+    ],
+  ],
+  unity: [
+    [
+      "What is a GameObject in Unity?",
+      "A scene object that contains attached Components defining its data and behavior.",
+      [
+        "A standalone C# compiler outside the Unity editor.",
+        "An audio file that can never be placed in a scene.",
+        "A license key stored in Unity Hub.",
+      ],
+      "Scene object containing components defining data and behavior",
+    ],
+    [
+      "Why multiply a visual movement speed by Time.deltaTime in Unity?",
+      "It converts a per-second speed into a frame-rate-independent per-frame change.",
+      [
+        "It forces the game to run twice as fast on 120 FPS monitors.",
+        "It pauses all animations inside the scene.",
+        "It disables collision detection on Rigidbodies.",
+      ],
+      "Converts per-second speed into a per-frame change",
+    ],
+    [
+      "How is a Trigger collider different from a solid collider in Unity?",
+      "It signals overlapping bodies via events without applying a solid physical blocking response.",
+      [
+        "Triggers push colliding objects backward with double force.",
+        "Solid colliders can never detect collisions in C# scripts.",
+        "Triggers only work on 3D cameras and lights.",
+      ],
+      "Signals overlaps without applying a solid blocking response",
+    ],
+    [
+      "Why restore Time.timeScale to 1 before restarting a paused Unity scene?",
+      "Otherwise the newly loaded scene may inherit the paused time scale and remain frozen.",
+      [
+        "Reloading a scene automatically deletes all scripts if timeScale is 1.",
+        "Time.timeScale only affects audio volume, never gameplay.",
+        "Unity refuses to compile when Time.timeScale equals 1.",
+      ],
+      "Prevents the restarted scene from inheriting a paused time scale",
+    ],
+    [
+      "Why use ScriptableObjects for game configuration in Unity?",
+      "They allow multiple components to reference reusable serialized data assets cleanly.",
+      [
+        "They replace the need for C# scripts entirely.",
+        "They automatically generate 3D models from text.",
+        "They can only hold temporary data deleted on every frame.",
+      ],
+      "Reusable serialized data assets referenced across components",
+    ],
+    [
+      "Why test a standalone Unity build in addition to Editor Play Mode?",
+      "Build settings, input handling, included assets, and platform behavior can differ outside the editor.",
+      [
+        "Editor Play Mode always runs identically to Android and Windows builds.",
+        "Standalone builds skip running MonoBehaviour Start methods.",
+        "Testing standalone builds is only required for 2D menus.",
+      ],
+      "Build settings, input, assets, and platform behavior can differ from editor",
+    ],
+  ],
+  "unreal-engine": [
+    [
+      "What is an Actor in Unreal Engine?",
+      "Any object that can be placed directly or dynamically spawned inside a level.",
+      [
+        "Only a playable human character with skeletal animations.",
+        "A static PNG texture saved outside the project folder.",
+        "A compiler flag used when packaging C++ headers.",
+      ],
+      "Object that can be placed or spawned in a level",
+    ],
+    [
+      "What is a Blueprint variable in Unreal Engine?",
+      "Named, typed data stored by a Blueprint object to hold state.",
+      [
+        "A visual lighting preset applied to sky spheres.",
+        "An uneditable read-only folder inside Content Browser.",
+        "A hardware GPU driver version number.",
+      ],
+      "Named typed data stored by a Blueprint object",
+    ],
+    [
+      "Why use Enhanced Input Actions instead of hard-coding physical keys?",
+      "Input Actions express player intent independently of a specific physical key or controller device.",
+      [
+        "Input Actions restrict players to mouse-only controls.",
+        "Hard-coding keys automatically supports every gamepad layout.",
+        "Enhanced Input removes the need for PlayerController.",
+      ],
+      "Expresses player intent independently of specific keys or devices",
+    ],
+    [
+      "What is a Material Instance in Unreal Engine?",
+      "A reusable parameterized variation of a parent Material without duplicating the full graph.",
+      [
+        "A copy of the entire game level saved to a new map.",
+        "A physics rigid body attached to static terrain.",
+        "A compiled C++ plugin for network replication.",
+      ],
+      "Reusable parameterized version of a parent material",
+    ],
+    [
+      "Why use a Blueprint Interface for world interactions?",
+      "Different Actor classes can respond to the same shared interaction contract without tight coupling.",
+      [
+        "Interfaces allow only one Actor type in the whole game to interact.",
+        "Interfaces disable collision overlap events completely.",
+        "Interfaces replace all Static Meshes with wireframes.",
+      ],
+      "Different Actor classes respond to the same interaction contract",
+    ],
+    [
+      "What does a NavMesh represent in Unreal Engine?",
+      "Walkable navigation regions used by AI agents to calculate routes around obstacles.",
+      [
+        "The wireframe outline of a UI health bar widget.",
+        "A mesh used exclusively for skybox cloud rendering.",
+        "A database table storing multiplayer scores.",
+      ],
+      "Walkable navigation regions used to calculate paths",
+    ],
+  ],
+  godot: [
+    [
+      "What is a Scene in Godot?",
+      "A reusable saved hierarchy of Nodes that can be nested or instantiated anywhere.",
+      [
+        "A flat background image that cannot have child nodes.",
+        "A global setting that applies only to export templates.",
+        "A text file listing GDScript keyboard shortcuts.",
+      ],
+      "Reusable saved hierarchy of nodes",
+    ],
+    [
+      "What does the @export annotation do in GDScript?",
+      "It exposes a script property in the Godot Editor Inspector for easy configuration.",
+      [
+        "It immediately compiles and uploads the game to Steam.",
+        "It deletes the variable when the scene runs.",
+        "It converts GDScript code into C++ headers automatically.",
+      ],
+      "Exposes a property in the editor Inspector",
+    ],
+    [
+      "Why should you NOT multiply velocity by delta before calling move_and_slide() in Godot 4?",
+      "Because move_and_slide() already incorporates the physics timestep internally.",
+      [
+        "Because Godot 4 has no delta parameter in _physics_process.",
+        "Because multiplying by delta makes characters teleport off-screen.",
+        "Because move_and_slide() only rotates sprites without moving them.",
+      ],
+      "move_and_slide already incorporates the physics timestep",
+    ],
+    [
+      "Why use Signals in Godot?",
+      "They decouple the producer of an event from the nodes that respond to it.",
+      [
+        "They force every child node to hard-code deep parent paths.",
+        "They disable collision shapes on Area2D nodes.",
+        "They only work for playing background music files.",
+      ],
+      "Decouple event producer from responding nodes",
+    ],
+    [
+      "What is a PackedScene in Godot?",
+      "A resource containing a saved scene tree that can be instantiated dynamically at runtime.",
+      [
+        "A compressed ZIP archive of final Windows executables.",
+        "A shader file used only for 3D reflections.",
+        "A read-only debugger log saved after a crash.",
+      ],
+      "Resource that can instantiate a saved scene tree",
+    ],
+    [
+      "Why use Container nodes when building a Godot HUD?",
+      "They arrange and adapt UI controls consistently as viewport dimensions and text lengths change.",
+      [
+        "Containers lock every button to rigid immovable pixel coordinates.",
+        "Containers hide all labels whenever the window resizes.",
+        "Containers replace the need for CanvasLayer entirely.",
+      ],
+      "Arrange HUD controls consistently as viewport and text sizes change",
+    ],
+  ],
+  "c-sharp-for-game-development": [
+    [
+      "Why cast an integer counter like collected to float before dividing by total in C#?",
+      "It avoids truncating the decimal fraction through integer division.",
+      [
+        "C# does not allow dividing two integers.",
+        "Casting to float converts the result into a string.",
+        "Integer division always rounds up to the nearest hundred.",
+      ],
+      "Avoids truncating the fraction through integer division",
+    ],
+    [
+      "What is encapsulation in C# game programming?",
+      "Protecting internal state behind a controlled interface so gameplay invariants remain valid.",
+      [
+        "Making every class field public so any script can overwrite it freely.",
+        "Putting the entire game inside one single 5,000-line method.",
+        "Deleting private methods before compiling a release build.",
+      ],
+      "Protecting state behind a controlled interface",
+    ],
+    [
+      "Why use HashSet<T> for storing unique collected item IDs in C#?",
+      "It records unique IDs efficiently and rejects repeated duplicate additions.",
+      [
+        "It stores duplicate IDs in sorted alphabetical order.",
+        "It automatically renders 3D icons for each item.",
+        "It can only store up to 10 integers at a time.",
+      ],
+      "Records unique IDs and rejects repeated additions",
+    ],
+    [
+      "Why use an enum for game mode states (such as Playing, Paused, Complete)?",
+      "It names mutually exclusive states clearly and prevents contradictory boolean flags.",
+      [
+        "Enums allow a game to be Paused and Playing at the exact same moment.",
+        "Enums automatically draw the pause menu UI on screen.",
+        "C# does not support switch statements without enums.",
+      ],
+      "Names mutually exclusive states and makes transitions clear",
+    ],
+    [
+      "Why unsubscribe from long-lived C# events when a listener object is destroyed?",
+      "Otherwise the publisher can retain references to destroyed listeners or invoke stale callbacks.",
+      [
+        "Unsubscribing deletes the publisher object from the scene.",
+        "C# events stop firing for all other listeners unless everyone unsubscribes.",
+        "Events can only ever be triggered once per application run.",
+      ],
+      "Prevents publisher retaining references or calling destroyed listeners",
+    ],
+    [
+      "What is delta time in a C# game loop?",
+      "The elapsed time between consecutive update steps, usually expressed in seconds.",
+      [
+        "The total number of hours a player has owned the game.",
+        "The fixed screen resolution width divided by height.",
+        "The memory size of the garbage collector heap.",
+      ],
+      "Elapsed time between update steps in seconds",
+    ],
+  ],
+  "c-plus-plus-for-game-development": [
+    [
+      "Why initialize variables explicitly in C++ game code?",
+      "Uninitialized variables can hold indeterminate values causing incorrect results or undefined behavior.",
+      [
+        "C++ automatically sets every local stack integer to 100.",
+        "Uninitialized variables make frame rates faster.",
+        "Only string variables can ever be initialized in C++.",
+      ],
+      "Uninitialized values cause incorrect results or undefined behavior",
+    ],
+    [
+      "What does int& indicate in a C++ function parameter?",
+      "It is a reference to an existing int variable, allowing the function to modify it directly.",
+      [
+        "It creates a read-only copy that can never affect the caller.",
+        "It allocates a new heap array of integers.",
+        "It converts the integer into a floating-point vector.",
+      ],
+      "Reference to an existing int allowing direct modification",
+    ],
+    [
+      "Why use std::unordered_set for unique entity IDs in C++?",
+      "It enforces unique keys and provides expected constant-time lookup.",
+      [
+        "It allows storing unlimited duplicate copies of the same ID.",
+        "It sorts every element slowly on every single frame.",
+        "It automatically renders meshes on the GPU.",
+      ],
+      "Enforces unique keys with expected constant-time lookup",
+    ],
+    [
+      "What is RAII (Resource Acquisition Is Initialization) in C++?",
+      "Managing resource acquisition and automatic release safely through object lifetime.",
+      [
+        "Calling raw malloc and forgetting to call free until exit.",
+        "Disabling constructors and destructors on all game classes.",
+        "A graphics API for ray-traced lighting reflections.",
+      ],
+      "Managing resource acquisition and release through object lifetime",
+    ],
+    [
+      "Why use std::chrono::steady_clock for measuring elapsed frame time?",
+      "It is monotonic and suitable for measuring intervals without jumping backward on system clock updates.",
+      [
+        "It formats calendar dates into local time zone strings.",
+        "It pauses the CPU whenever the player opens a menu.",
+        "It only counts whole minutes rather than milliseconds.",
+      ],
+      "Monotonic clock suitable for measuring intervals reliably",
+    ],
+    [
+      "Why compare squared distances in C++ collision or proximity checks?",
+      "It preserves the exact distance comparison without computing an expensive square root.",
+      [
+        "Square roots cannot be calculated on floating-point numbers in C++.",
+        "Squared distances automatically detect 3D mesh textures.",
+        "Comparing squared distances skips checking the Y and Z axes.",
+      ],
+      "Preserves distance comparison without computing a square root",
+    ],
+  ],
+  "2d-game-development": [
+    [
+      "What is local space in 2D game development?",
+      "Coordinates measured relative to an object's parent transform rather than the global world origin.",
+      [
+        "The free hard drive space left on a player's computer.",
+        "The fixed screen resolution of the user's monitor.",
+        "A collision layer reserved exclusively for UI buttons.",
+      ],
+      "Coordinates measured relative to an object's parent transform",
+    ],
+    [
+      "Why normalize diagonal movement input vectors in a 2D game?",
+      "It prevents diagonal movement from exceeding the character's maximum intended speed.",
+      [
+        "It stops the character from moving diagonally at all.",
+        "It doubles movement speed whenever two keys are pressed.",
+        "It flips horizontal sprite animations upside down.",
+      ],
+      "Prevents diagonal movement from exceeding maximum speed",
+    ],
+    [
+      "What is an AABB in 2D collision detection?",
+      "An axis-aligned bounding box represented by extents along the X and Y axes.",
+      [
+        "An animated audio background buffer for looping music.",
+        "A rotating arbitrary polygon with 64 vertices.",
+        "A pixel-art color palette restricted to four shades.",
+      ],
+      "Axis-aligned bounding box represented by axis extents",
+    ],
+    [
+      "Why separate decorative 2D tiles from solid collision tiles?",
+      "Visual art changes will not accidentally create or remove gameplay obstacles.",
+      [
+        "Decorative tiles cannot be rendered on screen if separated.",
+        "Collision layers require high-resolution photography.",
+        "Separating layers prevents players from seeing the floor.",
+      ],
+      "Visual changes will not accidentally alter gameplay obstacles",
+    ],
+    [
+      "Why clamp a 2D camera to level boundaries?",
+      "It prevents the camera from showing unintended empty space beyond the playable map.",
+      [
+        "It locks the camera permanently so it can never follow the player.",
+        "It zooms the sprite sheet to 10x scale automatically.",
+        "It disables parallax scrolling layers.",
+      ],
+      "Prevents seeing unintended space beyond the playable map",
+    ],
+    [
+      "What is a texture atlas in 2D game development?",
+      "A single combined texture containing multiple sprites so the renderer can reuse texture data efficiently.",
+      [
+        "A world map image shown only on the pause screen.",
+        "A C# list holding audio sound effects.",
+        "A physics shape used for circular jump pads.",
+      ],
+      "Single texture holding multiple images for efficient rendering",
+    ],
+  ],
+  "3d-game-development": [
+    [
+      "Why define consistent coordinate conventions early in a 3D game project?",
+      "Consistent axis directions and scale units prevent inverted movement, broken rotations, and mismatched asset sizes.",
+      [
+        "All 3D tools and engines automatically use identical axis handedness.",
+        "Coordinate conventions only affect 2D UI menus.",
+        "Units have no impact on camera clipping or physics gravity.",
+      ],
+      "Consistent axes and units prevent wrong movement, rotation, and scale",
+    ],
+    [
+      "What is a UV map on a 3D mesh?",
+      "2D coordinates that map a 3D mesh surface onto exact locations in a texture image.",
+      [
+        "An ultraviolet lighting filter applied in post-processing.",
+        "A top-down minimap showing enemy spawn locations.",
+        "A list of bone hierarchy names inside an armature.",
+      ],
+      "2D coordinates associating mesh surface with texture locations",
+    ],
+    [
+      "What does Field of View (FOV) control on a 3D perspective camera?",
+      "The angular extent of the 3D scene visible to the camera.",
+      [
+        "The total triangle count stored inside a static mesh.",
+        "The maximum speed an AI agent can run along a NavMesh.",
+        "The resolution of baked shadow maps in pixels.",
+      ],
+      "Angular extent of the scene visible to a camera",
+    ],
+    [
+      "Why flatten a camera's forward direction onto the horizontal plane for 3D ground movement?",
+      "It prevents camera pitch from introducing unwanted upward or downward walking motion.",
+      [
+        "It disables looking up and down with the mouse.",
+        "It turns a 3D perspective camera into a 2D sprite.",
+        "It removes gravity from the character controller.",
+      ],
+      "Prevents camera pitch from causing unwanted vertical movement",
+    ],
+    [
+      "Why greybox a 3D level before producing final detailed artwork?",
+      "Layout, scale, sightlines, and navigation can be iterated cheaply before expensive art production.",
+      [
+        "Final 3D models cannot be placed inside an engine after greyboxing.",
+        "Greyboxing automatically bakes PBR textures and normal maps.",
+        "Greyboxing eliminates the need for collision testing.",
+      ],
+      "Layout, scale, and navigation can be refined cheaply before final art",
+    ],
+    [
+      "What is LOD (Level of Detail) in 3D game optimization?",
+      "Switching mesh representations based on distance or criteria to reduce rendering cost.",
+      [
+        "Increasing polygon counts on distant background rocks.",
+        "Deleting all lights whenever the player moves backward.",
+        "Loading every level texture into RAM before the title screen.",
+      ],
+      "Changing mesh detail by distance to reduce rendering cost",
+    ],
+  ],
+  blender: [
+    [
+      "What is the difference between Object Mode and Edit Mode in Blender?",
+      "Object Mode transforms whole objects; Edit Mode modifies their underlying vertices, edges, and faces.",
+      [
+        "Object Mode can only edit text; Edit Mode can only render videos.",
+        "Edit Mode deletes all modifiers automatically when entered.",
+        "There is no difference between Object Mode and Edit Mode.",
+      ],
+      "Object Mode changes whole objects; Edit Mode edits underlying geometry",
+    ],
+    [
+      "Why inspect surface normals on a Blender mesh?",
+      "Incorrectly oriented normals can cause dark shading glitches or invisible backfaces in game engines.",
+      [
+        "Normals determine the file name when exporting to glTF.",
+        "Flipped normals double the UV texture resolution.",
+        "Normals only affect audio playback in the timeline.",
+      ],
+      "Incorrect surface orientation causes shading or visibility issues",
+    ],
+    [
+      "Why use Modifiers (such as Mirror, Bevel, and Array) in Blender?",
+      "They apply editable, repeatable geometry transformations without permanently altering the base mesh.",
+      [
+        "Modifiers permanently bake every vertex immediately when added.",
+        "Modifiers only work in Cycles and never appear in the viewport.",
+        "Modifiers disable UV unwrapping on all objects.",
+      ],
+      "Editable repeatable geometry changes without permanently modifying source mesh",
+    ],
+    [
+      "What is a UV seam in Blender?",
+      "A marked mesh edge used as a cut line when flattening a 3D surface into 2D UV islands.",
+      [
+        "A visible black outline drawn permanently on every render.",
+        "A bone constraint used to lock a character's elbow.",
+        "A light source placed behind a studio backdrop.",
+      ],
+      "Edge used as a cut when flattening a mesh into UV islands",
+    ],
+    [
+      "What does the Roughness parameter control in a PBR material?",
+      "The spread and sharpness of specular light reflections across the surface.",
+      [
+        "The total number of polygons subdivided on the mesh.",
+        "The playback frame rate of a keyframe animation.",
+        "The camera focal length in millimeters.",
+      ],
+      "Spread and sharpness of specular reflections",
+    ],
+    [
+      "Why validate exported glTF/FBX assets directly inside the target game engine?",
+      "Export and import pipelines can alter coordinate axes, scale units, materials, and animation behavior.",
+      [
+        "Every game engine renders Blender shaders identically without checking.",
+        "glTF exports automatically write C# gameplay scripts for the asset.",
+        "Validating in-engine is only necessary for 2D PNG icons.",
+      ],
+      "Export/import can change axes, units, materials, and animations",
+    ],
+  ],
+  "game-animation": [
+    [
+      "What is timing in game animation?",
+      "The duration and placement of pose changes over time that establish weight and responsiveness.",
+      [
+        "The wall-clock time of day when an animator saves a file.",
+        "The CPU clock speed required to launch a game engine.",
+        "The audio bitrate of a WAV sound effect.",
+      ],
+      "Duration and placement of changes over time",
+    ],
+    [
+      "Why keep sprite pivots consistent across frames of a 2D animation?",
+      "Consistent pivots prevent image-origin shifts from causing unwanted positional jitter.",
+      [
+        "Changing pivots randomly makes jump arcs smoother.",
+        "Pivots only affect 3D lighting, never 2D sprites.",
+        "Consistent pivots compress PNG files to zero bytes.",
+      ],
+      "Prevents origin shifts from causing positional jitter",
+    ],
+    [
+      "What is interpolation in keyframe animation?",
+      "Computing smooth intermediate property values between known keyframes.",
+      [
+        "Deleting every frame except the very first pose.",
+        "Exporting a 3D rig into a static non-moving OBJ mesh.",
+        "Drawing pixel outlines manually over a photograph.",
+      ],
+      "Computing intermediate values between keyframes",
+    ],
+    [
+      "What is skinning in 3D character animation?",
+      "Associating mesh vertices with skeleton bones so the mesh deforms smoothly with bone transforms.",
+      [
+        "Changing only the color of a UI button border.",
+        "Applying a blurred background skybox behind the level.",
+        "Flattening a 3D mesh into a single 2D billboard.",
+      ],
+      "Associating mesh vertices with skeleton bones for deformation",
+    ],
+    [
+      "What is root motion in game animation?",
+      "World movement extracted from an animation clip's root transform and applied directly to the character.",
+      [
+        "Moving camera UI panels from the root folder.",
+        "Keeping a character completely frozen in place while idle.",
+        "An error caused by missing bone weights on hands.",
+      ],
+      "Movement extracted from the animation root transform applied to character",
+    ],
+    [
+      "What does Inverse Kinematics (IK) solve?",
+      "The joint configurations along a bone chain needed to bring an end effector toward a desired target.",
+      [
+        "The network latency between multiplayer clients.",
+        "The triangle count reduction for distant LOD meshes.",
+        "The frame-rate cap on mobile GPU displays.",
+      ],
+      "Joint configurations bringing an end effector toward a target",
+    ],
+  ],
+  "game-physics": [
+    [
+      "What is velocity in game physics?",
+      "The vector rate of change of an object's position over time.",
+      [
+        "The total mass of a static floor collider in kilograms.",
+        "The static bounce coefficient stored in a physics material.",
+        "The brightness of a directional spotlight.",
+      ],
+      "Vector rate of change of position",
+    ],
+    [
+      "Why use smaller fixed timesteps for numerical physics integration?",
+      "They reduce integration error and improve collision detection accuracy for fast objects.",
+      [
+        "Larger uneven timesteps always prevent fast bullets from tunneling.",
+        "Small timesteps disable gravity and friction completely.",
+        "Timestep size has no effect on simulation stability.",
+      ],
+      "Reduces integration error and improves collision accuracy",
+    ],
+    [
+      "What does a collider represent in a physics engine?",
+      "The geometric shape used by the physics system when testing contact or overlap.",
+      [
+        "The high-resolution PBR material painted on a visual mesh.",
+        "A script that plays looping background music.",
+        "The score counter displayed in the top-left HUD.",
+      ],
+      "Shape used by physics system to test contact or overlap",
+    ],
+    [
+      "What is broad-phase collision detection?",
+      "A fast candidate-filtering stage that skips detailed collision tests for obviously separated objects.",
+      [
+        "Checking every triangle of every mesh against every other mesh every frame.",
+        "Increasing collider radius by 10x after impact.",
+        "Rendering glowing wireframe outlines on all floors.",
+      ],
+      "Fast filtering stage skipping detailed tests for separated objects",
+    ],
+    [
+      "How does an impulse differ from a continuous force?",
+      "Impulse is accumulated force over time producing an instant change in momentum, ideal for jumps or impacts.",
+      [
+        "Impulse only applies to immovable static walls.",
+        "Force changes position instantaneously without velocity.",
+        "Impulse and mass are measured in pixels per second.",
+      ],
+      "Accumulated force over time causing an instant momentum change",
+    ],
+    [
+      "Why interpolate rendered object states between fixed physics updates?",
+      "It smooths visual motion across variable display refresh rates without altering underlying physics rules.",
+      [
+        "It speeds up physics gravity on 144Hz monitors.",
+        "It skips rendering every second frame to save GPU power.",
+        "It removes the need for collision layers.",
+      ],
+      "Smooths visual motion between fixed physics updates",
+    ],
+  ],
+  "game-testing-and-publishing": [
+    [
+      "What is regression testing in game QA?",
+      "Rerunning tests after a change to confirm previously working gameplay and features still work.",
+      [
+        "Deleting old test cases whenever a new level is added.",
+        "Lowering texture resolution to speed up build times.",
+        "Launching a game publicly before checking if it boots.",
+      ],
+      "Rerunning tests after changes to confirm existing behavior still works",
+    ],
+    [
+      "Why test boundary values (such as zero health, max inventory, or map edges) in game QA?",
+      "Defects frequently appear at minimum, maximum, or state-transition values.",
+      [
+        "Players only ever interact with middle average values.",
+        "Boundary values never trigger logic errors in game code.",
+        "Testing boundaries replaces crash and performance testing.",
+      ],
+      "Errors often appear at minimum, maximum, or transition values",
+    ],
+    [
+      "What makes a game bug report reproducible?",
+      "Specific environment conditions and exact steps that reliably lead another tester to the same observable issue.",
+      [
+        "A vague one-word note saying 'broken' with no steps.",
+        "Guessing which C# line failed without recording what happened.",
+        "Omitting the build version and device specs completely.",
+      ],
+      "Specific conditions and steps leading another tester to the same issue",
+    ],
+    [
+      "Why report frame time and slow frame spikes instead of only average FPS?",
+      "Frame time reveals responsiveness hitches and micro-stutter that average FPS can obscure.",
+      [
+        "Average FPS always highlights every single 200ms freeze.",
+        "Frame time is only relevant for text-only console games.",
+        "Higher frame times in milliseconds always mean smoother gameplay.",
+      ],
+      "Reveals responsiveness and stutter obscured by averages",
+    ],
+    [
+      "Why attach a build version number to every QA test report?",
+      "It keeps defects and test outcomes traceable to the exact game build evaluated.",
+      [
+        "Version numbers automatically fix reported collision bugs.",
+        "All builds across months behave identically so versions are optional.",
+        "Version numbers are only needed for multiplayer chat messages.",
+      ],
+      "Makes defects and results traceable to the exact build evaluated",
+    ],
+    [
+      "Why retain a previous verified build when publishing a new game release?",
+      "It supports fast root-cause comparison and recovery rollback if the new release ships a serious defect.",
+      [
+        "Old verified builds should be deleted immediately to prevent backups.",
+        "New updates are guaranteed never to introduce platform regressions.",
+        "Keeping a previous build blocks uploading patch notes.",
+      ],
+      "Supports investigation and recovery if a new release has a serious defect",
+    ],
+  ],
+
+  // === 14. DIGITAL MARKETING ===
+  "digital-marketing-fundamentals": [
+    [
+      "What is an owned channel in digital marketing?",
+      "A communication channel directly controlled by the organization, such as its own website or blog.",
+      [
+        "A paid social media ad placement rented only while spending budget.",
+        "An unpaid news mention published by an independent journalist.",
+        "A competitor's landing page found on search engines.",
+      ],
+      "Communication channel controlled by the organization such as its website",
+    ],
+    [
+      "What makes a value proposition credible?",
+      "It links a relevant audience benefit to accurate, verifiable supporting evidence.",
+      [
+        "Using exaggerated promises with zero proof or real details.",
+        "Listing internal company org charts instead of customer outcomes.",
+        "Copying a competitor's slogan word for word.",
+      ],
+      "Links a relevant benefit to accurate supporting evidence",
+    ],
+    [
+      "Why map a customer journey across stages?",
+      "It makes user goals, questions, and friction barriers clearly visible at every stage.",
+      [
+        "It replaces the need for analytics or ethical campaign reviews.",
+        "It guarantees every visitor converts on their very first click.",
+        "It focuses only on paid ads while ignoring onboarding and retention.",
+      ],
+      "Makes user goals and barriers visible across stages",
+    ],
+    [
+      "What is CTR (Click-Through Rate)?",
+      "Clicks divided by impressions, multiplied by 100 to express a percentage.",
+      [
+        "Total revenue divided by total advertising impressions.",
+        "Impressions divided by total website visitors.",
+        "Total ad budget divided by the number of days in a month.",
+      ],
+      "Clicks divided by impressions multiplied by 100",
+    ],
+    [
+      "What is brand positioning in digital marketing?",
+      "The intended association and differentiation of a brand in an audience's mind relative to alternatives.",
+      [
+        "The pixel coordinates of a logo inside a website header.",
+        "Choosing only the cheapest possible price for every product.",
+        "Uploading identical copy across every social network.",
+      ],
+      "Intended association and differentiation in an audience's mind",
+    ],
+    [
+      "Why distinguish causation from attribution in marketing measurement?",
+      "Recorded attribution credit may reflect correlation or model rules rather than a true causal effect.",
+      [
+        "Last-click attribution always proves 100% causal impact.",
+        "Correlation and causation mean the exact same thing in analytics.",
+        "Attribution models ignore time windows and channel interactions.",
+      ],
+      "Recorded credit may reflect correlation or rules rather than causation",
+    ],
+  ],
+  "search-engine-optimization-seo": [
+    [
+      "What is indexing in search engines?",
+      "The process of storing and organizing discovered page information for possible retrieval in search results.",
+      [
+        "Paying an ad network to pin a link at the top of search results.",
+        "Deleting unused CSS files from a web server.",
+        "Counting the number of likes on a social media post.",
+      ],
+      "Storing and organizing content information for search retrieval",
+    ],
+    [
+      "What is search intent in SEO?",
+      "The underlying information, answer, or task a searcher actually wants to accomplish.",
+      [
+        "The exact font family displayed on the search results page.",
+        "Repeating the same keyword 50 times in hidden white text.",
+        "The server IP address hosting a website.",
+      ],
+      "Underlying information or task a searcher wants to accomplish",
+    ],
+    [
+      "What is a canonical URL?",
+      "A preferred representative URL declared when duplicate or very similar pages exist.",
+      [
+        "A broken 404 link removed from a navigation menu.",
+        "A shortened redirect link created only for print flyers.",
+        "A private admin login page hidden behind a password.",
+      ],
+      "Preferred representative URL for duplicate or similar pages",
+    ],
+    [
+      "What does an XML sitemap do for SEO?",
+      "It lists important URLs in a structured file to help search engines discover site content.",
+      [
+        "It replaces HTTPS encryption and authentication on the server.",
+        "It guarantees #1 organic ranking for every listed page immediately.",
+        "It blocks search crawlers from indexing the homepage.",
+      ],
+      "Lists URLs to help search engines discover important content",
+    ],
+    [
+      "What does CLS (Cumulative Layout Shift) measure in Core Web Vitals?",
+      "Unexpected visual layout movement occurring during a page's lifecycle.",
+      [
+        "The total number of internal links on a blog post.",
+        "How many megabytes of CSS rules a site downloads.",
+        "The total impressions recorded in Search Console.",
+      ],
+      "Unexpected layout movement during a page's lifecycle",
+    ],
+    [
+      "Why must JSON-LD structured data match visible page content?",
+      "Structured data should accurately represent the real page rather than making unsupported claims to search systems.",
+      [
+        "Search engines ignore visible page content whenever JSON-LD exists.",
+        "Structured data automatically writes missing paragraphs on the page.",
+        "Mismatched markup boosts organic rankings faster.",
+      ],
+      "Accurately represents actual visible page content without unsupported claims",
+    ],
+  ],
+  "social-media-marketing": [
+    [
+      "Why choose a social media format based on communication purpose?",
+      "Different formats (carousels, short videos, threads, links) communicate different amounts and kinds of information.",
+      [
+        "Every social platform performs best with the exact same vertical video file.",
+        "Format choices have no impact on viewer comprehension or retention.",
+        "Text-only posts always outperform visual formats on every network.",
+      ],
+      "Different formats communicate different amounts and kinds of information",
+    ],
+    [
+      "What is a content pillar in social media marketing?",
+      "A recurring core topic or theme that keeps a brand's editorial communication coherent.",
+      [
+        "A single paid boost run once a year during a holiday sale.",
+        "An automated bot that comments on random accounts.",
+        "A vertical banner image placed in a website sidebar.",
+      ],
+      "Recurring topic or theme organizing editorial communication",
+    ],
+    [
+      "What is a Call to Action (CTA) in a social post?",
+      "A clearly stated, relevant invitation guiding the reader toward an optional next step.",
+      [
+        "A mandatory popup locking the viewer out of their account.",
+        "A random list of 40 unrelated hashtags at the bottom of a caption.",
+        "A deceptive fake countdown timer.",
+      ],
+      "Clearly stated invitation to a relevant next action",
+    ],
+    [
+      "Why maintain a social editorial content calendar?",
+      "It coordinates useful planned topics, review steps, publishing schedules, and team production capacity.",
+      [
+        "It prevents teams from ever replying to community comments.",
+        "It forces posting identical unedited drafts across every channel.",
+        "It replaces the need to check engagement metrics.",
+      ],
+      "Coordinates useful content, review, and production capacity",
+    ],
+    [
+      "Why specify the denominator when reporting social engagement rate?",
+      "Different denominators (reach, impressions, or followers) produce very different rates, so comparisons require consistent definitions.",
+      [
+        "All social networks automatically compute engagement rate identically.",
+        "Denominators have no effect on percentage comparisons.",
+        "Engagement rate is always calculated by dividing likes by ad spend.",
+      ],
+      "Different denominators give different rates so consistent definitions matter",
+    ],
+    [
+      "What is the difference between an observation and a hypothesis in social analytics?",
+      "An observation records what was actually measured; a hypothesis proposes a testable explanation for why it happened.",
+      [
+        "An observation is a guess; a hypothesis is a guaranteed fact.",
+        "They mean the exact same thing in campaign reports.",
+        "Observations can only be made before publishing a post.",
+      ],
+      "Observation records measured data; hypothesis proposes a possible explanation",
+    ],
+  ],
+  "content-writing": [
+    [
+      "Why write a content brief before drafting an article?",
+      "It defines the target audience, clear purpose, and scope so the finished piece stays genuinely useful.",
+      [
+        "It replaces the need to edit or fact-check the final draft.",
+        "It increases word count automatically with filler paragraphs.",
+        "It removes headings and examples from the article.",
+      ],
+      "Defines audience, purpose, and scope so the article stays useful",
+    ],
+    [
+      "Why verify factual claims against primary sources before drafting?",
+      "It reduces misinformation and lets readers distinguish solid evidence from speculation.",
+      [
+        "Unverified rumors always generate better long-term reader trust.",
+        "Fact-checking is only necessary for printed legal contracts.",
+        "Verifying claims eliminates the need for clear headlines.",
+      ],
+      "Reduces misinformation and separates evidence from speculation",
+    ],
+    [
+      "What is an article outline?",
+      "A planned sequence of headings and sections that organizes the piece's ideas logically before writing.",
+      [
+        "A decorative CSS border drawn around a blog post.",
+        "The final spell-check pass run right before publishing.",
+        "A list of affiliate links placed at the footer.",
+      ],
+      "Planned sequence of sections organizing ideas",
+    ],
+    [
+      "Why use descriptive anchor text for web links instead of vague 'click here'?",
+      "Descriptive link text tells readers and screen readers the destination clearly even out of surrounding context.",
+      [
+        "Browsers refuse to open hyperlinks labeled with real page titles.",
+        "Vague 'click here' links are more accessible to screen readers.",
+        "Descriptive links disable CSS hover states.",
+      ],
+      "Helps readers understand the link destination even out of context",
+    ],
+    [
+      "What is the difference between a feature and a benefit in copywriting?",
+      "A feature describes what the product provides; a benefit explains how that helps the reader.",
+      [
+        "A feature is the price; a benefit is the company logo.",
+        "Features and benefits mean the exact same thing.",
+        "Benefits only describe technical hardware specifications.",
+      ],
+      "Feature describes what is provided; benefit explains how it helps the reader",
+    ],
+    [
+      "Why separate substantive editing from final proofreading?",
+      "They tackle different quality layers: editing improves purpose, structure, and clarity, while proofreading catches surface typos.",
+      [
+        "Proofreading rewrites the entire outline from scratch.",
+        "Editing only checks commas and spelling mistakes.",
+        "Doing neither produces clearer technical tutorials.",
+      ],
+      "Editing improves meaning and structure; proofreading checks surface details",
+    ],
+  ],
+  "content-marketing": [
+    [
+      "What distinguishes content marketing from pure advertising?",
+      "It consistently provides useful, relevant resources that serve audience questions rather than relying only on promotion.",
+      [
+        "It only runs short-term paid banners with zero educational value.",
+        "It avoids measuring organic traffic or audience engagement.",
+        "It publishes unedited sales brochures on every page.",
+      ],
+      "Provides useful relevant resources consistently rather than promotion alone",
+    ],
+    [
+      "Why map content resources to audience journey stages?",
+      "It delivers the right depth of helpful information at the moment readers need it (discovery, evaluation, or action).",
+      [
+        "Beginners and experts always ask the exact same questions.",
+        "Mapping journey stages reduces the total number of useful guides.",
+        "Journey stages apply only to paid television commercials.",
+      ],
+      "Provides relevant information when readers need it",
+    ],
+    [
+      "What is a topic cluster in content architecture?",
+      "A structured group of connected supporting resources linked around a central hub page covering one subject.",
+      [
+        "A single unlinked PDF stored privately on a desktop.",
+        "Posting unrelated news articles on random dates.",
+        "A folder containing raw unedited video files.",
+      ],
+      "Group of connected resources covering related aspects of a subject",
+    ],
+    [
+      "Why review content carefully when repurposing it into a shorter format?",
+      "Shorter summaries can accidentally drop important context, assumptions, or supporting evidence.",
+      [
+        "Repurposed clips always retain 100% of the original nuance automatically.",
+        "Shorter formats should intentionally omit accuracy to get clicks.",
+        "Repurposing is only permitted for audio podcasts.",
+      ],
+      "Shorter formats can accidentally omit assumptions, evidence, or context",
+    ],
+    [
+      "Why track both raw counts and percentage rates in content performance reports?",
+      "Rates normalize for traffic volume while raw counts reveal the actual scale of observed outcomes.",
+      [
+        "A 100% conversion rate from 1 visit is more reliable than 10% from 5,000 visits.",
+        "Raw counts and rates always show identical trends.",
+        "Only pageviews matter when evaluating content marketing.",
+      ],
+      "Rates give traffic context while counts show actual observed outcomes",
+    ],
+    [
+      "What is content governance?",
+      "The documented standards, roles, review schedules, and processes that keep content accurate and accountable over time.",
+      [
+        "A government tax applied to digital blog posts.",
+        "Deleting every article older than 30 days automatically.",
+        "Letting anyone publish unreviewed drafts with no ownership.",
+      ],
+      "Standards, roles, and processes maintaining content quality and accountability",
+    ],
+  ],
+  "email-marketing": [
+    [
+      "Why establish explicit subscriber permission before sending marketing emails?",
+      "It respects recipient choice, builds trust, protects sender reputation, and prevents unwanted spam.",
+      [
+        "Buying cold email lists automatically produces the highest inbox placement.",
+        "Permission is optional whenever an email includes images.",
+        "Explicit opt-in lowers click-through rates.",
+      ],
+      "Respects recipient choice and prevents unwanted communication",
+    ],
+    [
+      "What is a suppression list in email marketing?",
+      "A maintained exclusion record ensuring unsubscribed, bounced, or opted-out recipients do not receive messages.",
+      [
+        "A VIP list receiving twice as many promotional emails daily.",
+        "A template folder storing header logos and fonts.",
+        "A report counting how many links were clicked.",
+      ],
+      "Record ensuring excluded or opted-out recipients receive no messages",
+    ],
+    [
+      "Why provide plain-text alternatives and descriptive alt text in HTML emails?",
+      "It keeps key information accessible when email clients block images or limit HTML rendering.",
+      [
+        "All email clients render modern CSS Grid and images identically by default.",
+        "Plain-text alternatives force emails straight into the spam folder.",
+        "Alt text is only read by graphic designers, never subscribers.",
+      ],
+      "Keeps information accessible when images or HTML are unavailable",
+    ],
+    [
+      "Why define clear exit conditions in automated lifecycle email sequences?",
+      "They stop optional messages automatically once a user's status or consent preferences change.",
+      [
+        "Exit conditions keep emailing users who already unsubscribed.",
+        "Automated flows should run forever regardless of user actions.",
+        "Exit conditions delete the entire subscriber database.",
+      ],
+      "Prevents irrelevant or unwanted messages after preferences change",
+    ],
+    [
+      "What is DMARC alignment in email authentication?",
+      "Matching the visible header From domain with an authenticated SPF or DKIM sending domain under DMARC policy.",
+      [
+        "Center-aligning text paragraphs inside a 600px email table.",
+        "Scheduling newsletters to send at the exact same morning hour.",
+        "Compressing attached PDFs below 1 MB.",
+      ],
+      "Visible From domain aligns with authenticated SPF or DKIM domain",
+    ],
+    [
+      "Why should marketers interpret email open rates cautiously?",
+      "Mail privacy protections and automatic image pre-fetching can inflate or distort measured opens.",
+      [
+        "Email servers always report 100% exact human reading time.",
+        "Open rates are the only metric that measures real revenue.",
+        "Privacy tools never interact with tracking pixels.",
+      ],
+      "Privacy tools and image loading behavior make measured opens inaccurate",
+    ],
+  ],
+  "google-ads": [
+    [
+      "What is paid search in Google Ads?",
+      "An advertising placement triggered by relevant search queries, clearly distinct from organic search rankings.",
+      [
+        "An unpaid organic listing earned purely through on-page SEO.",
+        "A free directory submission inside Google Search Console.",
+        "An email newsletter sent through Gmail.",
+      ],
+      "Paid ad placement associated with a search query distinct from organic",
+    ],
+    [
+      "What is an Ad Group in a Google Ads account hierarchy?",
+      "A tightly themed grouping of related keywords and ad records organized inside a campaign.",
+      [
+        "A team of human sales reps managing billing invoices.",
+        "A top-level company account containing multiple websites.",
+        "An automatic spam filter blocking website traffic.",
+      ],
+      "Grouping of related keywords and ad records within a campaign",
+    ],
+    [
+      "What is the difference between a search query and a keyword in Google Ads?",
+      "A search query is the exact text a user types; a keyword is the term configured in the ad system to match queries.",
+      [
+        "Keywords and search queries are always 100% word-for-word identical.",
+        "A query is set by the advertiser; a keyword is typed by the user.",
+        "Keywords only appear on YouTube display banners.",
+      ],
+      "Query is user's search text; keyword is advertiser's targeting term",
+    ],
+    [
+      "What is Quality Score used for in Google Ads?",
+      "It acts as a diagnostic indicator of ad relevance, expected CTR, and landing page experience.",
+      [
+        "It replaces bidding completely so every advertiser pays $0.",
+        "It measures how long a company has been in business.",
+        "It directly determines organic SEO rankings.",
+      ],
+      "Diagnostic indicator of ad relevance, CTR, and landing page quality",
+    ],
+    [
+      "What does Average CPC (Cost Per Click) represent?",
+      "Total reported advertising cost divided by the total recorded clicks in the selected scope.",
+      [
+        "Total impressions divided by total conversions.",
+        "Total clicks multiplied by total ad spend.",
+        "The monthly flat subscription fee paid to Google.",
+      ],
+      "Reported cost divided by recorded clicks",
+    ],
+    [
+      "Why compare ad copy closely with its destination landing page?",
+      "The visitor should immediately receive the exact information, offer, or benefit promised in the ad.",
+      [
+        "Sending every search ad to a generic homepage maximizes relevance.",
+        "Ad headlines and landing pages should describe different products.",
+        "Landing page clarity has no impact on conversion rates.",
+      ],
+      "Reader should receive the exact information or benefit promised by the ad",
+    ],
+  ],
+  "meta-ads": [
+    [
+      "What is a sponsored placement on Meta platforms?",
+      "A paid promotional display inside feeds, stories, or reels that must be clearly labeled as advertising.",
+      [
+        "An unpaid organic post shared by a friend.",
+        "A private direct message between two personal accounts.",
+        "A search engine sitemap file.",
+      ],
+      "Paid promotional display identified as advertising",
+    ],
+    [
+      "What is an Ad Set in Meta Ads Manager?",
+      "An intermediate grouping inside a campaign where targeting, placements, budget, and ad records are organized.",
+      [
+        "A single video thumbnail image uploaded to Instagram.",
+        "The company's public Facebook Page bio.",
+        "An analytics plugin installed on a WordPress site.",
+      ],
+      "Intermediate grouping of ads within a campaign structure",
+    ],
+    [
+      "What does a Meta campaign objective describe?",
+      "The intended outcome category (such as awareness, traffic, leads, or sales) guiding delivery optimization, not a guaranteed result.",
+      [
+        "A legally binding guarantee of exact sales revenue.",
+        "The exact text font used inside video captions.",
+        "The billing currency selected for an ad account.",
+      ],
+      "Intended outcome category guiding optimization, not a guaranteed result",
+    ],
+    [
+      "Why is a Meta ad auction not simply a highest-bid-wins rule?",
+      "Delivery auctions weigh estimated user action rates and ad creative quality signals alongside the bid.",
+      [
+        "Meta assigns ad placements randomly without considering bids or relevance.",
+        "Low-quality misleading ads always win if they bid one cent more.",
+        "Ad creative quality has zero impact on delivery cost.",
+      ],
+      "Incorporates estimated outcome and creative quality signals alongside bid",
+    ],
+    [
+      "What does Average Frequency measure in Meta Ads reporting?",
+      "Average ad impressions per reached distinct account within a defined reporting window.",
+      [
+        "The number of times a campaign budget was edited per week.",
+        "Total clicks divided by total likes on a post.",
+        "How many milliseconds a video takes to buffer.",
+      ],
+      "Average impressions per reached account",
+    ],
+    [
+      "Why require consistent outcome definitions when comparing Meta Ads reports?",
+      "Comparing mismatched event types or attribution windows produces misleading performance conclusions.",
+      [
+        "Clicks, landing page views, and completed purchases all measure the exact same event.",
+        "Attribution windows never change reported conversion numbers.",
+        "Consistent definitions are only needed for print ads.",
+      ],
+      "Comparing different event definitions creates misleading conclusions",
+    ],
+  ],
+  "affiliate-marketing": [
+    [
+      "What is an affiliate relationship?",
+      "A commercial arrangement in which a publisher may earn compensation for qualifying referrals under defined terms.",
+      [
+        "An unpaid independent review with zero commercial connection.",
+        "Buying wholesale inventory and shipping boxes from a warehouse.",
+        "A free open-source code contribution on GitHub.",
+      ],
+      "Commercial relationship compensating qualifying referrals under defined terms",
+    ],
+    [
+      "What is referral attribution in affiliate marketing?",
+      "The rule-based assignment of recorded conversion credit to a referring source or prior interaction.",
+      [
+        "Writing a biographical author box at the bottom of a blog.",
+        "Designing banner ads inside Canva.",
+        "Manually emailing every reader to ask what they bought.",
+      ],
+      "Rule-based assignment of recorded credit to a referring source",
+    ],
+    [
+      "Why must publishers clearly disclose a material affiliate connection?",
+      "Clear disclosure lets readers transparently evaluate any commercial influence behind a recommendation.",
+      [
+        "Hiding affiliate links is required by consumer protection standards.",
+        "Disclosures are only needed if the reader asks in the comments.",
+        "Disclosing material connections disables referral tracking.",
+      ],
+      "Allows readers to evaluate possible commercial influence transparently",
+    ],
+    [
+      "Why distinguish hands-on tested experience from secondary research in product reviews?",
+      "Readers deserve to know what claims come from direct testing versus summarized specs or unverified sources.",
+      [
+        "Pretending to have tested an unused product builds lasting trust.",
+        "Secondary research and hands-on testing provide identical evidence.",
+        "Reviews should never mention product trade-offs or limitations.",
+      ],
+      "Clarifies direct evidence behind claims versus what remains unverified",
+    ],
+    [
+      "Why track reversals separately in affiliate performance reports?",
+      "Refunds, cancellations, or invalid orders can reverse initially recorded commissions and change final totals.",
+      [
+        "Every recorded click is permanently paid regardless of refunds.",
+        "Reversals always increase the publisher's final commission payout.",
+        "Reversals only measure website bounce rate.",
+      ],
+      "Reversals adjust final approved totals after cancellations or refunds",
+    ],
+    [
+      "Why do affiliate program terms matter closely?",
+      "Program terms define eligibility, permitted channels, cookie windows, disclosure rules, and payout obligations.",
+      [
+        "All affiliate programs worldwide share identical commission rates and rules.",
+        "Bidding on trademarked brand terms is always permitted everywhere.",
+        "Program terms only apply after earning $100,000.",
+      ],
+      "Define eligibility, rules, cookie windows, and obligations",
+    ],
+  ],
+  "google-analytics": [
+    [
+      "What is GA4's event-based measurement model?",
+      "A model where every tracked user interaction (page views, clicks, scrolls, signups) is recorded as a structured event with data.",
+      [
+        "A legacy hit model that can only count raw server log files.",
+        "A database restricted exclusively to calendar appointment dates.",
+        "A tool that tracks only offline retail cash receipts.",
+      ],
+      "Interactions represented uniformly as structured events and associated data",
+    ],
+    [
+      "What is an event parameter in Google Analytics 4?",
+      "Additional descriptive or numeric context (such as page_location or course_slug) attached to a recorded event.",
+      [
+        "A secret user password logged in plain text.",
+        "The billing credit card linked to Google Ads.",
+        "A browser bookmark saved by the site administrator.",
+      ],
+      "Additional context attached to a recorded event",
+    ],
+    [
+      "What is a Dimension in Google Analytics?",
+      "A descriptive category attribute (such as country, device, or acquisition source) used to break down and group metrics.",
+      [
+        "A numeric sum like total revenue or event count.",
+        "The physical width and height of a monitor in inches.",
+        "A JavaScript syntax error thrown on page load.",
+      ],
+      "Descriptive attribute used to categorize or break down observations",
+    ],
+    [
+      "Why distinguish First User Acquisition from Session Acquisition in GA4?",
+      "First User shows how a person originally discovered the site, while Session Acquisition shows what drove each individual visit.",
+      [
+        "Both reports always show the exact same source for returning visitors.",
+        "Session acquisition only counts first-time visitors.",
+        "First User acquisition ignores UTM campaign tags completely.",
+      ],
+      "Answers first discovery versus what drove individual visits",
+    ],
+    [
+      "What is GA4 Bounce Rate?",
+      "The percentage of sessions that were NOT engaged under GA4's engagement criteria.",
+      [
+        "The percentage of marketing emails returned as undeliverable.",
+        "The average time a page takes to finish downloading images.",
+        "The share of users who clicked an outbound ad.",
+      ],
+      "Proportion of sessions that were not engaged",
+    ],
+    [
+      "What is a closed funnel in GA4 Funnel Exploration?",
+      "A step-by-step funnel where users are counted only if they enter at the very first defined step.",
+      [
+        "A funnel report that has been archived and cannot be opened.",
+        "A funnel allowing users to enter mid-way at step 3 or step 4.",
+        "A report visible only to paid Google Ads accounts.",
+      ],
+      "Funnel where entry is restricted to the first defined step",
+    ],
+  ],
+  "brand-management": [
+    [
+      "What is brand identity?",
+      "The intended visual, verbal, and behavioral expression of a brand across all touchpoints.",
+      [
+        "Only the image file of a company logo with no messaging or behavior.",
+        "A temporary one-day discount coupon code.",
+        "A competitor's market share percentage.",
+      ],
+      "Intended visual, verbal, and behavioral expression of a brand",
+    ],
+    [
+      "What supports strong, effective brand positioning?",
+      "A meaningful audience benefit backed by a demonstrable, credible reason to believe it.",
+      [
+        "Vague claims of being 'the best for everyone' with zero proof.",
+        "Changing the brand's mission and audience every month.",
+        "Hiding product limitations behind stock photos.",
+      ],
+      "Relevant demonstrable benefit with a credible reason to believe",
+    ],
+    [
+      "What is the difference between brand voice and brand tone?",
+      "Voice is the brand's consistent communication personality; tone adapts thoughtfully to each situation or context.",
+      [
+        "Voice is only for podcasts; tone is only for color palettes.",
+        "Voice changes daily while tone never adapts to customer crises.",
+        "Voice and tone mean the exact same thing.",
+      ],
+      "Voice is consistent character; tone adapts to context",
+    ],
+    [
+      "What is brand architecture?",
+      "The strategic structure and relationship organizing a company's master brand, sub-brands, and product offerings.",
+      [
+        "The physical interior design of an office reception lobby.",
+        "A wireframe layout for a single pricing page.",
+        "The hosting cloud architecture running a web API.",
+      ],
+      "Organization and relationship of brands and offerings",
+    ],
+    [
+      "Why is actual customer behavior and product experience treated as a brand touchpoint?",
+      "People form lasting judgments about a brand through real product quality and support interactions, not visuals alone.",
+      [
+        "A polished logo automatically erases frustrating customer support.",
+        "Touchpoints include only paid billboard advertisements.",
+        "Product usability has no relationship to brand reputation.",
+      ],
+      "People judge brands by actual experience as well as visuals",
+    ],
+    [
+      "Why maintain an ongoing brand governance process?",
+      "It keeps visual, verbal, and factual communication accurate and consistent as teams, products, and channels evolve.",
+      [
+        "Governance prevents teams from ever updating outdated product guides.",
+        "Brand rules only matter on launch day and can be ignored afterward.",
+        "Governance replaces customer research and accessibility checks.",
+      ],
+      "Keeps communication accurate and consistent as products and teams evolve",
+    ],
+  ],
+
+  // === 15. SOFTWARE ENGINEERING ===
+  "software-engineering-fundamentals": [
+    [
+      "What distinguishes software engineering from simple coding?",
+      "Software engineering covers requirements, design, quality, delivery, maintenance, and tradeoffs across the full product lifecycle.",
+      [
+        "Software engineering only focuses on typing syntax as fast as possible.",
+        "Coding requires testing while software engineering skips all tests.",
+        "Software engineering applies only to hardware assembly.",
+      ],
+      "Includes requirements, design, quality, delivery, maintenance, and tradeoffs",
+    ],
+    [
+      "Why are acceptance criteria useful for software requirements?",
+      "They turn an intended user behavior into clear, observable conditions that can be verified objectively.",
+      [
+        "They hide technical requirements from QA testers.",
+        "They allow developers to guess expected outcomes after launch.",
+        "They replace version control commit messages.",
+      ],
+      "Turn intended behavior into observable checkable conditions",
+    ],
+    [
+      "What is high cohesion in modular software design?",
+      "A module's responsibilities are closely related and focused around a single cohesive purpose.",
+      [
+        "Stuffing unrelated UI, billing, and email logic into one giant file.",
+        "Splitting every single line of code into its own repository.",
+        "Forcing every module to import every other module.",
+      ],
+      "Module responsibilities closely related to a focused purpose",
+    ],
+    [
+      "Why use version control in software engineering?",
+      "It preserves structured change history and enables safe team collaboration, peer review, and recovery.",
+      [
+        "It automatically fixes runtime bugs without testing.",
+        "It deletes older working code whenever a file is saved.",
+        "It only works for solo projects with one file.",
+      ],
+      "Preserves change history and enables collaboration, review, and recovery",
+    ],
+    [
+      "What is technical debt?",
+      "The future extra effort or risk created by design or implementation compromises made today.",
+      [
+        "An unpaid cloud hosting invoice from a server provider.",
+        "The total number of open-source libraries installed in a project.",
+        "A hardware warranty expiring on a developer laptop.",
+      ],
+      "Future effort or risk from design or implementation compromises",
+    ],
+    [
+      "Why minimize stored and logged sensitive data in software systems?",
+      "It lowers privacy risk and prevents unnecessary exposure of personal details when errors occur.",
+      [
+        "Logging raw passwords makes debugging faster and safer.",
+        "Storing extra unused personal data improves database speed.",
+        "Privacy minimization disables error logging completely.",
+      ],
+      "Reduces privacy risks and limits unnecessary exposure on errors",
+    ],
+  ],
+  "software-development-life-cycle": [
+    [
+      "What is the Software Development Life Cycle (SDLC)?",
+      "A structured framework for the phases and activities involved in planning, building, delivering, and evolving software.",
+      [
+        "A single programming language used only for mobile apps.",
+        "The physical lifespan of a solid-state drive.",
+        "A shortcut for skipping testing before deployment.",
+      ],
+      "Framework of activities for creating, delivering, and evolving software",
+    ],
+    [
+      "What is requirements traceability in the SDLC?",
+      "The documented link connecting each requirement to its design, implementation, and verification evidence.",
+      [
+        "Measuring how fast a developer types code per minute.",
+        "Deleting requirements documents once coding starts.",
+        "Tracking mouse cursor movement on a production website.",
+      ],
+      "Documented relationship between requirements, design, code, and tests",
+    ],
+    [
+      "How do iteration and increments differ in software delivery?",
+      "Iteration revises and improves existing work; increments add new usable product capability.",
+      [
+        "Iteration adds brand-new features; increments delete old features.",
+        "Iteration and increments mean the exact same thing.",
+        "Increments are never usable until the final year of a project.",
+      ],
+      "Iteration revises or improves; increments add usable capability",
+    ],
+    [
+      "Why build thin vertical slices during implementation?",
+      "Vertical slices demonstrate end-to-end working behavior and expose integration problems early.",
+      [
+        "Building the entire database and UI separately avoids integration checks until launch day.",
+        "Vertical slices skip testing the backend API.",
+        "Vertical slices only contain static mock screenshots.",
+      ],
+      "Demonstrate end-to-end working behavior and reveal integration issues early",
+    ],
+    [
+      "How do verification and validation differ in SDLC quality gates?",
+      "Verification checks whether software matches specified requirements; validation checks whether it genuinely meets user needs.",
+      [
+        "Verification happens only after launch; validation happens before requirements exist.",
+        "Verification checks user happiness; validation checks syntax highlighting.",
+        "They are identical terms for running a linter.",
+      ],
+      "Verification checks specs; validation checks whether result serves intended needs",
+    ],
+    [
+      "Why plan and test rollback steps before deploying a release?",
+      "A verified recovery path reduces downtime and uncertainty if a release misbehaves in production.",
+      [
+        "Rollbacks are only needed when no tests were written.",
+        "Production deployments never fail once staging passes.",
+        "Planning rollback prevents deploying new database tables.",
+      ],
+      "Tested recovery path reduces uncertainty when a release misbehaves",
+    ],
+  ],
+  "object-oriented-programming": [
+    [
+      "What is an instance attribute in OOP?",
+      "A data value stored on a specific object instance rather than shared across all objects of the class.",
+      [
+        "A global constant accessible outside every class.",
+        "A static method that cannot read any object state.",
+        "A comment written above a class definition.",
+      ],
+      "Value stored on a particular object rather than shared class state",
+    ],
+    [
+      "Why enforce class invariants through encapsulated methods or properties?",
+      "Centralizing validation ensures every state transition keeps the object in a valid, consistent state.",
+      [
+        "Letting external code mutate raw fields directly guarantees consistency.",
+        "Encapsulation prevents methods from reading their own fields.",
+        "Invariants only apply to integer variables.",
+      ],
+      "Centralizes validation to keep object state transitions valid",
+    ],
+    [
+      "What is method overriding in OOP?",
+      "A subclass providing its own concrete implementation of a method inherited from its parent class.",
+      [
+        "Deleting a parent class file from the codebase.",
+        "Calling the same function twice inside a loop.",
+        "Naming two unrelated local variables with the same letter.",
+      ],
+      "Subclass supplies an implementation of an inherited method",
+    ],
+    [
+      "What is polymorphism in Object-Oriented Programming?",
+      "The ability for callers to interact with different concrete implementations uniformly through a shared interface or contract.",
+      [
+        "Copying and pasting the same class into five files.",
+        "Restricting every class to have only one method.",
+        "Storing all program data inside plain text strings.",
+      ],
+      "Using different implementations through a common operation or contract",
+    ],
+    [
+      "Why use dependency injection in OOP?",
+      "It makes dependencies explicit and lets callers or unit tests substitute alternative implementations cleanly.",
+      [
+        "It hard-codes production database credentials inside every class.",
+        "It disables constructor parameters across all objects.",
+        "It forces every class to inherit from a single giant superclass.",
+      ],
+      "Makes dependencies explicit and allows substituting implementations in tests",
+    ],
+    [
+      "What does the Single Responsibility Principle (SRP) state?",
+      "A class or module should have one cohesive responsibility and focused reason to change.",
+      [
+        "Every application must contain only one single class.",
+        "Every function may contain only one line of code.",
+        "Only one developer is allowed to edit a repository.",
+      ],
+      "Module should have a focused reason to change",
+    ],
+  ],
+  "system-design": [
+    [
+      "Why state explicit requirements and assumptions at the start of system design?",
+      "Clear assumptions make architectural decisions traceable and prevent designing for an unspecified workload.",
+      [
+        "Jumping straight to microservices without workload numbers is faster.",
+        "Assumptions replace capacity estimation and API contracts.",
+        "All web applications share identical traffic and consistency requirements.",
+      ],
+      "Makes design decisions traceable to the actual workload",
+    ],
+    [
+      "Why distinguish peak load from daily average load in capacity estimation?",
+      "A system must survive short traffic spikes that can be many times higher than the 24-hour average.",
+      [
+        "Traffic always arrives at a perfectly flat constant rate every second.",
+        "Average load is always higher than peak load.",
+        "Peak load only matters for offline batch scripts.",
+      ],
+      "Systems must handle short bursts far above daily average",
+    ],
+    [
+      "What is the cache-aside pattern?",
+      "The application checks the cache first, loads from the database on a cache miss, and populates the cache for future reads.",
+      [
+        "Writing data only to RAM and deleting the persistent database.",
+        "Bypassing the cache completely on every read request.",
+        "Sending database backups directly to the user's browser.",
+      ],
+      "Reads cache first, loads from storage on miss, then updates cache",
+    ],
+    [
+      "Why might a database read replica return slightly stale data?",
+      "Asynchronous replication can apply committed writes to replicas moments after the primary commits them.",
+      [
+        "Read replicas never receive updates from the primary database.",
+        "Primary databases only commit reads, never writes.",
+        "Stale reads only occur when caching is disabled.",
+      ],
+      "Asynchronous replication applies writes later than the primary",
+    ],
+    [
+      "Why design APIs and queue consumers for idempotency?",
+      "A safely retried request or duplicate message should not unintentionally repeat side effects like double charges.",
+      [
+        "Idempotency ensures every network request fails on the first try.",
+        "Networks guarantee every message is delivered strictly once with zero retries.",
+        "Idempotency removes the need for authentication tokens.",
+      ],
+      "Repeated request or message does not duplicate its effect",
+    ],
+    [
+      "Why avoid unbounded immediate retry loops during an outage?",
+      "Unbounded retries multiply request load on struggling services (retry storm) and slow recovery.",
+      [
+        "Hammering a crashed server every millisecond restores it faster.",
+        "Retries should never use exponential backoff or jitter.",
+        "Outages only affect client browsers, never backend queues.",
+      ],
+      "Can multiply load during an outage and delay recovery",
+    ],
+  ],
+  "software-architecture": [
+    [
+      "What is an architecture driver?",
+      "A significant functional requirement, quality attribute, constraint, or risk that shapes structural decisions.",
+      [
+        "A hardware GPU driver installed on a developer's workstation.",
+        "A minor button color tweak requested after launch.",
+        "An IDE autocomplete extension.",
+      ],
+      "Significant requirement or constraint influencing structural decisions",
+    ],
+    [
+      "What is separation of concerns in software architecture?",
+      "Organizing system responsibilities into clear boundaries so different kinds of changes impact only their relevant parts.",
+      [
+        "Mixing SQL queries, HTML rendering, and billing rules inside one function.",
+        "Hosting frontend and backend code without any defined interfaces.",
+        "Preventing team members from reading each other's pull requests.",
+      ],
+      "Organizing responsibilities so distinct changes affect isolated parts",
+    ],
+    [
+      "Why is a modular monolith often an appropriate starting architecture?",
+      "It delivers strong internal module separation without the operational and network overhead of distributed services.",
+      [
+        "Modular monoliths cannot enforce module boundaries or unit tests.",
+        "Every small app should immediately split into 30 microservices on Day 1.",
+        "Modular monoliths prohibit using relational ACID transactions.",
+      ],
+      "Strong separation of responsibilities without distributed deployment overhead",
+    ],
+    [
+      "In Ports and Adapters (Hexagonal) architecture, what is an adapter?",
+      "A concrete implementation connecting an abstract application port to an external mechanism like HTTP, SQLite, or email.",
+      [
+        "A core business rule hard-coded directly to one vendor SDK.",
+        "A physical power cable attached to a cloud server.",
+        "A tool that merges unrelated database tables together.",
+      ],
+      "Implementation connecting an application port to an external mechanism",
+    ],
+    [
+      "In event-driven architecture, how does an event differ from a command?",
+      "An event announces an immutable fact that already happened; a command requests that an action be performed.",
+      [
+        "An event orders a specific service to run; a command records past history.",
+        "Events and commands are identical synonyms.",
+        "Events can only be sent synchronously over blocking HTTP.",
+      ],
+      "Event describes something that happened; command requests an action",
+    ],
+    [
+      "What is an architecture fitness check?",
+      "An automated test or objective measurement verifying that a desired architectural rule or boundary holds over time.",
+      [
+        "Checking how many hours engineers spend sitting at their desks.",
+        "A one-time slide deck presented before coding starts.",
+        "Manually eyeballing code once a year without tests.",
+      ],
+      "Defined test or measurement evaluating an architectural property",
+    ],
+  ],
+  "design-patterns": [
+    [
+      "What is a software design pattern?",
+      "A proven reusable solution template for a recurring design problem along with its known context and tradeoffs.",
+      [
+        "A rigid library you must install via npm before writing any class.",
+        "Copy-pasting identical UI templates across unrelated websites.",
+        "A compiler rule forcing every program to use global variables.",
+      ],
+      "Reusable approach to a recurring design problem with known tradeoffs",
+    ],
+    [
+      "When is the Builder pattern most useful?",
+      "When constructing a complex object requires multiple optional or stepwise configurations separated from the final product.",
+      [
+        "When instantiating a simple pair of two integers.",
+        "When replacing every basic function call in a codebase.",
+        "When you want to prevent creating any objects at all.",
+      ],
+      "When complex stepwise construction benefits from separate assembly",
+    ],
+    [
+      "What does the Adapter pattern accomplish?",
+      "It wraps and translates an existing incompatible interface into the exact interface a client expects.",
+      [
+        "It forces clients to rewrite their code for every external library.",
+        "It creates a single global instance shared across all threads.",
+        "It deletes methods from a legacy database driver.",
+      ],
+      "Translates an existing interface into the interface a client expects",
+    ],
+    [
+      "What is the Decorator pattern?",
+      "Dynamically wrapping a component to add extra behavior (like logging or caching) without modifying its underlying implementation.",
+      [
+        "Changing CSS colors and fonts inside a stylesheet.",
+        "Creating 20 rigid subclasses for every combination of features.",
+        "Hard-coding retry logic directly inside every low-level function.",
+      ],
+      "Wrapping a component to add behavior without modifying its core code",
+    ],
+    [
+      "Why use the Strategy pattern?",
+      "It encapsulates interchangeable algorithms behind a common contract so behavior can be swapped cleanly without changing caller code.",
+      [
+        "It merges every possible algorithm into one giant nested if-else block.",
+        "It prevents unit testing individual algorithms separately.",
+        "It only works for database migrations.",
+      ],
+      "Separates interchangeable algorithms from code using them",
+    ],
+    [
+      "Why avoid introducing design patterns automatically where simple code suffices?",
+      "Unnecessary abstraction adds cognitive overhead and complexity without solving an actual design variation.",
+      [
+        "More design patterns per file always guarantees faster execution speed.",
+        "Simple functions are considered invalid in object-oriented languages.",
+        "Patterns cannot be added later through refactoring.",
+      ],
+      "Unnecessary abstraction increases complexity without solving an actual problem",
+    ],
+  ],
+  "agile-and-scrum": [
+    [
+      "Why do Agile teams deliver work in small, frequent increments?",
+      "Small increments enable early real-world feedback and quickly reduce uncertainty about whether a solution works.",
+      [
+        "Waiting 12 months before showing software eliminates user feedback.",
+        "Small increments skip testing and code review.",
+        "Frequent delivery prevents adapting to changing priorities.",
+      ],
+      "Enable early feedback and reduce uncertainty",
+    ],
+    [
+      "In Scrum, who is accountable for effective Product Backlog management?",
+      "The Product Owner remains accountable, even when specific backlog tasks are delegated to teammates.",
+      [
+        "External end users who have never met the team.",
+        "Only the database administrator.",
+        "No one — the backlog updates itself automatically.",
+      ],
+      "Product Owner is accountable for Product Backlog management",
+    ],
+    [
+      "What is the main purpose of the Daily Scrum?",
+      "Inspect progress toward the Sprint Goal and adapt the Sprint Backlog plan for the next 24 hours as needed.",
+      [
+        "Hold a 2-hour status interrogation for upper management.",
+        "Redesign the entire system architecture every morning.",
+        "Assign blame for bugs discovered yesterday.",
+      ],
+      "Inspect progress toward Sprint Goal and adapt the Sprint Backlog",
+    ],
+    [
+      "What is the Definition of Done (DoD) in Scrum?",
+      "A shared formal description of the quality measures an Increment must meet to be considered complete and usable.",
+      [
+        "A developer saying 'it works on my laptop' without tests.",
+        "The calendar date when a project's budget runs out.",
+        "A list of unstarted ideas sitting at the bottom of the backlog.",
+      ],
+      "Formal description of quality measures an Increment must meet",
+    ],
+    [
+      "Why should organizations avoid comparing Story Point velocity across different Scrum teams?",
+      "Each team estimates complexity relatively under its own context, so velocity is not a standardized cross-team productivity metric.",
+      [
+        "Every Scrum team globally uses identical absolute point definitions.",
+        "Higher story point numbers automatically mean higher customer value.",
+        "Velocity measures exact lines of code written per hour.",
+      ],
+      "Teams size work differently so velocity is not a standardized comparison metric",
+    ],
+    [
+      "Why keep delivery risks and blockers openly visible in Agile teams?",
+      "Transparency enables timely informed adaptation rather than hiding incomplete or uncertain work until too late.",
+      [
+        "Hiding blockers until release day keeps stakeholder demos smoother.",
+        "Risks disappear automatically if excluded from the sprint board.",
+        "Agile prohibits tracking technical or schedule risks.",
+      ],
+      "Transparency enables informed adaptation instead of hiding issues",
+    ],
+  ],
+  "software-testing": [
+    [
+      "What is a test oracle in software testing?",
+      "A reliable mechanism or specification used to determine expected behavior independently of the system under test.",
+      [
+        "A commercial relational database product.",
+        "Guessing whether output looks roughly okay without requirements.",
+        "A random number generator inside a test runner.",
+      ],
+      "Independent way to determine expected behavior",
+    ],
+    [
+      "What distinguishes integration tests from unit tests?",
+      "Integration tests verify real interactions across combined components or storage, whereas unit tests verify isolated logic.",
+      [
+        "Integration tests never touch databases or APIs.",
+        "Unit tests always drive a full production browser.",
+        "Integration tests replace the need for assertions.",
+      ],
+      "Tests interactions between components rather than only isolated logic",
+    ],
+    [
+      "Why focus test cases around boundary values?",
+      "Off-by-one bugs and validation errors frequently cluster right at transitions between valid and invalid inputs.",
+      [
+        "Inputs in the middle of a range are the only places bugs ever happen.",
+        "Boundary testing disables checking normal happy-path cases.",
+        "Boundary values never cause integer or length validation issues.",
+      ],
+      "Off-by-one and validation mistakes frequently occur at value boundaries",
+    ],
+    [
+      "Why use a test double (such as a stub or fake) in unit tests?",
+      "It isolates a specific external dependency so the test verifies target behavior deterministically and quickly.",
+      [
+        "Test doubles ensure production databases get wiped during every run.",
+        "Test doubles replace testing real integration boundaries completely.",
+        "Test doubles make tests slower and dependent on live Wi-Fi.",
+      ],
+      "Isolates a dependency to focus reliably on target behavior",
+    ],
+    [
+      "Why is 100% statement coverage alone insufficient proof of bug-free software?",
+      "Executed lines can still have weak assertions, missed conditional branches, or untested edge-case combinations.",
+      [
+        "Statement coverage already guarantees zero logic or security bugs.",
+        "Coverage tools automatically verify business requirements.",
+        "Low coverage is always better than high coverage.",
+      ],
+      "Executed code can still have weak assertions or missed branches",
+    ],
+    [
+      "What key benefit does Continuous Integration (CI) automated testing provide?",
+      "Repeatable, fast verification on integrated changes with immediate feedback whenever a defined check fails.",
+      [
+        "CI lets teams merge failing pull requests straight to production.",
+        "CI removes the need for developers to run tests locally.",
+        "CI only compiles code without executing test suites.",
+      ],
+      "Repeatable automated checks and immediate feedback on integrated changes",
+    ],
+  ],
+  "api-testing-with-postman": [
+    [
+      "What is an HTTP status code?",
+      "A standardized protocol-level numeric code communicating the outcome category of an HTTP response (such as 200, 400, 404, 500).",
+      [
+        "A private secret password passed inside a JSON request body.",
+        "The total byte size of a downloaded image.",
+        "The port number of a local database server.",
+      ],
+      "Protocol-level numeric indicator of the HTTP response outcome",
+    ],
+    [
+      "What does the HTTP Content-Type header communicate?",
+      "The exact media type (such as application/json) describing how to parse the request or response body.",
+      [
+        "The logged-in user's display name.",
+        "How many seconds the server should wait before timing out.",
+        "Whether the request came from a desktop or phone.",
+      ],
+      "Media type of the request or response body",
+    ],
+    [
+      "Why use collection and environment variables in Postman?",
+      "They centralize repeated values like base URLs and tokens so suites stay clean and switch across environments easily.",
+      [
+        "They hard-code localhost URLs inside every individual request.",
+        "They publish private API keys publicly on the Internet.",
+        "They disable post-response assertion scripts.",
+      ],
+      "Centralize repeated values for consistent maintainable requests",
+    ],
+    [
+      "What does pm.test() do inside a Postman post-response script?",
+      "It registers a named test case whose JavaScript assertions are evaluated automatically against the API response.",
+      [
+        "It starts a Python backend server on localhost.",
+        "It deletes the current Postman Collection.",
+        "It sends an email report to every user in the database.",
+      ],
+      "Registers a named test whose assertions run against the response",
+    ],
+    [
+      "Why explicitly test negative API cases and error contracts?",
+      "Clients rely on predictable 4xx/5xx error shapes and status codes to handle invalid input and failures safely.",
+      [
+        "APIs should always return HTTP 200 OK even when requests fail.",
+        "Negative cases never happen once frontend validation exists.",
+        "Error payloads never need consistent JSON keys.",
+      ],
+      "Ensures clients handle failures predictably with clear error contracts",
+    ],
+    [
+      "What is the difference between response schema checks and value checks in API testing?",
+      "Schema checks validate overall JSON structure and field types; value checks verify specific expected business values.",
+      [
+        "Schema checks verify database passwords; value checks verify CSS styles.",
+        "Schema checks and value checks test the exact same property.",
+        "Schema checks only work on plain HTML pages, not JSON APIs.",
+      ],
+      "Schema checks validate shape and types; value checks verify specific business data",
+    ],
+  ],
+  "quality-assurance": [
+    [
+      "What is the primary focus of Quality Assurance (QA)?",
+      "Building confidence in product quality through consistent, preventive, improvement-oriented engineering processes.",
+      [
+        "Only clicking buttons randomly five minutes before launch.",
+        "Replacing developers and fixing every bug manually in production.",
+        "Counting total lines of code written each week.",
+      ],
+      "Building quality confidence via consistent preventive processes",
+    ],
+    [
+      "Why define explicit exit criteria in a QA quality plan?",
+      "They establish the objective evidence needed for a release decision and make any untested limitations transparent.",
+      [
+        "Exit criteria guarantee shipping even when critical P0 crashes exist.",
+        "Exit criteria eliminate the need for test execution logs.",
+        "Exit criteria apply only after a product is shut down.",
+      ],
+      "Establish objective evidence for release decisions and surface limitations",
+    ],
+    [
+      "Why use risk-based testing prioritization?",
+      "It directs limited QA verification effort first toward areas where failure likelihood and user impact are highest.",
+      [
+        "It tests minor cosmetic icons while skipping login and payment flows.",
+        "It runs tests in random alphabetical order.",
+        "It assumes every feature carries identical failure impact.",
+      ],
+      "Directs verification effort toward failures with highest likelihood and impact",
+    ],
+    [
+      "How do defect Severity and Priority differ in QA bug tracking?",
+      "Severity measures the technical or user impact of a defect; Priority indicates the urgency and order of fixing it.",
+      [
+        "Severity is decided only by marketing; Priority is decided only by compilers.",
+        "High severity and high priority are always strictly identical.",
+        "Priority measures how many users saw the crash; Severity measures fix time.",
+      ],
+      "Severity is impact of defect; priority is urgency or order of fixing",
+    ],
+    [
+      "What is static testing in Quality Assurance?",
+      "Reviewing or analyzing requirements, designs, or source code for defects without executing the software.",
+      [
+        "Running stress load tests against a live server with 10,000 users.",
+        "Testing only pages that have no CSS animations.",
+        "Checking whether a monitor screen freezes.",
+      ],
+      "Review or analysis of artifacts without executing the software",
+    ],
+    [
+      "What is the purpose of Root Cause Analysis (RCA) after an escaped defect?",
+      "To identify underlying contributing process or technical factors and prevent similar defects from recurring.",
+      [
+        "To single out and blame one individual engineer publicly.",
+        "To close the ticket quickly without adding regression tests.",
+        "To delete historical incident logs so metrics look cleaner.",
+      ],
+      "Understand contributing factors to reduce likelihood of recurrence",
+    ],
+  ],
+  "software-documentation": [
+    [
+      "Why identify the target audience before writing software documentation?",
+      "Audience needs determine the right vocabulary, technical depth, prerequisites, and document structure.",
+      [
+        "End users and backend kernel engineers always need identical reference manuals.",
+        "Writing without an audience makes documentation shorter and clearer.",
+        "Audience identification is only relevant for marketing flyers.",
+      ],
+      "Determines language, detail, prerequisites, and structure needed",
+    ],
+    [
+      "What should a good project README Quick-Start provide?",
+      "A minimal, verified step-by-step route from prerequisites to running a working initial task smoothly.",
+      [
+        "Every line of historical changelog from the past five years first.",
+        "Untested commands copied from an outdated blog post.",
+        "Only a logo image with no setup instructions.",
+      ],
+      "Minimal verified route from prerequisites to a working initial task",
+    ],
+    [
+      "What should an Architecture Decision Record (ADR) capture?",
+      "The architectural decision made, its context, alternatives evaluated, consequences, and revisit conditions.",
+      [
+        "Daily standup attendance notes for the sprint.",
+        "Raw user passwords and production SSH keys.",
+        "Auto-generated CSS minified class names.",
+      ],
+      "Decision, context, alternatives, consequences, and review conditions",
+    ],
+    [
+      "Why document API error responses alongside success payloads?",
+      "API clients need predictable error status codes and bodies so they can handle failures and recovery cleanly.",
+      [
+        "Well-written APIs never return 400 or 500 responses.",
+        "Error details should be kept secret from frontend developers.",
+        "OpenAPI specifications only allow documenting HTTP 200.",
+      ],
+      "Clients need predictable error details for failure handling and recovery",
+    ],
+    [
+      "Why include expected results after steps in a user guide or troubleshooting doc?",
+      "Readers can immediately verify each step succeeded and recognize quickly when troubleshooting is needed.",
+      [
+        "Expected results make guides confusing for beginners.",
+        "Readers should guess whether a command worked by waiting ten minutes.",
+        "Expected results replace the need for accurate commands.",
+      ],
+      "Lets readers confirm success or spot when troubleshooting is needed",
+    ],
+    [
+      "Why update documentation alongside code inside the same pull request (Docs-as-Code)?",
+      "Changing docs with code minimizes drift between documented behavior and the actual running implementation.",
+      [
+        "Keeping docs in separate unversioned folders keeps them more accurate.",
+        "Outdated documentation never misleads onboarding engineers.",
+        "Git cannot store Markdown files alongside source code.",
+      ],
+      "Reduces drift between documented behavior and actual implementation",
+    ],
+  ],
+  "software-maintenance": [
+    [
+      "What is adaptive software maintenance?",
+      "Modifying working software so it continues running properly when its environment, OS, dependencies, or regulations change.",
+      [
+        "Fixing a broken login crash caused by a syntax typo.",
+        "Deleting unit tests to speed up compilation.",
+        "Designing a brand-new logo before the first release.",
+      ],
+      "Changing software to work with a changed environment or dependency",
+    ],
+    [
+      "Why reproduce a reported bug reliably before implementing a fix?",
+      "Reproducing confirms the actual faulty behavior and provides a concrete test case to verify the fix afterward.",
+      [
+        "Guessing and editing random lines saves time over reproducing bugs.",
+        "Bug reports always identify the exact broken file automatically.",
+        "Reproducing bugs prevents writing regression tests.",
+      ],
+      "Confirms actual behavior and creates a reliable check for the fix",
+    ],
+    [
+      "Why keep automated tests in place while refactoring legacy code?",
+      "Tests provide fast, objective evidence that observable behavior stayed intact while internal structure improved.",
+      [
+        "Refactoring means intentionally changing external user-facing behavior without notice.",
+        "Tests slow down refactoring and should be removed beforehand.",
+        "Legacy code never has subtle edge cases.",
+      ],
+      "Provides evidence observable behavior remains correct while structure changes",
+    ],
+    [
+      "Why isolate dependency upgrades into focused, small updates?",
+      "Isolating upgrades limits blast radius and makes pinpointing compatibility regressions much easier.",
+      [
+        "Upgrading 50 major packages alongside new features makes debugging simpler.",
+        "Dependencies should never be updated after launch.",
+        "Small updates skip running automated tests.",
+      ],
+      "Limits disruption and makes compatibility problems easy to identify",
+    ],
+    [
+      "What do RPO and RTO represent in backup and disaster recovery?",
+      "RPO (Recovery Point Objective) is maximum tolerated data-loss window; RTO (Recovery Time Objective) is maximum tolerated recovery duration.",
+      [
+        "RPO is server CPU speed; RTO is monthly cloud cost.",
+        "RPO measures response latency; RTO measures test coverage.",
+        "RPO and RTO both measure total disk storage in gigabytes.",
+      ],
+      "RPO is tolerated data-loss time; RTO is tolerated recovery duration",
+    ],
+    [
+      "Why communicate API or feature deprecation well in advance?",
+      "Early notice gives dependent users and maintainers time to assess compatibility and migrate safely before removal.",
+      [
+        "Removing live endpoints silently without warning forces faster upgrades.",
+        "Deprecation notices are only needed for internal private helper functions.",
+        "Early communication prevents teams from ever cleaning up old code.",
+      ],
+      "Gives affected users and maintainers time to evaluate and migrate safely",
+    ],
+  ],
+
+  // === 16. CAREER & PROFESSIONAL DEVELOPMENT ===
+  "spoken-english": [
+    [
+      "What is the basic word order of a standard English statement?",
+      "Subject + verb + object or complement, where needed.",
+      [
+        "Object + subject + verb in every sentence.",
+        "Verb + object + subject for ordinary statements.",
+        "Adjective + object with no verb at all.",
+      ],
+      "Subject + verb + object or complement",
+    ],
+    [
+      "Which tense is used to describe a completed past action (such as 'I completed the task yesterday')?",
+      "The simple past tense.",
+      [
+        "The present continuous tense.",
+        "The simple future tense.",
+        "The present simple routine tense.",
+      ],
+      "Simple past tense",
+    ],
+    [
+      "Why does the question 'Did she complete it?' use 'complete' instead of 'completed'?",
+      "Because 'did' already marks the past tense, so the main verb stays in its base form.",
+      [
+        "Because 'complete' has no past tense form in English.",
+        "Because questions in English can never talk about the past.",
+        "Because 'did' turns the sentence into future tense.",
+      ],
+      "Did already marks the past so the main verb uses its base form",
+    ],
+    [
+      "What is a collocation in Spoken English?",
+      "A natural, commonly paired combination of words, such as 'meet a deadline' or 'make a decision'.",
+      [
+        "Translating every idiom literally word for word.",
+        "Speaking twice as fast without pausing between ideas.",
+        "A grammar rule that applies only to irregular plural nouns.",
+      ],
+      "Commonly used natural combination of words such as meet a deadline",
+    ],
+    [
+      "What should you do during an English conversation when an important detail is unclear?",
+      "Ask a polite, specific clarification question and confirm the answer.",
+      [
+        "Pretend you understood and guess the instructions later.",
+        "End the conversation abruptly without confirming.",
+        "Repeat the exact same silent nod for every question.",
+      ],
+      "Ask a specific clarification question and confirm the answer",
+    ],
+    [
+      "What does the PREP speaking framework stand for when structuring a short talk?",
+      "Point, Reason, Example, Point.",
+      [
+        "Pause, Read, Edit, Print.",
+        "Plan, Repeat, Exit, Practice.",
+        "Problem, Rule, Error, Proof.",
+      ],
+      "Point, Reason, Example, Point",
+    ],
+  ],
+  "communication-skills": [
+    [
+      "What role does feedback play in effective communication?",
+      "It helps the sender verify whether the receiver accurately understood the intended message.",
+      [
+        "It stops the listener from asking clarifying questions.",
+        "It turns every conversation into a one-way lecture.",
+        "It replaces the need for clear subject lines.",
+      ],
+      "Helps the sender check whether the message was understood",
+    ],
+    [
+      "What is paraphrasing in active listening?",
+      "Restating someone's message concisely in your own words to confirm shared understanding.",
+      [
+        "Interrupting a speaker before they finish explaining their point.",
+        "Repeating their words robotically while checking your phone.",
+        "Changing the topic completely to your own story.",
+      ],
+      "Restating someone's message in your own words to verify understanding",
+    ],
+    [
+      "What should a professional email subject line communicate?",
+      "The message's specific purpose or requested action clearly at a glance.",
+      [
+        "A vague single word like 'Hi' or 'Urgent' with no context.",
+        "The entire 300-word body text pasted into the subject field.",
+        "Unrelated jokes unrelated to the project.",
+      ],
+      "Specific purpose or requested action of the message",
+    ],
+    [
+      "What three essentials belong in a clear meeting action item?",
+      "A specific task, a single responsible owner, and a due date or next checkpoint.",
+      [
+        "A vague wish with no owner and no target date.",
+        "Only the meeting room number and attendee count.",
+        "A list of past completed tasks from last year.",
+      ],
+      "Specific task, responsible owner, and due date or checkpoint",
+    ],
+    [
+      "What makes workplace feedback constructive?",
+      "Specific observable facts, clear impact, and a respectful, actionable suggestion for improvement.",
+      [
+        "Personal insults delivered angrily in front of the whole group.",
+        "Vague comments like 'this is bad' with zero explanation.",
+        "Waiting six months before mentioning a fixable issue.",
+      ],
+      "Specific observation, impact, and actionable suggestion delivered respectfully",
+    ],
+    [
+      "In conflict resolution and negotiation, how do positions differ from interests?",
+      "Positions are stated surface demands; interests are the underlying needs or reasons behind them.",
+      [
+        "Positions are hidden feelings; interests are written contracts.",
+        "Positions and interests always mean the exact same thing.",
+        "Interests only matter after a negotiation has failed.",
+      ],
+      "Positions are stated demands; interests are underlying needs or reasons",
+    ],
+  ],
+  "soft-skills": [
+    [
+      "What counts as useful evidence of a personal strength?",
+      "A specific concrete example of observable behavior or results, not just a self-assigned label.",
+      [
+        "Saying 'I am a hard worker' with zero supporting examples.",
+        "Listing ten buzzwords copied from someone else's profile.",
+        "Claiming you have never made a mistake.",
+      ],
+      "Specific example of observable behavior or result, not just a label",
+    ],
+    [
+      "Why leave realistic buffer time inside a study or work schedule?",
+      "Buffer time absorbs unexpected tasks or delays and lowers stress from overly tight plans.",
+      [
+        "Packing every single minute back-to-back guarantees zero delays.",
+        "Buffer time prevents setting SMART deadlines.",
+        "Schedules only work when every task finishes early.",
+      ],
+      "Accommodates unexpected work and reduces schedule pressure",
+    ],
+    [
+      "What does strong personal accountability look like on a team?",
+      "Owning commitments, flagging blockers early, and following through reliably on agreed actions.",
+      [
+        "Hiding missed deadlines and blaming teammates when asked.",
+        "Agreeing to extra tasks you know you cannot finish.",
+        "Waiting silently until someone notices work is overdue.",
+      ],
+      "Owning commitments, reporting problems early, and following through",
+    ],
+    [
+      "Why distinguish hypotheses from verified facts during structured problem-solving?",
+      "A hypothesis still needs testing with evidence; assuming it is fact can lead straight to the wrong fix.",
+      [
+        "First guesses are always more reliable than measured evidence.",
+        "Facts and hypotheses require identical proof.",
+        "Problem-solving should skip observing actual facts.",
+      ],
+      "Hypothesis needs evidence; treating it as fact risks the wrong solution",
+    ],
+    [
+      "What is a professional boundary?",
+      "A clearly and respectfully communicated limit that protects sustainable, healthy participation.",
+      [
+        "Refusing to collaborate with anyone on your team.",
+        "Ignoring urgent safety issues during work hours.",
+        "Being rude whenever a teammate asks for clarification.",
+      ],
+      "Clearly communicated limit protecting respectful sustainable participation",
+    ],
+    [
+      "How does leadership differ from formal authority?",
+      "Leadership supports a group toward a responsible shared outcome, whereas formal authority is only a title or rank.",
+      [
+        "Only managers with formal titles can show initiative or leadership.",
+        "Leadership means micromanaging and controlling every teammate's task.",
+        "Authority and leadership are strictly identical concepts.",
+      ],
+      "Leadership supports shared progress; formal authority is only rank",
+    ],
+  ],
+  "aptitude-and-reasoning": [
+    [
+      "What are the HCF (Highest Common Factor) and LCM (Least Common Multiple) of 18 and 24?",
+      "HCF = 6 and LCM = 72.",
+      [
+        "HCF = 12 and LCM = 48.",
+        "HCF = 3 and LCM = 36.",
+        "HCF = 9 and LCM = 144.",
+      ],
+      "HCF = 6; LCM = 72",
+    ],
+    [
+      "If 200 increases by 15%, what is the new value?",
+      "230 (200 x 1.15 = 230).",
+      [
+        "215",
+        "225",
+        "245",
+      ],
+      "230",
+    ],
+    [
+      "What is the arithmetic mean (average) of 14, 18, and 22?",
+      "18 ((14 + 18 + 22) / 3 = 18).",
+      [
+        "16",
+        "20",
+        "54",
+      ],
+      "18",
+    ],
+    [
+      "What is the average speed if a vehicle covers 90 km in 2 hours?",
+      "45 km/h (90 / 2 = 45 km/h).",
+      [
+        "180 km/h",
+        "30 km/h",
+        "60 km/h",
+      ],
+      "45 km/h",
+    ],
+    [
+      "What is the profit percentage when cost price is 800 and selling price is 920?",
+      "15% ((120 / 800) x 100 = 15%).",
+      [
+        "12%",
+        "20%",
+        "120%",
+      ],
+      "15%",
+    ],
+    [
+      "How many unordered pairs of books can be chosen from 6 distinct books?",
+      "15 (6C2 = (6 x 5) / 2 = 15).",
+      [
+        "30",
+        "12",
+        "36",
+      ],
+      "15 (6C2 = 15)",
+    ],
+  ],
+  "resume-building": [
+    [
+      "What is the primary purpose of a resume?",
+      "To present relevant, truthful qualifications and evidence clearly for a specific opportunity.",
+      [
+        "To list every unrelated hobby and personal detail across five pages.",
+        "To invent impressive skills you have never actually practiced.",
+        "To replace the need for a portfolio or technical interview.",
+      ],
+      "Present relevant truthful qualifications for a specific opportunity",
+    ],
+    [
+      "What are the three core components of a strong resume achievement bullet?",
+      "A strong action verb, the relevant task/context, and a credible measurable result or evidence.",
+      [
+        "A passive phrase, vague filler words, and zero outcomes.",
+        "Only a list of programming language logos.",
+        "A copy-pasted job description paragraph.",
+      ],
+      "Action, relevant task, and credible result or evidence",
+    ],
+    [
+      "Why clearly identify your own contribution when describing a group project on a resume?",
+      "It gives recruiters honest, verifiable evidence of the specific skills you personally demonstrated.",
+      [
+        "Claiming credit for work teammates did is fine in interviews.",
+        "Group projects should never be listed on an entry-level resume.",
+        "Recruiters only care about the total team size, not your role.",
+      ],
+      "Provides honest evidence of skills you personally demonstrated",
+    ],
+    [
+      "Does ATS-friendly resume formatting guarantee getting an interview?",
+      "No — clean formatting improves text parsing and readability, while selection depends on fit and many other factors.",
+      [
+        "Yes — any ATS-formatted PDF automatically receives a job offer.",
+        "No — ATS systems can only read scanned image files.",
+        "Yes — white hidden keywords guarantee passing every recruiter review.",
+      ],
+      "No; improves parsing and readability but selection depends on many factors",
+    ],
+    [
+      "What is resume tailoring?",
+      "Selecting and highlighting truthful, relevant skills and project evidence tailored to a specific target role.",
+      [
+        "Fabricating fake job titles to match every keyword in the job posting.",
+        "Changing font colors randomly for every company.",
+        "Sending one completely generic unedited file to unrelated fields.",
+      ],
+      "Selecting and emphasizing truthful evidence relevant to the target role",
+    ],
+    [
+      "Why maintain a complete Master Resume?",
+      "It preserves an accurate full record of your projects, dates, and achievements so tailored resumes are fast and honest.",
+      [
+        "So you can email a 7-page document directly to recruiters.",
+        "So you never need to proofread tailored versions.",
+        "Because ATS parsers require two resumes uploaded at once.",
+      ],
+      "Preserves complete accurate evidence record for creating tailored versions",
+    ],
+  ],
+  "portfolio-building": [
+    [
+      "How does a professional portfolio differ from a resume?",
+      "A portfolio showcases concrete detailed evidence and walkthroughs of your work; a resume concisely summarizes qualifications.",
+      [
+        "A portfolio contains only your contact details while a resume contains full source code.",
+        "Portfolios and resumes serve the exact same purpose with identical length.",
+        "Portfolios are only used by photographers, never developers.",
+      ],
+      "Portfolio shows detailed evidence of work; resume summarizes qualifications",
+    ],
+    [
+      "What makes a project case study credible to hiring managers?",
+      "Clear explanation of your personal contribution, design/engineering reasoning, real evidence, and honest limitations.",
+      [
+        "Showing only one pretty cover image with zero context on what you built.",
+        "Hiding all challenges and pretending everything worked effortlessly.",
+        "Copying another developer's demo link without attribution.",
+      ],
+      "Clear contribution, reasoning, real evidence, and transparent limitations",
+    ],
+    [
+      "What is the purpose of a project README linked from a technical portfolio?",
+      "To clearly explain what the project does, setup steps, usage, architecture evidence, and known limitations.",
+      [
+        "To store private database passwords for quick sharing.",
+        "To leave an empty default template generated by GitHub.",
+        "To replace writing clean modular source code.",
+      ],
+      "Explains project purpose, setup, usage, evidence, and limitations",
+    ],
+    [
+      "Why review a portfolio carefully for privacy and licensing before publishing?",
+      "Public screenshots, repos, or documents can accidentally expose sensitive credentials, private data, or unlicensed third-party work.",
+      [
+        "Public GitHub repos automatically strip API keys and private emails.",
+        "Anything found online is automatically free to republish as your own.",
+        "Privacy checks only apply to internal company intranets.",
+      ],
+      "Prevents exposing sensitive data or unlicensed third-party work publicly",
+    ],
+    [
+      "Why retest a portfolio site after making layout or content updates?",
+      "Retesting verifies the change actually fixed the clarity or usability issue without breaking links or mobile views.",
+      [
+        "Once a portfolio deploys once, links and mobile responsiveness never break.",
+        "Recruiters never open portfolio links on smartphones.",
+        "Testing is only necessary for backend APIs.",
+      ],
+      "Verifies the update fixed the issue without creating new problems",
+    ],
+    [
+      "What should trigger updating your portfolio?",
+      "New stronger projects, corrected details, changed live demo status, or broken links and outdated screenshots.",
+      [
+        "Never touching the portfolio again after graduation.",
+        "Adding every unfinished 10-minute practice script onto the homepage.",
+        "Changing themes every week without updating project evidence.",
+      ],
+      "New relevant evidence, corrections, changed status, or broken content",
+    ],
+  ],
+  "linkedin-optimization": [
+    [
+      "What is the primary purpose of a professional LinkedIn profile?",
+      "To communicate your relevant background, skills, and concrete project evidence accurately to peers and recruiters.",
+      [
+        "To copy viral engagement-bait posts unrelated to your field.",
+        "To list exaggerated titles you have never held.",
+        "To replace building real projects and skills.",
+      ],
+      "Communicate relevant background, skills, and evidence accurately",
+    ],
+    [
+      "What makes a LinkedIn headline effective?",
+      "It is concise, keyword-relevant, and truthful about your current target focus and core skills.",
+      [
+        "Writing only 'Student' or 'Looking for anything' with zero skill terms.",
+        "Stuffing 35 unrelated job titles separated by emojis.",
+        "Leaving the headline blank.",
+      ],
+      "Concise, relevant, and truthful about current skills or focus",
+    ],
+    [
+      "How should a LinkedIn About section differ from a generic motivational slogan?",
+      "It tells a clear, concrete story connecting your real background, hands-on projects, and career direction.",
+      [
+        "It repeats only inspirational quotes with zero mention of your work.",
+        "It copies another person's bio word for word.",
+        "It lists raw URLs without explaining what any project does.",
+      ],
+      "Explains real background and project evidence in a clear narrative",
+    ],
+    [
+      "Why label independent or personal learning projects accurately on LinkedIn?",
+      "Clear labeling prevents readers from confusing self-directed practice work with paid employment.",
+      [
+        "Listing personal projects as Fortune 500 employment improves credibility.",
+        "Independent projects should never be shown in the Featured or Projects section.",
+        "Accurate labels hide your technical stack from recruiters.",
+      ],
+      "Prevents confusing independent practice work with formal paid employment",
+    ],
+    [
+      "What is the key principle of effective professional networking?",
+      "Respectful, relevant two-way exchange that honors other people's time and boundaries.",
+      [
+        "Sending 200 copy-pasted messages demanding immediate job referrals.",
+        "Messaging strangers 'Hi' repeatedly until they reply.",
+        "Connecting only to collect the highest possible follower number.",
+      ],
+      "Respectful relevant professional exchange honoring boundaries",
+    ],
+    [
+      "What should you do when an unsolicited LinkedIn job message seems suspicious or asks for fees?",
+      "Pause, avoid sharing sensitive personal details or payment, and verify the opportunity independently.",
+      [
+        "Pay the requested registration fee immediately to lock in the offer.",
+        "Share your government ID and banking OTP over direct message.",
+        "Click unfamiliar shortened attachment links right away.",
+      ],
+      "Pause, avoid payment or sensitive info, and verify independently",
+    ],
+  ],
+  "interview-preparation": [
+    [
+      "What should focused interview preparation start with?",
+      "Understanding the target role's actual requirements and mapping them to your truthful evidence and projects.",
+      [
+        "Memorizing scripted answers without reading the job description.",
+        "Showing up without reviewing your own resume projects.",
+        "Guessing company products during the final five minutes.",
+      ],
+      "Understanding role requirements and matching them to truthful evidence",
+    ],
+    [
+      "What should a crisp 'Tell me about yourself' interview introduction emphasize?",
+      "Relevant background, core skills, concrete project proof, and clear motivation for this specific role.",
+      [
+        "A 10-minute childhood biography unrelated to the job.",
+        "Reading your entire resume line by line in monotone.",
+        "Complaining about past teammates or teachers.",
+      ],
+      "Relevant background, skills, supporting evidence, and reason for interest",
+    ],
+    [
+      "In the STAR behavioral interview framework, what does the Action portion describe?",
+      "The specific concrete steps YOU personally took to address the task or challenge.",
+      [
+        "Only what the rest of the team did while you watched.",
+        "The company's founding history.",
+        "Hypothetical actions you wish someone had taken.",
+      ],
+      "Specific steps you personally took",
+    ],
+    [
+      "What should you clarify before writing code for a technical interview problem?",
+      "Inputs, expected outputs, constraints, assumptions, and tricky edge-case behavior.",
+      [
+        "Jump straight into typing code in total silence without asking anything.",
+        "Ask the interviewer to write the algorithm for you.",
+        "Ignore empty inputs and scale limits completely.",
+      ],
+      "Inputs, outputs, constraints, assumptions, and edge cases",
+    ],
+    [
+      "Why discuss technical tradeoffs during a project walkthrough in an interview?",
+      "Explaining tradeoffs demonstrates genuine engineering reasoning and awareness of alternatives rather than just buzzword lists.",
+      [
+        "Claiming your chosen stack has zero downsides shows stronger mastery.",
+        "Interviewers never ask why you picked a particular database or framework.",
+        "Tradeoffs only matter to senior executives.",
+      ],
+      "Demonstrates reasoning and understanding of alternatives beyond tool lists",
+    ],
+    [
+      "What is the main purpose of post-interview reflection?",
+      "To note missed questions and turn each interview into concrete skill and communication improvements for the next round.",
+      [
+        "To forget every question immediately and repeat the same mistakes.",
+        "To send angry messages if you did not receive an instant offer.",
+        "To stop practicing once one interview ends.",
+      ],
+      "Identify concrete learning and preparation improvements",
+    ],
+  ],
+  "job-preparation": [
+    [
+      "Why review actual job responsibilities carefully instead of relying only on job titles?",
+      "Identical titles across different companies often involve very different daily tasks and required skills.",
+      [
+        "Every 'Software Engineer' title worldwide has identical responsibilities.",
+        "Job titles always list exact frameworks and experience levels.",
+        "Responsibilities sections are only decorative legal text.",
+      ],
+      "Similar titles can involve very different tasks and skill requirements",
+    ],
+    [
+      "In a skill-gap analysis, what counts as demonstrated skill?",
+      "Observable proof of capability such as a working tested project, solved exercise, or verified artifact.",
+      [
+        "Having watched a 5-minute summary video once without practicing.",
+        "Adding a skill name to a resume after reading its title.",
+        "Intending to learn a tool next year.",
+      ],
+      "Observable work such as a tested project or verified artifact",
+    ],
+    [
+      "How do Required and Preferred qualifications differ on a job posting?",
+      "Required qualifications state core baseline criteria; Preferred qualifications list helpful bonus experience.",
+      [
+        "Preferred qualifications are mandatory while Required ones are optional.",
+        "You can never apply unless you meet 100% of every preferred bullet.",
+        "Required and Preferred mean the exact same thing.",
+      ],
+      "Required are essential baseline criteria; preferred are desirable bonuses",
+    ],
+    [
+      "Why track your job applications and tailored document versions in an organized tracker?",
+      "It keeps submitted resumes, company notes, interview stages, and follow-up dates consistent and easy to review.",
+      [
+        "Guessing which resume you sent during a recruiter phone screen is fine.",
+        "Tracking applications slows down applying to roles.",
+        "Recruiters automatically email you copies of your own notes.",
+      ],
+      "Keeps documents consistent and helps review what was sent per role",
+    ],
+    [
+      "What is the safest response to an unsolicited job offer asking for an upfront registration or equipment fee?",
+      "Pause, refuse payment or sensitive personal disclosures, and independently verify the employer through official channels.",
+      [
+        "Transfer the deposit quickly before the fake deadline expires.",
+        "Send bank login details to speed up onboarding.",
+        "Assume any message with a company logo is 100% legitimate.",
+      ],
+      "Pause, avoid payment or sensitive disclosures, and verify independently",
+    ],
+    [
+      "Why review written job offer terms carefully before accepting?",
+      "Written terms clarify compensation structure, start conditions, location, and obligations while revealing questions to verify.",
+      [
+        "Verbal promises automatically override written contract terms.",
+        "All job offers include identical probation and notice terms.",
+        "Asking polite clarifying questions about an offer is unprofessional.",
+      ],
+      "Clarifies obligations and conditions and reveals questions to verify",
+    ],
+  ],
+  freelancing: [
+    [
+      "What is the main purpose of a clear freelance service definition?",
+      "To specify clearly what concrete deliverable you provide, who it helps, and its exact scope.",
+      [
+        "To promise doing unlimited unrelated work for free.",
+        "To keep pricing and deliverables completely vague until the end.",
+        "To replace gathering client requirements.",
+      ],
+      "Clarifies what the project delivers and its exact scope",
+    ],
+    [
+      "Why confirm project requirements in writing before starting freelance work?",
+      "It reduces ambiguity, avoids costly rework, and aligns client and freelancer expectations early.",
+      [
+        "Guessing client preferences saves time over discovery calls.",
+        "Written requirements prevent sharing progress previews.",
+        "Clients never change their mind once verbal chats end.",
+      ],
+      "Reduces ambiguity, rework, and mismatched expectations",
+    ],
+    [
+      "Why list explicit exclusions inside a freelance project scope?",
+      "Listing exclusions makes clear which extra requests fall outside the agreed quote and require a change order.",
+      [
+        "Exclusions allow freelancers to skip core agreed deliverables.",
+        "Clients always know what is excluded without written boundaries.",
+        "Exclusions make proposals longer for no reason.",
+      ],
+      "Clarifies what is not included to prevent surprises and disputes",
+    ],
+    [
+      "What is scope creep in freelancing?",
+      "Uncontrolled addition of extra tasks, pages, or features beyond the originally agreed project scope.",
+      [
+        "Delivering a finished project two days ahead of schedule.",
+        "Backing up source code to a private Git repository.",
+        "Sending a structured weekly progress update email.",
+      ],
+      "Uncontrolled addition of work beyond the agreed scope",
+    ],
+    [
+      "Why document feedback and revision rounds clearly during a client project?",
+      "Documenting revisions keeps decisions, approved changes, and project versions transparent for both sides.",
+      [
+        "Unlimited undocumented edits speed up final launch.",
+        "Written change logs cause more confusion than scattered voice notes.",
+        "Revision tracking is only needed for corporate teams of 100 people.",
+      ],
+      "Keeps feedback, decisions, and project versions clear",
+    ],
+    [
+      "Why review asset licenses, permissions, and confidentiality before final client handoff?",
+      "It protects client private information and ensures every font, image, and code library delivered is legally permitted.",
+      [
+        "Any image downloaded from search engines is automatically licensed for commercial client sites.",
+        "Confidential client files can be posted publicly without asking.",
+        "Handoff only requires sending a screenshot, never credentials or docs.",
+      ],
+      "Protects private information and respects rights in delivered materials",
+    ],
+  ],
+  entrepreneurship: [
+    [
+      "What should come BEFORE building or choosing a startup business solution?",
+      "Understanding a genuine user problem deeply and gathering evidence about existing alternatives.",
+      [
+        "Spending 12 months coding in secret without talking to a single user.",
+        "Printing expensive merchandise and business cards first.",
+        "Copying a random trend without verifying customer demand.",
+      ],
+      "Understanding the user problem and evidence about alternatives",
+    ],
+    [
+      "Why avoid leading questions during customer discovery interviews?",
+      "Leading questions bias people into polite agreement and produce unreliable false validation.",
+      [
+        "Asking 'Wouldn't you love my amazing app?' gives objective market proof.",
+        "Friends and family always reject ideas harshly during interviews.",
+        "Customer interviews are only meant to pitch investors.",
+      ],
+      "Can bias responses and produce unreliable evidence",
+    ],
+    [
+      "What is a value proposition in entrepreneurship?",
+      "A clear, concise statement defining the target user, the core problem solved, and the concrete benefit delivered.",
+      [
+        "A legal trademark certificate issued by a government office.",
+        "The office lease agreement signed by co-founders.",
+        "A detailed 50-page technical database schema.",
+      ],
+      "Concise statement of intended user, problem, and proposed benefit",
+    ],
+    [
+      "What is the primary purpose of a Minimum Viable Product (MVP)?",
+      "To test critical value and feasibility assumptions quickly using a small, genuinely useful initial version.",
+      [
+        "To ship a broken, unusable app that crashes on launch.",
+        "To build every possible future feature before onboarding User #1.",
+        "To avoid collecting user retention or feedback metrics.",
+      ],
+      "Test key value or feasibility assumptions with a small useful product",
+    ],
+    [
+      "If a product sells for 100 currency units and has 40 units of variable cost per unit, what is the contribution per unit?",
+      "60 currency units (100 - 40 = 60).",
+      [
+        "140 currency units.",
+        "40 currency units.",
+        "2.5 currency units.",
+      ],
+      "60 currency units (100 minus 40)",
+    ],
+    [
+      "What is a risk mitigation in startup planning?",
+      "A concrete planned action intended to reduce the likelihood or negative impact of an uncertain business or technical risk.",
+      [
+        "Ignoring potential failure modes so the pitch deck looks optimistic.",
+        "Assuming synthetic financial projections are guaranteed future revenue.",
+        "Treating unverified guesses as measured market traction.",
+      ],
+      "Action intended to reduce likelihood or impact of an uncertain problem",
+    ],
+  ],
+  "professional-etiquette": [
+    [
+      "What is a practical definition of professional etiquette?",
+      "Respectful, considerate conduct that supports smooth cooperation, reliability, and healthy workplace boundaries.",
+      [
+        "Using stiff archaic vocabulary while ignoring teammates' deadlines.",
+        "Never asking questions even when requirements are unclear.",
+        "Working nonstop through weekends to appear busy.",
+      ],
+      "Respectful conduct supporting cooperation, reliability, and boundaries",
+    ],
+    [
+      "Why communicate an expected delay as early as possible in a team setting?",
+      "Early notice gives teammates time to adjust dependent plans smoothly and preserves professional trust.",
+      [
+        "Waiting silently until after the deadline avoids awkward conversations.",
+        "Teammates prefer unexpected last-minute surprises.",
+        "Communicating delays early means you cannot deliver quality work.",
+      ],
+      "Gives others time to adjust plans and preserves trust",
+    ],
+    [
+      "What makes a professional email or chat request effective?",
+      "Clear context, a specific ask, courteous tone, and realistic timing — sent together in one concise message.",
+      [
+        "Sending a bare 'Hi' and waiting hours before explaining what you need.",
+        "Writing ALL-CAPS demands with no context.",
+        "Copying 20 unrelated managers on a simple clarification question.",
+      ],
+      "Clear context, specific action, courteous wording, and realistic timing",
+    ],
+    [
+      "Why share brief written meeting outcomes and action items afterward?",
+      "Written summaries confirm shared decisions accurately and keep teammates who could not attend aligned.",
+      [
+        "Verbal agreements are always remembered identically by everyone weeks later.",
+        "Written notes replace having a clear agenda before meetings.",
+        "Meeting outcomes should be kept private by the host only.",
+      ],
+      "Confirms decisions and keeps absent teammates aligned",
+    ],
+    [
+      "What is constructive disagreement in a professional team?",
+      "Discussing differing viewpoints respectfully using shared goals and objective evidence rather than personal attacks.",
+      [
+        "Agreeing silently with flawed plans to avoid speaking up.",
+        "Interrupting colleagues loudly to win an argument.",
+        "Criticizing a teammate's personality instead of the proposal.",
+      ],
+      "Discussing different ideas respectfully using shared goals and evidence",
+    ],
+    [
+      "What does accountable professional behavior after making a mistake include?",
+      "Acknowledging the facts honestly, communicating impact promptly, correcting the issue, and preventing recurrence.",
+      [
+        "Hiding the error and hoping nobody discovers it.",
+        "Shifting blame onto junior teammates or tools.",
+        "Making vague excuses without fixing the underlying issue.",
+      ],
+      "Acknowledge facts, communicate impact, correct issue, and prevent recurrence",
     ],
   ],
 };

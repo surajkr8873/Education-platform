@@ -13,6 +13,7 @@ import {
   Code2,
   Compass,
   Eye,
+  FilePlus2,
   FileText,
   GraduationCap,
   HelpCircle,
@@ -41,6 +42,7 @@ import {
 } from "./curriculum";
 import {
   evaluateSkillSubjective,
+  getSkillConcepts,
   getSkillQuiz,
   resolveSkillSelection,
 } from "./skillQuizEngine";
@@ -61,12 +63,13 @@ import TypingStudio, {
   readTypingStats,
 } from "./TypingStudio";
 import SkillVideoLecture, {
+  DEFAULT_SKILL_VIDEOS,
   formatClock,
   getVideoProgressSummary,
 } from "./SkillVideoLecture";
 import SkillStudyNotes, { getStudyNotePdf } from "./SkillStudyNotes";
 import ExamplePreview from "./ExamplePreview";
-import desk from "./study-desk.webp";
+import edupathLogo from "../assets/edupath-logo.png";
 
 function FeaturedTrackArt({ id }) {
   if (id === "web-development") {
@@ -187,12 +190,12 @@ export function Catalog({ home = false }) {
             </div>
             <h2>Core career pathways</h2>
             <p className="section-sub">
-              Master the three highest-impact engineering tracks — Web
-              Development, DSA, and Cybersecurity.
+              Start with three flagship tracks — complete with Hindi lectures,
+              study PDFs, and 100-question skill quizzes.
             </p>
           </div>
           <Link className="text-link" to="/courses">
-            View all courses <ArrowRight size={16} />
+            View all {curriculum.length} tracks <ArrowRight size={16} />
           </Link>
         </div>
 
@@ -254,13 +257,13 @@ export function Catalog({ home = false }) {
           <div className="catalog-callout-copy">
             <span className="callout-badge">
               <Sparkles size={14} aria-hidden="true" />
-              FULL CURRICULUM
+              ALL {curriculum.length} TRACKS
             </span>
             <div>
-              <h3>Explore all courses</h3>
+              <h3>Explore the complete curriculum</h3>
               <p>
-                AI &amp; ML, Cloud &amp; DevOps, App Development, Databases,
-                UI/UX Design, and more — {totalSkills} structured skills.
+                AI &amp; ML, Cloud &amp; DevOps, Databases, UI/UX, Game Dev,
+                Digital Marketing, and Career — {totalSkills} skills ready.
               </p>
             </div>
           </div>
@@ -421,17 +424,28 @@ export function Catalog({ home = false }) {
 }
 
 export function CurriculumSection() {
+  const { settings } = useSession();
   const { sectionId, topicId } = useParams();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const [skillFilter, setSkillFilter] = useState("");
   const [skillCursor, setSkillCursor] = useState(0);
-  const [showVideo, setShowVideo] = useState(
-    () => searchParams.get("video") === "1",
-  );
-  const [showNotes, setShowNotes] = useState(
-    () => searchParams.get("notes") === "1",
-  );
+  const openedFromGridRef = React.useRef(false);
+  const prevSkillKeyRef = React.useRef("");
+
+  const resolveInitialPanels = (allowDefaultOpen) => {
+    const vParam = searchParams.get("video") === "1";
+    const nParam = searchParams.get("notes") === "1";
+    if (vParam || nParam) return { video: vParam, notes: nParam };
+    if (allowDefaultOpen) {
+      if (settings?.defaultSkillOpen === "video") return { video: true, notes: false };
+      if (settings?.defaultSkillOpen === "notes") return { video: false, notes: true };
+    }
+    return { video: false, notes: false };
+  };
+
+  const [showVideo, setShowVideo] = useState(() => resolveInitialPanels(true).video);
+  const [showNotes, setShowNotes] = useState(() => resolveInitialPanels(true).notes);
   const section = curriculum.find((s) => s.id === sectionId);
 
   useEffect(() => {
@@ -440,9 +454,43 @@ export function CurriculumSection() {
   }, [sectionId]);
 
   useEffect(() => {
-    setShowVideo(searchParams.get("video") === "1");
-    setShowNotes(searchParams.get("notes") === "1");
-  }, [sectionId, topicId, searchParams]);
+    const currentKey = `${sectionId || ""}::${topicId || ""}`;
+    const isNewSkill = currentKey !== prevSkillKeyRef.current;
+    prevSkillKeyRef.current = currentKey;
+    if (isNewSkill) {
+      openedFromGridRef.current = false;
+    }
+    const init = resolveInitialPanels(isNewSkill);
+    setShowVideo(init.video);
+    setShowNotes(init.notes);
+  }, [sectionId, topicId, searchParams, settings?.defaultSkillOpen]);
+
+  const openNotesPanel = () => {
+    const alreadyInViewer = showNotes || showVideo;
+    if (!alreadyInViewer) openedFromGridRef.current = true;
+    setShowNotes(true);
+    setShowVideo(false);
+    setSearchParams({ notes: "1" }, { replace: alreadyInViewer });
+  };
+
+  const openVideoPanel = () => {
+    const alreadyInViewer = showNotes || showVideo;
+    if (!alreadyInViewer) openedFromGridRef.current = true;
+    setShowVideo(true);
+    setShowNotes(false);
+    setSearchParams({ video: "1" }, { replace: alreadyInViewer });
+  };
+
+  const closeViewer = () => {
+    setShowNotes(false);
+    setShowVideo(false);
+    if (openedFromGridRef.current) {
+      openedFromGridRef.current = false;
+      navigate(-1);
+    } else if (searchParams.get("notes") || searchParams.get("video")) {
+      setSearchParams({}, { replace: true });
+    }
+  };
 
   // Keyboard navigation between Previous / Next skill on topic detail page
   useEffect(() => {
@@ -453,6 +501,7 @@ export function CurriculumSection() {
     if (idx === -1) return;
     const baseUrl = "/courses/section/" + section.id;
     function onKey(e) {
+      if (settings?.keyboardShortcuts === false) return;
       const tag = e.target?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
       if (e.key === "ArrowLeft" && idx > 0) {
@@ -465,7 +514,7 @@ export function CurriculumSection() {
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [section, topicId, navigate]);
+  }, [section, topicId, navigate, settings?.keyboardShortcuts]);
 
   if (!section) return <Missing />;
 
@@ -487,6 +536,7 @@ export function CurriculumSection() {
 
     const isTypingSkill = topicId === "english-typing";
     const notePdf = getStudyNotePdf(curriculumSlug(topic), section.id);
+    const viewerActive = !isTypingSkill && ((showNotes && Boolean(notePdf)) || showVideo);
 
     return (
       <div className="skill-detail-page" data-accent={section.accent}>
@@ -530,57 +580,58 @@ export function CurriculumSection() {
               </p>
             </div>
           </div>
-          {!isTypingSkill && (
-            <div className="skill-hero-actions">
+          {viewerActive && (
+            <div className="skill-hero-actions is-docked">
+              <button
+                type="button"
+                className="secondary"
+                onClick={closeViewer}
+              >
+                <ArrowLeft size={15} /> Back to options
+              </button>
               {notePdf ? (
                 <button
                   type="button"
                   className={
                     showNotes
                       ? "primary notes-open-btn is-open"
-                      : "primary notes-open-btn"
+                      : "secondary notes-open-btn"
                   }
-                  onClick={() => {
-                    setShowNotes((v) => {
-                      const next = !v;
-                      if (next) setShowVideo(false);
-                      return next;
-                    });
-                  }}
+                  onClick={() => (showNotes ? closeViewer() : openNotesPanel())}
                 >
-                  <NotebookPen size={16} />{" "}
+                  <NotebookPen size={15} />{" "}
                   {showNotes
                     ? "Hide study notes (PDF)"
-                    : "Open study notes (PDF)"}
+                    : "Study notes (PDF)"}
                 </button>
               ) : (
-                <Link className="primary" to="/notes">
-                  <NotebookPen size={16} /> Open study notes
+                <Link className="secondary" to="/notes">
+                  <NotebookPen size={15} /> Study notes
                 </Link>
               )}
               <button
                 type="button"
                 className={
                   showVideo
-                    ? "secondary video-lecture-btn is-open"
+                    ? "primary video-lecture-btn is-open"
                     : "secondary video-lecture-btn"
                 }
-                onClick={() => {
-                  setShowVideo((v) => {
-                    const next = !v;
-                    if (next) setShowNotes(false);
-                    return next;
-                  });
-                }}
+                onClick={() => (showVideo ? closeViewer() : openVideoPanel())}
               >
-                <PlayCircle size={16} />{" "}
+                <PlayCircle size={15} />{" "}
                 {showVideo ? "Hide video lecture" : "Video lecture"}
               </button>
               <Link
                 className="secondary"
                 to={`/quizzes?section=${section.id}&skill=${curriculumSlug(topic)}`}
               >
-                <ListChecks size={16} /> Practice {topic} Quiz (100 Qs)
+                <ListChecks size={15} /> Practice Quiz (100 Qs)
+              </Link>
+              <Link
+                className="secondary"
+                to={`/notes?new=${encodeURIComponent(topic)}`}
+              >
+                <FilePlus2 size={15} /> Create own notes
               </Link>
             </div>
           )}
@@ -590,7 +641,7 @@ export function CurriculumSection() {
           <SkillStudyNotes
             notePdf={notePdf}
             accent={section.accent}
-            onClose={() => setShowNotes(false)}
+            onClose={closeViewer}
           />
         )}
 
@@ -601,48 +652,175 @@ export function CurriculumSection() {
             skillSlug={curriculumSlug(topic)}
             skillName={topic}
             accent={section.accent}
-            onClose={() => setShowVideo(false)}
+            onClose={closeViewer}
           />
         )}
 
         {isTypingSkill ? (
           <TypingStudio />
         ) : (
-          <div className="skill-modules-grid">
-            <article className="skill-module-card">
-              <span className="module-icon">
-                <FileText size={19} aria-hidden="true" />
-              </span>
-              <h3>1. Core Concept Guide</h3>
-              <p>
-                Clear visual breakdowns, mental models, and real-world terminology
-                for <strong>{topic}</strong>.
-              </p>
-              <span className="module-status">Reading workspace ready</span>
-            </article>
-            <article className="skill-module-card">
-              <span className="module-icon">
-                <Code2 size={19} aria-hidden="true" />
-              </span>
-              <h3>2. Hands-On Practice</h3>
-              <p>
-                Step-by-step worked examples and guided drills to apply{" "}
-                <strong>{topic}</strong> in practical scenarios.
-              </p>
-              <span className="module-status">Interactive exercises</span>
-            </article>
-            <article className="skill-module-card">
-              <span className="module-icon">
-                <Trophy size={19} aria-hidden="true" />
-              </span>
-              <h3>3. Checkpoint &amp; Project</h3>
-              <p>
-                Verify mastery with practice questions, mini-projects, and track
-                your completion toward a certificate.
-              </p>
-              <span className="module-status">Assessment milestone</span>
-            </article>
-          </div>
+          (() => {
+            const slug = curriculumSlug(topic);
+            const concepts = getSkillConcepts(
+              slug,
+              topic,
+              section.title,
+              section.id,
+            );
+            const videoEntry = DEFAULT_SKILL_VIDEOS[slug];
+            const videoReady = videoEntry && videoEntry.type !== "unavailable";
+            const videoLabel =
+              videoEntry?.type === "youtube-playlist"
+                ? "Hindi Playlist Ready"
+                : videoEntry?.type === "youtube-series"
+                  ? `${videoEntry.videos?.length || 2}-Part Hindi Series`
+                  : videoEntry?.type === "youtube"
+                    ? "Hindi Full Lecture"
+                    : "Use PDF Notes & Quiz";
+            const savedQuiz = loadSkillQuizRecord(`${section.id}::${slug}`);
+            const answeredCount = savedQuiz?.completedCount || 0;
+            const earnedCert = getEarnedCertificateForSkill(
+              section,
+              slug,
+              topic,
+            );
+
+            return (
+              <>
+                {!viewerActive && (
+                <div className="skill-modules-grid">
+                  <button
+                    type="button"
+                    className="skill-module-card is-interactive"
+                    onClick={() => {
+                      if (!notePdf) {
+                        navigate("/notes");
+                        return;
+                      }
+                      openNotesPanel();
+                    }}
+                  >
+                    <span className="module-icon">
+                      <FileText size={16} aria-hidden="true" />
+                    </span>
+                    <h3>1. Study Notes (PDF)</h3>
+                    <p>
+                      8 structured chapters &amp; examples for{" "}
+                      <strong>{topic}</strong>.
+                    </p>
+                    <span className="module-status">
+                      {notePdf
+                        ? `Course ${notePdf.number} PDF · Open`
+                        : "Open personal notes"}{" "}
+                      <ArrowRight size={12} aria-hidden="true" />
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    className="skill-module-card is-interactive"
+                    onClick={openVideoPanel}
+                  >
+                    <span className="module-icon">
+                      <PlayCircle size={16} aria-hidden="true" />
+                    </span>
+                    <h3>2. Hindi Video</h3>
+                    <p>
+                      Curated Hindi lecture with watch tracking for{" "}
+                      <strong>{topic}</strong>.
+                    </p>
+                    <span className="module-status">
+                      {videoReady ? `${videoLabel} · Watch` : "Open video"}{" "}
+                      <ArrowRight size={12} aria-hidden="true" />
+                    </span>
+                  </button>
+
+                  <Link
+                    to={`/quizzes?section=${section.id}&skill=${slug}`}
+                    className="skill-module-card is-interactive"
+                  >
+                    <span className="module-icon">
+                      <Trophy size={16} aria-hidden="true" />
+                    </span>
+                    <h3>3. 100-Q Skill Quiz</h3>
+                    <p>
+                      65 MCQs + 35 subjective drills aligned to{" "}
+                      <strong>{topic}</strong>.
+                    </p>
+                    <span className="module-status">
+                      {earnedCert
+                        ? "Certified · Review"
+                        : answeredCount > 0
+                          ? `${answeredCount}/100 done · Continue`
+                          : `Pass ${QUIZ_PASS_PERCENT}%+ for Cert`}{" "}
+                      <ArrowRight size={12} aria-hidden="true" />
+                    </span>
+                  </Link>
+
+                  <Link
+                    to={`/notes?new=${encodeURIComponent(topic)}`}
+                    className="skill-module-card is-interactive"
+                  >
+                    <span className="module-icon">
+                      <FilePlus2 size={16} aria-hidden="true" />
+                    </span>
+                    <h3>4. Create Own Notes</h3>
+                    <p>
+                      Auto-create a personal note titled{" "}
+                      <strong>{topic}</strong> in Notebook.
+                    </p>
+                    <span className="module-status">
+                      Create note <ArrowRight size={12} aria-hidden="true" />
+                    </span>
+                  </Link>
+                </div>
+                )}
+
+                {concepts.length > 0 && (
+                  <section
+                    className="skill-concepts-section"
+                    aria-label={`Key concepts in ${topic}`}
+                  >
+                    <div className="skill-concepts-head">
+                      <div>
+                        <span className="eyebrow">
+                          <span className="dash" />
+                          CORE SYLLABUS
+                        </span>
+                        <h2>What you&apos;ll master in {topic}</h2>
+                      </div>
+                      <span className="group-count-pill">
+                        {concepts.length} key concepts
+                      </span>
+                    </div>
+
+                    <div className="skill-concepts-grid">
+                      {concepts.map((c, idx) => (
+                        <article className="skill-concept-card" key={c.title}>
+                          <div className="skill-concept-top">
+                            <span className="skill-concept-num">
+                              {String(idx + 1).padStart(2, "0")}
+                            </span>
+                            <h3>{c.title}</h3>
+                          </div>
+                          <p>
+                            {c.summary.charAt(0).toUpperCase() +
+                              c.summary.slice(1)}
+                            .
+                          </p>
+                          {c.snippet && (
+                            <code className="skill-concept-code">
+                              {c.snippet}
+                            </code>
+                          )}
+                        </article>
+                      ))}
+                    </div>
+                  </section>
+                )}
+              </>
+            );
+          })()
         )}
 
         <nav className="skill-pager" aria-label="Navigate skills">
@@ -889,54 +1067,453 @@ export function CurriculumSection() {
   );
 }
 
-export function Home() {
+const QUICK_START_SKILLS = [
+  ["Python", "/courses/section/programming-languages/python"],
+  ["React.js", "/courses/section/web-development/react-js"],
+  ["SQL", "/courses/section/database-management/sql"],
+  ["DSA Arrays", "/courses/section/data-structures-and-algorithms/arrays-and-strings"],
+  ["Figma", "/courses/section/ui-ux-and-graphic-design/figma"],
+  ["AWS", "/courses/section/cloud-computing-and-devops/aws"],
+  ["Docker", "/courses/section/cloud-computing-and-devops/docker"],
+  ["Ethical Hacking", "/courses/section/cybersecurity-and-ethical-hacking/ethical-hacking-fundamentals"],
+  ["Machine Learning", "/courses/section/artificial-intelligence-and-machine-learning/machine-learning"],
+  ["System Design", "/courses/section/software-engineering/system-design"],
+  ["Digital Marketing", "/courses/section/digital-marketing/digital-marketing-fundamentals"],
+  ["Spoken English", "/courses/section/career-and-professional-development/spoken-english"],
+  ["English Typing", "/courses/section/computer-fundamentals/english-typing"],
+];
+
+function HeroStudioPreview() {
+  const [tab, setTab] = useState("video");
+  const [quizPick, setQuizPick] = useState(null);
+
+  const sampleOptions = [
+    "Automatically closes the file even if an error happens",
+    "Deletes the file right after reading",
+    "Uploads the file to the cloud automatically",
+  ];
+
   return (
-    <>
-      <section className="hero">
-        <div className="hero-image">
-          <img
-            src={desk}
-            alt="Sage-green desktop computer beside a stack of study books"
-          />
+    <div className="hero-studio" aria-label="Interactive EduPath workspace preview">
+      <div className="hero-studio-head">
+        <div className="hero-studio-tabs" role="tablist" aria-label="Preview study mode">
+          {[
+            ["video", PlayCircle, "Hindi Video"],
+            ["pdf", FileText, "Study PDF"],
+            ["quiz", ListChecks, "100-Q Quiz"],
+          ].map(([id, Icon, label]) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={tab === id}
+              className={tab === id ? "hero-studio-tab is-active" : "hero-studio-tab"}
+              onClick={() => setTab(id)}
+            >
+              <Icon size={13} aria-hidden="true" />
+              {label}
+            </button>
+          ))}
         </div>
+        <span className="hero-studio-live">
+          <i aria-hidden="true" /> Ready
+        </span>
+      </div>
+
+      <div className="hero-studio-body">
+        {tab === "video" && (
+          <div className="hero-preview-pane">
+            <div className="hero-preview-meta">
+              <span className="hero-preview-tag">WEB DEVELOPMENT · HINDI</span>
+              <span className="hero-preview-pill">Inline Player</span>
+            </div>
+            <h3>React.js Complete Hindi Course</h3>
+            <p>
+              Watch verified Hindi playlists &amp; full courses right inside each
+              skill with automatic resume progress.
+            </p>
+            <div className="hero-video-mock">
+              <div className="hero-video-row is-done">
+                <CheckCircle2 size={14} aria-hidden="true" />
+                <span>01 · Components, JSX &amp; Props</span>
+                <small>18:40</small>
+              </div>
+              <div className="hero-video-row is-now">
+                <PlayCircle size={14} aria-hidden="true" />
+                <span>02 · State, Hooks &amp; Effects</span>
+                <small>Playing</small>
+              </div>
+              <div className="hero-video-row">
+                <Compass size={14} aria-hidden="true" />
+                <span>03 · Routing &amp; API Integration</span>
+                <small>24:15</small>
+              </div>
+            </div>
+            <Link
+              className="hero-preview-cta"
+              to="/courses/section/web-development/react-js?video=1"
+            >
+              Open React.js Hindi lecture <ArrowRight size={14} />
+            </Link>
+          </div>
+        )}
+
+        {tab === "pdf" && (
+          <div className="hero-preview-pane">
+            <div className="hero-preview-meta">
+              <span className="hero-preview-tag">216 BUILT-IN PDFS</span>
+              <span className="hero-preview-pill">8 Chapters</span>
+            </div>
+            <h3>EduPath Study Notes (PDF)</h3>
+            <p>
+              Basic-to-advanced chapters, diagrams, quick checks, and capstone
+              projects — readable inline or downloadable free.
+            </p>
+            <div className="hero-pdf-sheet">
+              <div className="hero-pdf-line">
+                <span>Ch 01–03</span>
+                <strong>Core Foundations &amp; Visual Mental Models</strong>
+              </div>
+              <div className="hero-pdf-line">
+                <span>Ch 04–06</span>
+                <strong>Hands-On Patterns &amp; Worked Examples</strong>
+              </div>
+              <div className="hero-pdf-line">
+                <span>Ch 07–08</span>
+                <strong>Quick Checks, Production QA &amp; Capstone</strong>
+              </div>
+            </div>
+            <Link
+              className="hero-preview-cta"
+              to="/courses/section/ui-ux-and-graphic-design/figma?notes=1"
+            >
+              Preview Figma Study PDF <ArrowRight size={14} />
+            </Link>
+          </div>
+        )}
+
+        {tab === "quiz" && (
+          <div className="hero-preview-pane">
+            <div className="hero-preview-meta">
+              <span className="hero-preview-tag">TRY A QUICK CHECK · PYTHON</span>
+              <span className="hero-preview-pill">65 MCQ + 35 Subj</span>
+            </div>
+            <h3 className="hero-quiz-q">
+              What does <code>with open(...)</code> guarantee in Python?
+            </h3>
+            <div className="hero-quiz-opts">
+              {sampleOptions.map((opt, idx) => {
+                const picked = quizPick === idx;
+                const isCorrect = idx === 0;
+                const cls =
+                  quizPick === null
+                    ? "hero-quiz-opt"
+                    : isCorrect
+                      ? "hero-quiz-opt is-correct"
+                      : picked
+                        ? "hero-quiz-opt is-wrong"
+                        : "hero-quiz-opt";
+                return (
+                  <button
+                    key={opt}
+                    type="button"
+                    className={cls}
+                    onClick={() => setQuizPick(idx)}
+                  >
+                    <span className="hero-quiz-key">
+                      {String.fromCharCode(65 + idx)}
+                    </span>
+                    <span>{opt}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="hero-quiz-foot">
+              {quizPick !== null ? (
+                <span className={quizPick === 0 ? "hero-quiz-msg is-ok" : "hero-quiz-msg"}>
+                  {quizPick === 0
+                    ? "Correct! Straight from the Python Study PDF."
+                    : "Hint: Option A ensures automatic file cleanup."}
+                </span>
+              ) : (
+                <span className="hero-quiz-msg">Tap an option to test live</span>
+              )}
+              <Link
+                className="hero-preview-cta"
+                to="/quizzes?section=programming-languages&skill=python"
+              >
+                Full 100-Q Quiz <ArrowRight size={14} />
+              </Link>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className="hero-studio-foot">
+        <div className="hero-studio-cert">
+          <img src={edupathLogo} alt="" aria-hidden="true" />
+          <span>Pass 60%+ to unlock a free QR-verified certificate</span>
+        </div>
+        <Link to="/certificates" className="hero-studio-cert-link">
+          Certificates <ArrowUpRight size={13} />
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+export function Home() {
+  const { user } = useSession();
+  const totalSkills = curriculum.reduce((sum, s) => sum + s.topics.length, 0);
+  const videoSummary = getVideoProgressSummary();
+  const quizSummary = getQuizProgressSummary(user.certificates);
+
+  const resumeItem = quizSummary.latestSkill
+    ? {
+        label: "CONTINUE QUIZ",
+        title: quizSummary.latestSkill.skillName,
+        sub: `${quizSummary.latestSkill.sectionTitle} · ${quizSummary.latestSkill.completedCount || 0}/100 answered`,
+        percent: quizSummary.latestSkill.progressPercent || 0,
+        to: `/quizzes?section=${quizSummary.latestSkill.sectionId}&skill=${quizSummary.latestSkill.skillSlug}`,
+      }
+    : videoSummary.latestVideo
+      ? {
+          label: "RESUME LECTURE",
+          title: videoSummary.latestVideo.skillName,
+          sub: `${videoSummary.latestVideo.sectionTitle} · ${videoSummary.latestVideo.percent}% watched`,
+          percent: videoSummary.latestVideo.percent || 0,
+          to: `/courses/section/${videoSummary.latestVideo.sectionId}/${videoSummary.latestVideo.skillSlug}?video=1`,
+        }
+      : null;
+
+  return (
+    <div className="home-minimal">
+      <section className="hero hero-split">
         <div className="hero-copy">
           <span className="hero-kicker">
-            <i /> FREE LEARNING LIBRARY
+            <i /> FREE OPEN LIBRARY · ZERO LOGIN
           </span>
           <h1>
-            Learn to code.
+            Learn real skills.
             <br />
             <em>At your pace.</em>
           </h1>
           <p>
-            Build your skills with step-by-step reading guides, hands-on
-            practice and free course certificates.
+            16 career tracks with Hindi video courses, 216 structured PDF study
+            notes, 21,600 practice questions, and free QR-verified certificates.
           </p>
           <div className="actions">
             <Link className="primary" to="/courses">
-              Explore courses <ArrowRight size={17} />
+              Explore all 16 tracks <ArrowRight size={17} />
             </Link>
             <Link className="secondary" to="/dashboard">
               My dashboard <ArrowUpRight size={16} />
             </Link>
+            <Link
+              className="hero-ghost-link"
+              to="/courses/section/computer-fundamentals/english-typing"
+            >
+              <Keyboard size={15} /> Typing Studio
+            </Link>
           </div>
         </div>
+
+        <HeroStudioPreview />
       </section>
-      <div className="feature-strip">
-        {[
-          [BookOpen, "Course sections", "/courses"],
-          [ListChecks, "Practice quizzes", "/quizzes"],
-          [GraduationCap, "Course certificates", "/certificates"],
-        ].map(([Icon, name, to]) => (
-          <Link key={to} to={to}>
-            <Icon size={19} />
-            {name}
-            <ChevronRight size={14} />
-          </Link>
-        ))}
-      </div>
+
+      {/* Calm Minimalistic Library Metrics Strip */}
+      <section className="home-metrics-bar" aria-label="Library overview">
+        <div className="home-metric">
+          <strong>{curriculum.length}</strong>
+          <span>Career Tracks</span>
+        </div>
+        <div className="home-metric">
+          <strong>{totalSkills}</strong>
+          <span>Structured Skills</span>
+        </div>
+        <div className="home-metric">
+          <strong>216</strong>
+          <span>Study Notes PDFs</span>
+        </div>
+        <div className="home-metric">
+          <strong>21,600+</strong>
+          <span>Quiz Questions</span>
+        </div>
+        <div className="home-metric">
+          <strong>Free</strong>
+          <span>No Login Required</span>
+        </div>
+      </section>
+
+      {/* Smart Resume Banner (when learner has started anything) */}
+      {resumeItem && (
+        <Link className="home-resume-bar" to={resumeItem.to}>
+          <div className="home-resume-left">
+            <span className="home-resume-tag">
+              <PlayCircle size={13} aria-hidden="true" />
+              {resumeItem.label}
+            </span>
+            <strong>{resumeItem.title}</strong>
+            <span className="home-resume-sub">{resumeItem.sub}</span>
+          </div>
+          <div className="home-resume-right">
+            <div className="home-resume-track" aria-hidden="true">
+              <div style={{ width: `${resumeItem.percent}%` }} />
+            </div>
+            <span className="home-resume-cta">
+              Resume <ArrowRight size={14} />
+            </span>
+          </div>
+        </Link>
+      )}
+
+      {/* Quick-Start Popular Skills Rail */}
+      <section className="home-quickstart" aria-label="Popular skills quick start">
+        <span className="home-quickstart-label">QUICK START</span>
+        <div className="home-quickstart-pills">
+          {QUICK_START_SKILLS.map(([name, to]) => (
+            <Link key={to} to={to} className="home-quickstart-pill">
+              {name}
+            </Link>
+          ))}
+        </div>
+      </section>
+
       <Catalog home />
-    </>
+
+      {/* Minimal 4-Step Learning Loop */}
+      <section className="home-workflow" aria-label="How EduPath works">
+        <div className="section-heading">
+          <div>
+            <div className="eyebrow">
+              <span className="dash" />
+              SIMPLE LEARNING FLOW
+            </div>
+            <h2>One focused workspace per skill</h2>
+            <p className="section-sub">
+              Everything you need to go from zero to job-ready — zero
+              distractions, zero paywalls, zero sign-up forms.
+            </p>
+          </div>
+        </div>
+        <div className="home-workflow-grid">
+          {[
+            [
+              "01",
+              PlayCircle,
+              "Watch in Hindi",
+              "Curated Hindi YouTube playlists and full courses play inline with automatic watch tracking.",
+            ],
+            [
+              "02",
+              FileText,
+              "Read Study PDF",
+              "Open or download structured 8-chapter EduPath Study Notes PDFs right inside every skill.",
+            ],
+            [
+              "03",
+              ListChecks,
+              "Practice 100 Qs",
+              "Test yourself with 65 Objective MCQs and 35 Subjective drills aligned to the PDF & video.",
+            ],
+            [
+              "04",
+              Award,
+              "Claim Certificate",
+              "Score 60%+ (or 60+ WPM typing) to unlock an instant print-ready certificate with QR verification.",
+            ],
+          ].map(([step, Icon, title, desc]) => (
+            <article className="home-step-card" key={step}>
+              <div className="home-step-top">
+                <span className="home-step-num">{step}</span>
+                <span className="home-step-icon">
+                  <Icon size={17} aria-hidden="true" />
+                </span>
+              </div>
+              <h3>{title}</h3>
+              <p>{desc}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Built-in Learning Tools Bento */}
+      <section className="home-tools" aria-label="Built-in learning tools">
+        <div className="section-heading">
+          <div>
+            <div className="eyebrow">
+              <span className="dash" />
+              STUDY TOOLS
+            </div>
+            <h2>Built-in tools ready right now</h2>
+          </div>
+          <Link className="text-link" to="/dashboard">
+            Open dashboard <ArrowRight size={16} />
+          </Link>
+        </div>
+
+        <div className="home-tools-grid">
+          <Link
+            className="home-tool-card"
+            to="/courses/section/computer-fundamentals/english-typing"
+          >
+            <span className="home-tool-icon">
+              <Keyboard size={19} aria-hidden="true" />
+            </span>
+            <h3>English Typing Studio</h3>
+            <p>
+              Monkeytype-style live WPM speed test with accuracy curve, custom
+              timers, and an official 60+ WPM certificate.
+            </p>
+            <span className="home-tool-link">
+              Start typing test <ArrowRight size={14} />
+            </span>
+          </Link>
+
+          <Link className="home-tool-card" to="/quizzes">
+            <span className="home-tool-icon">
+              <ListChecks size={19} aria-hidden="true" />
+            </span>
+            <h3>21,600-Q Quiz Arena</h3>
+            <p>
+              Filter Easy, Moderate, or Hard questions across all 16 sections —
+              every skill synced with its Study Notes PDF.
+            </p>
+            <span className="home-tool-link">
+              Practice quizzes <ArrowRight size={14} />
+            </span>
+          </Link>
+
+          <Link className="home-tool-card" to="/notes">
+            <span className="home-tool-icon">
+              <NotebookPen size={19} aria-hidden="true" />
+            </span>
+            <h3>Personal Study Notebook</h3>
+            <p>
+              Capture summaries, formulas, and revision snippets saved locally
+              on your device with instant keyboard search.
+            </p>
+            <span className="home-tool-link">
+              Open notebook <ArrowRight size={14} />
+            </span>
+          </Link>
+
+          <Link className="home-tool-card" to="/certificates">
+            <span className="home-tool-icon">
+              <GraduationCap size={19} aria-hidden="true" />
+            </span>
+            <h3>Verified Certificates</h3>
+            <p>
+              Customize your certificate name anytime, print crisp PDFs, and
+              verify credentials publicly via QR code.
+            </p>
+            <span className="home-tool-link">
+              View certificates <ArrowRight size={14} />
+            </span>
+          </Link>
+        </div>
+      </section>
+    </div>
   );
 }
 export function PageTitle({ label, title, children }) {
@@ -1009,16 +1586,22 @@ export function Dashboard() {
   const ringCirc = 2 * Math.PI * ringRadius;
   const ringOffset = ringCirc - (overallStudyPercent / 100) * ringCirc;
 
+  const focusSection = settings?.focusTrackId
+    ? curriculum.find((s) => s.id === settings.focusTrackId) || null
+    : null;
   const greetingName = user.name ? user.name.split(" ")[0] : "";
   const resumeHref = quizSummary.latestSkill
     ? `/quizzes?section=${quizSummary.latestSkill.sectionId}&skill=${quizSummary.latestSkill.skillSlug}`
     : videoSummary.latestVideo
       ? `/courses/section/${videoSummary.latestVideo.sectionId}/${videoSummary.latestVideo.skillSlug}?video=1`
-      : "/courses/section/computer-fundamentals/basic-computer-knowledge?video=1";
+      : focusSection
+        ? `/courses/section/${focusSection.id}`
+        : "/courses/section/computer-fundamentals/basic-computer-knowledge?video=1";
 
+  const typingTargetWpm = Math.max(20, Number(settings?.typingTargetWpm) || 60);
   const typingGoalPct = Math.min(
     100,
-    Math.round(((typingStats.bestWpm || 0) / 60) * 100),
+    Math.round(((typingStats.bestWpm || 0) / typingTargetWpm) * 100),
   );
 
   return (
@@ -1044,7 +1627,9 @@ export function Dashboard() {
             ? `Continue ${quizSummary.latestSkill.skillName}`
             : videoSummary.latestVideo
               ? `Resume ${videoSummary.latestVideo.skillName}`
-              : "Start Learning"}
+              : focusSection
+                ? `Explore ${focusSection.title}`
+                : "Start Learning"}
           <ArrowRight size={15} />
         </Link>
       </div>
@@ -1140,7 +1725,7 @@ export function Dashboard() {
                 <strong>{quizTestPct}%</strong>
               </div>
               <div className="dash-mini-stat">
-                <span>Typing Speed Goal</span>
+                <span>Typing Goal ({typingTargetWpm} WPM)</span>
                 <strong>{typingGoalPct}%</strong>
               </div>
             </div>
@@ -1697,14 +2282,20 @@ export function Quiz() {
     }
   }, [user.name]);
 
+  const initialDiff = ["all", "easy", "moderate", "hard"].includes(
+    settings?.defaultQuizDifficulty,
+  )
+    ? settings.defaultQuizDifficulty
+    : "all";
+
   // Objective (65 MCQs) state
-  const [objDiff, setObjDiff] = useState("all");
+  const [objDiff, setObjDiff] = useState(initialDiff);
   const [objIndex, setObjIndex] = useState(0);
   const [objAnswers, setObjAnswers] = useState(() => savedInit?.objAnswers || {});
   const [objFinished, setObjFinished] = useState(false);
 
   // Subjective / Manual Test Code (35 Questions) state
-  const [manDiff, setManDiff] = useState("all");
+  const [manDiff, setManDiff] = useState(initialDiff);
   const [manIndex, setManIndex] = useState(0);
   const [manInputs, setManInputs] = useState(() => savedInit?.manInputs || {});
   const [manResults, setManResults] = useState(() => {
@@ -1729,11 +2320,11 @@ export function Quiz() {
     setMode(
       settings?.defaultQuizMode === "subjective" ? "subjective" : "objective",
     );
-    setObjDiff("all");
+    setObjDiff(initialDiff);
     setObjIndex(0);
     setObjFinished(false);
     setObjAnswers(rec?.objAnswers || {});
-    setManDiff("all");
+    setManDiff(initialDiff);
     setManIndex(0);
     setManInputs(rec?.manInputs || {});
     const restored = {};
@@ -1980,6 +2571,7 @@ export function Quiz() {
   useEffect(() => {
     if (isTypingSkill || quizResult) return;
     function onQuizKey(e) {
+      if (settings?.keyboardShortcuts === false) return;
       const tag = e.target?.tagName;
       const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
       if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -2017,7 +2609,7 @@ export function Quiz() {
     }
     window.addEventListener("keydown", onQuizKey);
     return () => window.removeEventListener("keydown", onQuizKey);
-  }, [isTypingSkill, quizResult, mode, currentObj, currentMan, safeObjIdx, objList.length, safeManIdx, manList.length]);
+  }, [isTypingSkill, quizResult, mode, currentObj, currentMan, safeObjIdx, objList.length, safeManIdx, manList.length, settings?.keyboardShortcuts]);
 
   if (isTypingSkill) {
     return (
@@ -2587,8 +3179,10 @@ export function Quiz() {
                     {selectedOpt === currentObj.answer
                       ? "Correct!"
                       : "Incorrect."}
-                  </strong>{" "}
-                  {currentObj.explain}
+                  </strong>
+                  {settings?.showQuizExplanations !== false && (
+                    <> {currentObj.explain}</>
+                  )}
                 </div>
               )}
 
